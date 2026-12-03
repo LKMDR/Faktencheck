@@ -1,0 +1,55 @@
+name: Täglicher Content-Bot
+on:
+  schedule:
+    - cron: "17 5 * * *"   # täglich 05:17 UTC (= 06:17 Winterzeit Deutschland)
+  workflow_dispatch:         # zusätzlich per Knopfdruck im Tab "Actions" startbar
+
+permissions:
+  contents: write            # damit der Bot erledigte Behauptungen zurückschreiben kann
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: Werkzeuge installieren (ffmpeg, Schrift, Stimme)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q "piper-tts==1.2.0"
+          mkdir -p voices
+          curl -sL -o voices/de.onnx      https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx
+          curl -sL -o voices/de.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json
+
+      - name: Video erzeugen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          APP_URL: ${{ vars.APP_URL }}
+          PIPER_MODEL: voices/de.onnx
+          CACHE_DB: bot/cache.db
+        run: python -m bot.daily_video
+
+      # STUFE 1 (Start): Video als Entwurf ablegen. Du lädst es aus dem Tab "Actions" herunter,
+      # schaust es dir an und postest es selbst. So lange, bis die Qualität zuverlässig stimmt.
+      - name: Entwurf ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-entwurf
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # STUFE 2 (später): automatisch veröffentlichen – siehe README, Abschnitt "Autopilot".
+
+      - name: Fortschritt speichern
+        run: |
+          git config user.name  "content-bot"
+          git config user.email "content-bot@users.noreply.github.com"
+          git add bot/claims_done.txt bot/cache.db || true
+          git commit -m "Content-Bot: Video erzeugt" || echo "nichts zu speichern"
+          git push

@@ -1,0 +1,5 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+# Lokale Transkription (kostenlos, braucht CPU). Weglassen, wenn TRANSCRIBE_BACKEND=openai.
+faster-whisper>=1.0

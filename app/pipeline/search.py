@@ -1,0 +1,155 @@
+"""Studiensuche in freien Wissenschaftsdatenbanken.
+
+Quellen:
+  - PubMed (NCBI E-utilities): Medizin/Gesundheit, liefert verlässliche Studientypen
+  - OpenAlex: alle Fachgebiete, liefert Zitationsgraph (für die Suche nach der Urquelle)
+
+Jede Studie wird in ein einheitliches dict überführt:
+  {doi, title, year, journal, abstract, pub_types, source_db, retracted, preprint,
+   cited_by, openalex_id, referenced_works}
+"""
+import os
+import xml.etree.ElementTree as ET
+
+from .http import get_json, get_text
+
+EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+OPENALEX = "https://api.openalex.org/works"
+NCBI_KEY = os.getenv("NCBI_API_KEY")          # optional, erhöht das Limit
+OPENALEX_KEY = os.getenv("OPENALEX_API_KEY")  # optional bzw. je nach OpenAlex-Regeln nötig
+CONTACT = os.getenv("CONTACT_EMAIL", "kontakt@example.com")
+
+
+# ---------------------------------------------------------------- PubMed
+def search_pubmed(query: str, limit: int = 8) -> list[dict]:
+    params = {"db": "pubmed", "term": f"({query}) AND hasabstract", "retmode": "json",
+              "retmax": limit, "sort": "relevance"}
+    if NCBI_KEY:
+        params["api_key"] = NCBI_KEY
+    ids = get_json(f"{EUTILS}/esearch.fcgi", params)["esearchresult"].get("idlist", [])
+    if not ids:
+        return []
+    fetch = {"db": "pubmed", "id": ",".join(ids), "retmode": "xml"}
+    if NCBI_KEY:
+        fetch["api_key"] = NCBI_KEY
+    return parse_pubmed_xml(get_text(f"{EUTILS}/efetch.fcgi", fetch))
+
+
+def parse_pubmed_xml(xml: str) -> list[dict]:
+    out = []
+    for art in ET.fromstring(xml).findall(".//PubmedArticle"):
+        doi = None
+        for aid in art.findall(".//ArticleIdList/ArticleId"):
+            if aid.get("IdType") == "doi" and aid.text:
+                doi = aid.text.strip().lower()
+        abstract = " ".join("".join(t.itertext()).strip() for t in art.findall(".//Abstract/AbstractText"))
+        pub_types = [p.text for p in art.findall(".//PublicationTypeList/PublicationType") if p.text]
+        year = art.findtext(".//JournalIssue/PubDate/Year") or art.findtext(".//ArticleDate/Year")
+        out.append({
+            "doi": doi,
+            "pmid": art.findtext(".//PMID"),
+            "title": "".join(art.find(".//ArticleTitle").itertext()).strip() if art.find(".//ArticleTitle") is not None else "",
+            "year": int(year) if year and year.isdigit() else None,
+            "journal": art.findtext(".//Journal/Title") or "",
+            "abstract": abstract,
+            "pub_types": pub_types,
+            "source_db": "pubmed",
+            "retracted": "Retracted Publication" in pub_types,
+            "preprint": "Preprint" in pub_types,
+            "cited_by": None,
+            "indexed": True,  # in PubMed/MEDLINE gelistet
+            "openalex_id": None,
+            "referenced_works": [],
+        })
+    return out
+
+
+# ---------------------------------------------------------------- OpenAlex
+_SELECT = ("id,doi,title,publication_year,type,primary_location,abstract_inverted_index,"
+           "cited_by_count,is_retracted,referenced_works")
+
+
+def _openalex_params(extra: dict) -> dict:
+    p = {"mailto": CONTACT, "select": _SELECT, **extra}
+    if OPENALEX_KEY:
+        p["api_key"] = OPENALEX_KEY
+    return p
+
+
+def search_openalex(query: str, limit: int = 8) -> list[dict]:
+    data = get_json(OPENALEX, _openalex_params({
+        "search": query,
+        "filter": "has_doi:true,is_retracted:false,has_abstract:true",
+        "per-page": limit,
+    }))
+    return [openalex_to_study(w) for w in data.get("results", [])]
+
+
+def fetch_openalex_ids(ids: list[str]) -> list[dict]:
+    """Holt mehrere OpenAlex-Werke per ID (z. B. die Literaturliste eines Reviews)."""
+    if not ids:
+        return []
+    short = [i.rsplit("/", 1)[-1] for i in ids[:50]]
+    data = get_json(OPENALEX, _openalex_params({"filter": "openalex_id:" + "|".join(short), "per-page": 50}))
+    return [openalex_to_study(w) for w in data.get("results", [])]
+
+
+def openalex_to_study(w: dict) -> dict:
+    loc = w.get("primary_location") or {}
+    src = loc.get("source") or {}
+    doi = (w.get("doi") or "").replace("https://doi.org/", "").lower() or None
+    return {
+        "doi": doi,
+        "pmid": None,
+        "title": w.get("title") or "",
+        "year": w.get("publication_year"),
+        "journal": src.get("display_name") or "",
+        "abstract": rebuild_abstract(w.get("abstract_inverted_index")),
+        "pub_types": [w.get("type") or ""],
+        "source_db": "openalex",
+        "retracted": bool(w.get("is_retracted")),
+        "preprint": w.get("type") == "preprint" or src.get("type") == "repository",
+        "cited_by": w.get("cited_by_count"),
+        "indexed": bool(src.get("is_in_doaj") or src.get("is_core")),
+        "openalex_id": w.get("id"),
+        "referenced_works": w.get("referenced_works") or [],
+    }
+
+
+def rebuild_abstract(inv: dict | None) -> str:
+    """OpenAlex speichert Abstracts als invertierten Index -> zurück in Fließtext."""
+    if not inv:
+        return ""
+    pos = [(i, word) for word, idxs in inv.items() for i in idxs]
+    return " ".join(word for _, word in sorted(pos))
+
+
+# ---------------------------------------------------------------- Kombiniert
+def search_all(queries: list[str], per_query: int = 6) -> list[dict]:
+    studies: list[dict] = []
+    for q in queries:
+        for fn in (search_pubmed, search_openalex):
+            try:
+                studies.extend(fn(q, per_query))
+            except Exception as err:  # eine Quelle darf ausfallen, die andere läuft weiter
+                print(f"[search] {fn.__name__} fehlgeschlagen: {err}")
+    return merge_by_doi(studies)
+
+
+def merge_by_doi(studies: list[dict]) -> list[dict]:
+    """Dubletten zusammenführen. PubMed-Daten (Studientyp) haben Vorrang, OpenAlex ergänzt."""
+    merged: dict[str, dict] = {}
+    for s in studies:
+        key = s["doi"] or s["title"].lower()
+        if key not in merged:
+            merged[key] = s
+            continue
+        m = merged[key]
+        for field in ("cited_by", "openalex_id"):
+            m[field] = m[field] or s[field]
+        m["referenced_works"] = m["referenced_works"] or s["referenced_works"]
+        m["retracted"] = m["retracted"] or s["retracted"]
+        m["indexed"] = m["indexed"] or s["indexed"]
+        if len(s["abstract"]) > len(m["abstract"]):
+            m["abstract"] = s["abstract"]
+    return list(merged.values())

@@ -1,0 +1,110 @@
+"""Tests ohne Internet und ohne API-Schlüssel: python -m unittest discover tests"""
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.environ["CACHE_DB"] = os.path.join(tempfile.mkdtemp(), "test.db")
+
+from app.pipeline import cache  # noqa: E402
+from app.pipeline.judge import quote_is_verbatim, sort_judgements, verdict  # noqa: E402
+from app.pipeline.llm import extract_json  # noqa: E402
+from app.pipeline.quality import filter_and_rank, is_acceptable, study_type  # noqa: E402
+from app.pipeline.search import merge_by_doi, parse_pubmed_xml, rebuild_abstract  # noqa: E402
+
+ABSTRACT = ("Background: Caffeine is widely consumed. Methods: We randomized 40 adults. "
+            "Results: Caffeine taken six hours before bedtime reduced total sleep time by more than one hour. "
+            "Conclusion: Late caffeine intake impairs sleep. " * 2)
+
+
+def study(**kw):
+    base = dict(doi="10.1/x", title="A randomized controlled trial of caffeine", year=2020, journal="J Sleep",
+                abstract=ABSTRACT, pub_types=["Randomized Controlled Trial"], retracted=False, preprint=False,
+                cited_by=10, indexed=True, openalex_id=None, referenced_works=[], source_db="pubmed", pmid="1")
+    base.update(kw)
+    return base
+
+
+class Quality(unittest.TestCase):
+    def test_study_types(self):
+        self.assertEqual(study_type(study(pub_types=["Meta-Analysis"])), "Meta-Analyse")
+        self.assertEqual(study_type(study()), "RCT")
+        self.assertEqual(study_type(study(pub_types=["article"], title="Caffeine in mice")), "Tier-/Laborstudie")
+        self.assertEqual(study_type(study(pub_types=["Review"], title="Caffeine and sleep")), "Narratives Review")
+
+    def test_rejections(self):
+        self.assertFalse(is_acceptable(study(doi=None))[0])
+        self.assertFalse(is_acceptable(study(retracted=True))[0])
+        self.assertFalse(is_acceptable(study(preprint=True))[0])
+        self.assertFalse(is_acceptable(study(indexed=False))[0])
+        self.assertFalse(is_acceptable(study(abstract="zu kurz"))[0])
+        self.assertTrue(is_acceptable(study())[0])
+
+    def test_ranking_prefers_meta_analysis(self):
+        keep, dropped = filter_and_rank([
+            study(doi="a", pub_types=["Randomized Controlled Trial"], cited_by=5000),
+            study(doi="b", pub_types=["Meta-Analysis"], cited_by=1),
+            study(doi="c", retracted=True),
+        ])
+        self.assertEqual([s["doi"] for s in keep], ["b", "a"])
+        self.assertEqual(len(dropped), 1)
+
+
+class Judge(unittest.TestCase):
+    def test_verbatim_quote_check(self):
+        good = "Caffeine taken six hours before bedtime reduced total sleep time by more than one hour."
+        self.assertTrue(quote_is_verbatim(good, ABSTRACT))
+        self.assertFalse(quote_is_verbatim("Caffeine destroys sleep completely in every single person.", ABSTRACT))
+
+    def test_invented_quote_is_downgraded(self):
+        s = study()
+        s["study_type"], s["evidence_level"] = "RCT", 4
+        out = sort_judgements([s], [{"nr": 1, "haltung": "pro", "beleg": "Erfundener Satz, der nicht im Abstract steht."}])
+        self.assertEqual(len(out["pro"]), 0)
+        self.assertEqual(len(out["unklar"]), 1)
+
+    def test_verdict(self):
+        item = {"evidenzstufe": 4}
+        self.assertTrue(verdict({"pro": [item, item], "contra": [], "unklar": []}).startswith("Studienlage stützt"))
+        self.assertIn("dünne", verdict({"pro": [{"evidenzstufe": 1}], "contra": [], "unklar": []}))
+        self.assertEqual(verdict({"pro": [item], "contra": [item], "unklar": []}), "Studienlage ist gemischt")
+        self.assertEqual(verdict({"pro": [], "contra": [], "unklar": []}), "Keine belastbaren Studien gefunden")
+
+
+class Parsing(unittest.TestCase):
+    def test_openalex_abstract(self):
+        self.assertEqual(rebuild_abstract({"Kaffee": [0], "stört": [1], "Schlaf": [2]}), "Kaffee stört Schlaf")
+
+    def test_pubmed_xml(self):
+        xml = """<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>123</PMID><Article>
+        <Journal><JournalIssue><PubDate><Year>2019</Year></PubDate></JournalIssue><Title>Sleep</Title></Journal>
+        <ArticleTitle>Caffeine and sleep</ArticleTitle><Abstract><AbstractText>Text.</AbstractText></Abstract>
+        <PublicationTypeList><PublicationType>Meta-Analysis</PublicationType></PublicationTypeList></Article>
+        </MedlineCitation><PubmedData><ArticleIdList><ArticleId IdType="doi">10.1/ABC</ArticleId></ArticleIdList>
+        </PubmedData></PubmedArticle></PubmedArticleSet>"""
+        s = parse_pubmed_xml(xml)[0]
+        self.assertEqual((s["doi"], s["year"], s["journal"]), ("10.1/abc", 2019, "Sleep"))
+        self.assertIn("Meta-Analysis", s["pub_types"])
+
+    def test_merge_keeps_longer_abstract(self):
+        merged = merge_by_doi([study(abstract="kurz"), study(abstract=ABSTRACT, cited_by=99, source_db="openalex")])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["abstract"], ABSTRACT)
+
+    def test_extract_json(self):
+        self.assertEqual(extract_json('Hier: {"claims": []} fertig'), {"claims": []})
+
+
+class Cache(unittest.TestCase):
+    def test_roundtrip_and_word_order(self):
+        cache.put("Kaffee stört den Schlaf", {"ok": 1})
+        self.assertEqual(cache.get("den Schlaf stört Kaffee"), {"ok": 1})
+
+    def test_daily_limit_counter(self):
+        self.assertEqual(cache.count_and_increment("geraet-1"), 1)
+        self.assertEqual(cache.count_and_increment("geraet-1"), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

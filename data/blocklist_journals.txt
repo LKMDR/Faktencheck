@@ -1,0 +1,2 @@
+# Zeitschriften, die nie als Quelle zählen sollen (ein Name pro Zeile, Kleinschreibung egal).
+# Pflege diese Liste z. B. mit Hilfe öffentlicher Listen zu Raubverlagen ("predatory journals").

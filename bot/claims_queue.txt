@@ -1,0 +1,17 @@
+# Format: Deutsche Behauptung | englische Suchanfrage | weitere englische Suchanfrage
+# Der Bot nimmt jeden Tag die nächste noch nicht erledigte Zeile.
+Kaffee nach 14 Uhr verschlechtert den Tiefschlaf | caffeine afternoon slow wave sleep | caffeine timing sleep quality
+Kalt duschen stärkt das Immunsystem | cold shower immune function | cold water immersion sickness absence
+Intervallfasten führt zu mehr Gewichtsverlust als normale Diät | intermittent fasting versus calorie restriction weight loss | time restricted eating randomized trial weight
+Zucker macht Kinder hyperaktiv | sugar hyperactivity children | sucrose behavior children double blind
+Man nutzt nur 10 Prozent seines Gehirns | brain activity whole brain functional imaging | ten percent brain myth
+Dehnen vor dem Sport verhindert Verletzungen | stretching before exercise injury prevention | static stretching injury risk
+Blaulicht vom Handy stört den Schlaf | blue light smartphone sleep | evening screen light melatonin
+Kreatin schadet den Nieren | creatine supplementation kidney function | creatine renal safety
+Multitasking macht produktiver | multitasking performance cognitive cost | task switching productivity
+Frühstück ist die wichtigste Mahlzeit des Tages | breakfast skipping health outcomes | breakfast consumption weight randomized
+Sit-ups verbrennen gezielt Bauchfett | spot reduction abdominal fat exercise | localized fat loss training
+Lesen im Dunkeln schadet den Augen | reading dim light myopia | near work low light eye damage
+Vitamin C verhindert Erkältungen | vitamin C common cold prevention | ascorbic acid upper respiratory infection
+8 Gläser Wasser am Tag sind notwendig | daily water intake recommendation evidence | hydration eight glasses
+Musik von Mozart macht Babys schlauer | Mozart effect infants intelligence | music listening spatial reasoning

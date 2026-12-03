@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+out/
+voices/
+faktencheck.db
+.venv/

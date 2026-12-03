@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14213d">
+<title>Faktencheck – Was sagen die Studien?</title>
+<link rel="manifest" href="/manifest.json">
+<style>
+  :root { --bg:#f6f5f1; --ink:#14213d; --muted:#5c6475; --pro:#1b7f4b; --contra:#b3261e; --line:#dedbd2; }
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink) }
+  main { max-width:680px; margin:auto; padding:20px 16px 60px }
+  h1 { font-size:1.5rem; margin:.2em 0 }
+  .sub { color:var(--muted); margin:0 0 20px }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0 }
+  label.drop { display:block; border:2px dashed var(--line); border-radius:12px; padding:22px; text-align:center; cursor:pointer }
+  textarea { width:100%; min-height:90px; border:1px solid var(--line); border-radius:10px; padding:10px; font:inherit }
+  button { width:100%; padding:14px; border:0; border-radius:12px; background:var(--ink); color:#fff; font-size:1rem; font-weight:600; margin-top:12px }
+  button:disabled { opacity:.5 }
+  .verdict { font-weight:700; font-size:1.05rem }
+  .cols { display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px }
+  @media (min-width:600px){ .cols { grid-template-columns:1fr 1fr } }
+  .col h3 { margin:0 0 6px; font-size:.95rem }
+  .pro h3 { color:var(--pro) } .contra h3 { color:var(--contra) }
+  .study { border-left:3px solid var(--line); padding:4px 0 4px 10px; margin:8px 0; font-size:.92rem }
+  .pro .study { border-color:var(--pro) } .contra .study { border-color:var(--contra) }
+  .meta { color:var(--muted); font-size:.82rem }
+  blockquote { margin:6px 0; font-style:italic; color:#333 }
+  .hint { color:var(--muted); font-size:.82rem; margin-top:20px }
+  .err { color:var(--contra) }
+</style>
+</head>
+<body>
+<main>
+  <h1>Was sagen die Studien?</h1>
+  <p class="sub">Reel aufnehmen oder teilen – wir suchen die Originalstudien dafür und dagegen.</p>
+
+  <div class="card">
+    <label class="drop" for="file"><span id="fileLabel">📹 Bildschirmaufnahme oder Audio auswählen</span></label>
+    <input id="file" type="file" accept="video/*,audio/*" hidden>
+    <p class="meta" style="text-align:center">oder Aussage eintippen:</p>
+    <textarea id="text" placeholder="z. B. „Kaffee nach 14 Uhr zerstört deinen Tiefschlaf“"></textarea>
+    <button id="go">Prüfen</button>
+    <p id="status" class="meta"></p>
+  </div>
+
+  <div id="results"></div>
+  <p class="hint">Automatische Auswertung von Studien-Abstracts. Keine medizinische Beratung.
+    Jede Studie ist mit der Originalquelle (DOI) verlinkt – bitte selbst nachlesen.</p>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const deviceId = (() => {
+  try {
+    let id = localStorage.getItem("deviceId");
+    if (!id) { id = crypto.randomUUID(); localStorage.setItem("deviceId", id); }
+    return id;
+  } catch { return "anon"; }
+})();
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("file").addEventListener("change", () => {
+  const f = $("file").files[0];
+  $("fileLabel").textContent = f ? `✔ ${f.name}` : "📹 Bildschirmaufnahme oder Audio auswählen";
+});
+
+$("go").addEventListener("click", async () => {
+  const body = new FormData();
+  if ($("file").files[0]) body.append("file", $("file").files[0]);
+  if ($("text").value.trim()) body.append("text", $("text").value.trim());
+  if (![...body.keys()].length) { $("status").textContent = "Bitte Datei wählen oder Text eingeben."; return; }
+  $("go").disabled = true;
+  $("status").textContent = "Transkribiere, suche Studien, prüfe Urquellen … (ca. 30–60 Sek.)";
+  $("results").innerHTML = "";
+  try {
+    const res = await fetch("/api/check", { method: "POST", body, headers: { "x-device-id": deviceId,
+      "x-premium-token": localStorage.getItem("premiumToken") || "" } });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Fehler");
+    render(data);
+    $("status").textContent = "";
+  } catch (e) {
+    $("status").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+  } finally { $("go").disabled = false; }
+});
+
+function studyHtml(s) {
+  return `<div class="study">
+    <a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.titel)}</a>
+    <div class="meta">${esc(s.studientyp)} · ${esc(s.zeitschrift)} · ${esc(s.jahr)}</div>
+    <div>${esc(s.kurz)}</div>
+    ${s.beleg ? `<blockquote>„${esc(s.beleg)}“</blockquote>` : ""}
+    ${s.einschraenkung ? `<div class="meta">⚠ ${esc(s.einschraenkung)}</div>` : ""}
+  </div>`;
+}
+
+function render(data) {
+  if (!data.behauptungen.length) {
+    $("results").innerHTML = `<div class="card">In diesem Video wurde keine wissenschaftlich prüfbare Aussage gefunden.</div>`;
+    return;
+  }
+  $("results").innerHTML = data.behauptungen.map((b) => `
+    <div class="card">
+      <div class="meta">Behauptung</div>
+      <div><strong>${esc(b.behauptung)}</strong></div>
+      <p class="verdict">${esc(b.ergebnis)}</p>
+      <div class="cols">
+        <div class="col pro"><h3>Spricht dafür (${b.pro.length})</h3>${b.pro.map(studyHtml).join("") || '<div class="meta">keine</div>'}</div>
+        <div class="col contra"><h3>Spricht dagegen (${b.contra.length})</h3>${b.contra.map(studyHtml).join("") || '<div class="meta">keine</div>'}</div>
+      </div>
+      <div class="meta" style="margin-top:8px">${b.aussortiert} Quellen aussortiert (keine DOI, Preprint, zurückgezogen, Sekundärquelle …)</div>
+    </div>`).join("");
+}
+
+// Ergebnis nach "Teilen -> Faktencheck" anzeigen
+try {
+  const shared = sessionStorage.getItem("lastResult");
+  if (shared && location.search.includes("shared")) { render(JSON.parse(shared)); sessionStorage.removeItem("lastResult"); }
+} catch {}
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+</script>
+</body>
+</html>

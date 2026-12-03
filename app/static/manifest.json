@@ -1,0 +1,23 @@
+{
+  "name": "Faktencheck – Was sagen die Studien?",
+  "short_name": "Faktencheck",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#14213d",
+  "lang": "de",
+  "icons": [
+    { "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [{ "name": "media", "accept": ["video/*", "audio/*"] }]
+    }
+  }
+}
