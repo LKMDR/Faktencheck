@@ -111,6 +111,24 @@ class Parsing(unittest.TestCase):
         self.assertEqual(extract_json('Hier: {"claims": []} fertig'), {"claims": []})
 
 
+class Secrets(unittest.TestCase):
+    def test_redact(self):
+        from app.pipeline.http import redact
+        txt = redact("Invalid header value b'sk-ant-abc123456789\\nxyz' und sk-ant-api03-ABCDEFGHIJK und Bearer geheim123")
+        self.assertNotIn("sk-ant", txt)
+        self.assertNotIn("geheim123", txt)
+
+    def test_key_with_linebreak_is_rejected_without_echo(self):
+        from app.pipeline import llm
+        os.environ["ANTHROPIC_API_KEY"] = "sk-ant-api03-TEIL1\nTEIL2"
+        try:
+            with self.assertRaises(RuntimeError) as ctx:
+                llm.ask("s", "u")
+            self.assertNotIn("TEIL1", str(ctx.exception))
+        finally:
+            del os.environ["ANTHROPIC_API_KEY"]
+
+
 class Cache(unittest.TestCase):
     def test_roundtrip_and_word_order(self):
         cache.put("Kaffee stört den Schlaf", {"ok": 1})

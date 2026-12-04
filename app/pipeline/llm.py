@@ -14,9 +14,11 @@ MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5")
 
 
 def ask(system: str, user: str, max_tokens: int = 2000) -> str:
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = (os.environ.get("ANTHROPIC_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("ANTHROPIC_API_KEY fehlt (siehe .env.example)")
+    if any(ch.isspace() for ch in key):
+        raise RuntimeError("ANTHROPIC_API_KEY enthält Leerzeichen oder einen Zeilenumbruch – bitte neu und in einer Zeile einfügen")
     resp = post_json(
         API_URL,
         {

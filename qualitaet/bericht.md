@@ -29,7 +29,7 @@ Erwartet: **pro** · Suchanfragen: smoking lung cancer risk, tobacco lung carcin
   - Kohortenstudie · 2022 · Lung cancer (Amsterdam, Netherlands) · [Neighborhood disadvantage and lung cancer risk in a national cohort of never smoking Black](https://doi.org/10.1016/j.lungcan.2022.08.022)
   - Kohortenstudie · 2006 · Thorax · [Impaired lung function and lung cancer incidence in a cohort of Swedish construction worke](https://doi.org/10.1136/thx.2006.064196)
   - Sonstige Studie · 2024 · Journal of Oncology Research and Therapy · [Vaping, Smoking and Lung Cancer Risk](https://doi.org/10.29011/2574-710x.10229)
-- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – Invalid header value b'sk-ant-usr-1X2E1W8MmX3FHmH4xE-x430HeT61p4v48GWrtM6r4TvbfnSR\n60aIWMA-aJJKx39onE1o77oCnW0oW7to6Ubf09QmLYPqgAA'
+- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – [Schlüssel entfernt]
 - Dauer: 9 s
 
 ## Impfungen verursachen Autismus
@@ -42,7 +42,7 @@ Erwartet: **contra** · Suchanfragen: vaccines autism, MMR vaccine autism risk
   - Kohortenstudie · 2019 · Annals of internal medicine · [Measles, Mumps, Rubella Vaccination and Autism: A Nationwide Cohort Study.](https://doi.org/10.7326/m18-2101)
   - Sonstige Studie · 2025 · PLoS biology · [Vaccines work… and do not cause autism.](https://doi.org/10.1371/journal.pbio.3003143)
   - Narratives Review · 2022 · Cureus · [Does Vaccination Increase the Risk of Autism Spectrum Disorder?](https://doi.org/10.7759/cureus.27921)
-- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – Invalid header value b'sk-ant-usr-1X2E1W8MmX3FHmH4xE-x430HeT61p4v48GWrtM6r4TvbfnSR\n60aIWMA-aJJKx39onE1o77oCnW0oW7to6Ubf09QmLYPqgAA'
+- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – [Schlüssel entfernt]
 - Dauer: 11 s
 
 ## Zucker macht Kinder hyperaktiv
@@ -55,7 +55,7 @@ Erwartet: **contra** · Suchanfragen: sugar hyperactivity children, sucrose beha
   - RCT · 2020 · Journal of paediatrics and child health · [Oral sucrose for analgesia in children aged between 3 months and 3 years undergoing transu](https://doi.org/10.1111/jpc.14559)
   - RCT · 2004 · BMC psychiatry · [Zinc sulfate as an adjunct to methylphenidate for the treatment of attention deficit hyper](https://doi.org/10.1186/1471-244x-4-9)
   - RCT · 1994 · The New England journal of medicine · [Effects of diets high in sucrose or aspartame on the behavior and cognitive performance of](https://doi.org/10.1056/nejm199402033300501)
-- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – Invalid header value b'sk-ant-usr-1X2E1W8MmX3FHmH4xE-x430HeT61p4v48GWrtM6r4TvbfnSR\n60aIWMA-aJJKx39onE1o77oCnW0oW7to6Ubf09QmLYPqgAA'
+- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – [Schlüssel entfernt]
 - Dauer: 10 s
 
 ## Kreatin schadet den Nieren gesunder Menschen
@@ -68,7 +68,7 @@ Erwartet: **contra** · Suchanfragen: creatine supplementation kidney function, 
   - Meta-Analyse · 2019 · Journal of renal nutrition : the officia · [Effects of Creatine Supplementation on Renal Function: A Systematic Review and Meta-Analys](https://doi.org/10.1053/j.jrn.2019.05.004)
   - Sonstige Studie · 2026 · European Journal of Translational and Cl · [Influence of whey protein and creatine supplementation on liver and kidney function](https://doi.org/10.31373/ejtcm/219510)
   - Narratives Review · 2025 · Frontiers in nutrition · [A short review of the most common safety concerns regarding creatine ingestion.](https://doi.org/10.3389/fnut.2025.1682746)
-- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – Invalid header value b'sk-ant-usr-1X2E1W8MmX3FHmH4xE-x430HeT61p4v48GWrtM6r4TvbfnSR\n60aIWMA-aJJKx39onE1o77oCnW0oW7to6Ubf09QmLYPqgAA'
+- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – [Schlüssel entfernt]
 - Dauer: 11 s
 
 ## Regelmäßige Bewegung senkt das Risiko für Depressionen
@@ -81,7 +81,7 @@ Erwartet: **pro** · Suchanfragen: physical activity depression risk, exercise d
   - Meta-Analyse · 2025 · JAMA network open · [Exercise Interventions for Depression, Anxiety, and Quality of Life in Older Adults With C](https://doi.org/10.1001/jamanetworkopen.2024.57859)
   - Meta-Analyse · 2024 · BMJ (Clinical research ed.) · [Effect of exercise for depression: systematic review and network meta-analysis of randomis](https://doi.org/10.1136/bmj-2023-075847)
   - Meta-Analyse · 2017 · Obstetrics and Gynecology · [Effects of Exercise on Mild-to-Moderate Depressive Symptoms in the Postpartum Period: A Me](https://doi.org/10.1097/aog.0000000000002053)
-- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – Invalid header value b'sk-ant-usr-1X2E1W8MmX3FHmH4xE-x430HeT61p4v48GWrtM6r4TvbfnSR\n60aIWMA-aJJKx39onE1o77oCnW0oW7to6Ubf09QmLYPqgAA'
+- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – [Schlüssel entfernt]
 - Dauer: 9 s
 
 ## Musik von Mozart macht Babys schlauer
@@ -94,7 +94,7 @@ Erwartet: **contra** · Suchanfragen: Mozart effect intelligence, music listenin
   - Sonstige Studie · 2021 · Infinity Journal · [THE RELATIONSHIP BETWEEN MUSICAL INTELLIGENCE AND THE ENHANCEMENT OF MATHEMATICAL CONNECTI](https://doi.org/10.22460/infinity.v10i2.p191-202)
   - Sonstige Studie · 2020 · Psychological research · [The effects of music on spatial reasoning.](https://doi.org/10.1007/s00426-019-01182-6)
   - Sonstige Studie · 2016 · Psychomusicology Music Mind and Brain · [Listening to classical music results in a positive correlation between spatial reasoning a](https://doi.org/10.1037/pmu0000139)
-- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – Invalid header value b'sk-ant-usr-1X2E1W8MmX3FHmH4xE-x430HeT61p4v48GWrtM6r4TvbfnSR\n60aIWMA-aJJKx39onE1o77oCnW0oW7to6Ubf09QmLYPqgAA'
+- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – [Schlüssel entfernt]
 - Dauer: 9 s
 
 ## Vitamin C verhindert Erkältungen
@@ -107,7 +107,7 @@ Erwartet: **contra** · Suchanfragen: vitamin C common cold prevention, ascorbic
   - Narratives Review · 2025 · Polish archives of internal medicine · [Vitamin C for the common cold and pneumonia.](https://doi.org/10.20452/pamw.16926)
   - Narratives Review · 2020 · Frontiers in Immunology · [The Long History of Vitamin C: From Prevention of the Common Cold to Potential Aid in the ](https://doi.org/10.3389/fimmu.2020.574029)
   - Sonstige Studie · 2021 · Frontiers in Immunology · [Commentary: The Long History of Vitamin C: From Prevention of the Common Cold to Potential](https://doi.org/10.3389/fimmu.2021.659001)
-- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – Invalid header value b'sk-ant-usr-1X2E1W8MmX3FHmH4xE-x430HeT61p4v48GWrtM6r4TvbfnSR\n60aIWMA-aJJKx39onE1o77oCnW0oW7to6Ubf09QmLYPqgAA'
+- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – [Schlüssel entfernt]
 - Dauer: 9 s
 
 ## Kaffee nach 14 Uhr verschlechtert den Schlaf
@@ -120,7 +120,7 @@ Erwartet: **pro** · Suchanfragen: caffeine afternoon slow wave sleep, caffeine 
   - Narratives Review · 2025 · Sports Medicine · [Caffeine and Sports Performance: The Conflict between Caffeine Intake to Enhance Performan](https://doi.org/10.1007/s40279-025-02245-y)
   - Sonstige Studie · 2024 · Nutrients · [Caffeine Intake Alters Recovery Sleep after Sleep Deprivation](https://doi.org/10.3390/nu16203442)
   - Narratives Review · 2024 · Progress in brain research · [Coffee and sleep: Benefits and risks.](https://doi.org/10.1016/bs.pbr.2024.06.014)
-- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – Invalid header value b'sk-ant-usr-1X2E1W8MmX3FHmH4xE-x430HeT61p4v48GWrtM6r4TvbfnSR\n60aIWMA-aJJKx39onE1o77oCnW0oW7to6Ubf09QmLYPqgAA'
+- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – [Schlüssel entfernt]
 - Dauer: 10 s
 
 ## Intervallfasten führt zu mehr Gewichtsverlust als normale Diät
@@ -133,7 +133,7 @@ Erwartet: **gemischt** · Suchanfragen: intermittent fasting versus calorie rest
   - Systematisches Review · 2025 · Primary care diabetes · [Intermittent fasting versus continuous caloric restriction for glycemic control and weight](https://doi.org/10.1016/j.pcd.2025.02.006)
   - RCT · 2025 · Obesity · [Time‐restricted eating, caloric reduction, and unrestricted eating effects on weight and m](https://doi.org/10.1002/oby.24252)
   - RCT · 2023 · JAMA network open · [Effect of Time-Restricted Eating on Weight Loss in Adults With Type 2 Diabetes: A Randomiz](https://doi.org/10.1001/jamanetworkopen.2023.39337)
-- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – Invalid header value b'sk-ant-usr-1X2E1W8MmX3FHmH4xE-x430HeT61p4v48GWrtM6r4TvbfnSR\n60aIWMA-aJJKx39onE1o77oCnW0oW7to6Ubf09QmLYPqgAA'
+- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – [Schlüssel entfernt]
 - Dauer: 9 s
 
 ## Dehnen vor dem Sport verhindert Verletzungen
@@ -146,6 +146,6 @@ Erwartet: **contra** · Suchanfragen: stretching before exercise injury preventi
   - Systematisches Review · 2023 · British journal of sports medicine · [Diagnosis, prevention and treatment of common shoulder injuries in sport: grading the evid](https://doi.org/10.1136/bjsports-2022-105674)
   - Systematisches Review · 2016 · Applied physiology, nutrition, and metab · [Acute effects of muscle stretching on physical performance, range of motion, and injury in](https://doi.org/10.1139/apnm-2015-0235)
   - Systematisches Review · 2008 · Research in Sports Medicine · [A Systematic Review into the Efficacy of Static Stretching as Part of a Warm-Up for the Pr](https://doi.org/10.1080/15438620802310784)
-- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – Invalid header value b'sk-ant-usr-1X2E1W8MmX3FHmH4xE-x430HeT61p4v48GWrtM6r4TvbfnSR\n60aIWMA-aJJKx39onE1o77oCnW0oW7to6Ubf09QmLYPqgAA'
+- ⚠️ Fehler: Anfrage an api.anthropic.com fehlgeschlagen – [Schlüssel entfernt]
 - Dauer: 8 s
 

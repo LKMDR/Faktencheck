@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.pipeline import check_claim  # noqa: E402
 from app.pipeline.quality import filter_and_rank  # noqa: E402
+from app.pipeline.http import redact  # noqa: E402
 from app.pipeline.search import search_all  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -78,7 +79,7 @@ def main():
                             out.append(f"    > {s['beleg'][:300]}")
                 out.append(f"- Unklar eingeordnet: {len(res['unklar'])}")
         except Exception as err:
-            out.append(f"- ⚠️ Fehler: {err}")
+            out.append(f"- ⚠️ Fehler: {redact(err)}")
             rows.append((claim, expected, "Fehler", False))
         out.append(f"- Dauer: {time.time() - t0:.0f} s")
         out.append("")
@@ -89,8 +90,8 @@ def main():
         out[4:4] = summary + [""]
     os.makedirs(os.path.dirname(REPORT), exist_ok=True)
     with open(REPORT, "w", encoding="utf-8") as f:
-        f.write("\n".join(out) + "\n")
-    print("\n".join(out))
+        f.write(redact("\n".join(out)) + "\n")
+    print(redact("\n".join(out)))
 
 
 if __name__ == "__main__":

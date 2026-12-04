@@ -1,10 +1,19 @@
 """Kleiner HTTP-Helfer nur mit der Standardbibliothek (keine Extra-Abhängigkeit)."""
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+_SECRET = re.compile(r"(sk-[A-Za-z0-9_\-]{8,}|Bearer\s+\S+|Invalid header value b'[^']*')")
+
+
+def redact(text: str) -> str:
+    """Entfernt alles, was wie ein Schlüssel aussieht, aus Fehlermeldungen und Berichten."""
+    return _SECRET.sub("[geschwärzt]", str(text))
+
 
 USER_AGENT = f"Faktencheck/0.1 (mailto:{os.getenv('CONTACT_EMAIL', 'kontakt@example.com')})"
 
@@ -37,12 +46,12 @@ def _request(url, data, headers, retries, timeout) -> str:
                 return resp.read().decode("utf-8")
         except urllib.error.HTTPError as err:
             detail = err.read().decode("utf-8", "replace")[:300]
-            last_err = RuntimeError(f"HTTP {err.code}: {detail}")
+            last_err = RuntimeError(redact(f"HTTP {err.code}: {detail}"))
             if err.code in (400, 401, 403, 404):  # Wiederholen hilft hier nicht
                 break
             time.sleep(1.5 * (attempt + 1))
         except Exception as err:  # Netzwerkfehler, Zeitüberschreitung …
-            last_err = err
+            last_err = RuntimeError(redact(err))
             time.sleep(1.5 * (attempt + 1))
     host = urllib.parse.urlsplit(url).netloc
-    raise RuntimeError(f"Anfrage an {host} fehlgeschlagen – {last_err}") from last_err
+    raise RuntimeError(redact(f"Anfrage an {host} fehlgeschlagen – {last_err}")) from None
