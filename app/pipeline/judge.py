@@ -23,6 +23,8 @@ Regeln:
 - "design": "experimentell" (randomisiert/kontrolliert oder Meta-Analyse solcher Studien), "beobachtend" (Kohorte, Fall-Kontrolle, Querschnitt oder Meta-Analyse solcher Studien), sonst "sonstiges".
 - "bezug": "direkt", wenn die Studie genau die Aussage der Behauptung prüft (gleiche Ursache, gleiche Wirkung, Menschen); "indirekt", wenn nur verwandt (andere Wirkung, z. B. ADHS-Diagnose statt kurzfristiges Verhalten, andere Gruppe, Tiere).
 - Achte auf Unterschiede zwischen Behauptung und Studie (Tiere statt Menschen, andere Dosis, Korrelation statt Kausalität) und nenne sie in "einschraenkung".
+- Wenn ein Abstract sagt, dass die methodisch besten Studien (geringes Verzerrungsrisiko, hohe Qualität) keinen Effekt zeigen, dann IST das das Hauptergebnis, auch wenn die Gesamtanalyse einen Effekt zeigt.
+- Neuere und größere Übersichtsarbeiten wiegen schwerer als ältere, kleinere.
 - "kausal" (einmal für die Behauptung): true, wenn die Behauptung Ursache und Wirkung behauptet ("macht", "verursacht", "verhindert", "senkt", "schadet").
 Bewerte jede Studie genau einmal."""
 
@@ -71,6 +73,27 @@ def judge(claim: str, studies: list[dict]) -> dict:
     return sort_judgements(studies, data.get("bewertungen", []), bool(data.get("kausal")))
 
 
+def design_of(study: dict) -> str | None:
+    """Studiendesign aus den Metadaten bestimmen – verlässlicher als die Einschätzung der KI.
+
+    None = nicht eindeutig, dann gilt die Einschätzung der KI.
+    """
+    typ = study.get("study_type")
+    text = f"{study.get('title', '')} {study.get('abstract', '')}".lower()
+    randomized = bool(re.search(r"randomi[sz]ed|randomi[sz]ation|\brcts?\b|placebo-controlled", text))
+    observational = bool(re.search(r"cohort|case-control|cross-sectional|observational|prospective stud", text))
+    if typ == "RCT":
+        return "experimentell"
+    if typ in ("Kohortenstudie", "Fall-Kontroll-/Querschnittsstudie"):
+        return "beobachtend"
+    if typ in ("Meta-Analyse", "Systematisches Review"):
+        if randomized and not observational:
+            return "experimentell"
+        if observational and not randomized:
+            return "beobachtend"
+    return None
+
+
 def weight(item: dict, causal: bool) -> float:
     """Gewicht einer Studie für das Gesamturteil.
 
@@ -88,7 +111,12 @@ def weight(item: dict, causal: bool) -> float:
 def sort_judgements(studies: list[dict], judgements: list[dict], causal: bool = False) -> dict:
     result = {"pro": [], "contra": [], "unklar": [], "kausal": causal}
     for j in judgements:
-        idx = j.get("nr", 0) - 1
+        if not isinstance(j, dict):  # unerwartetes Format der KI – überspringen statt abstürzen
+            continue
+        try:
+            idx = int(j.get("nr", 0)) - 1
+        except (TypeError, ValueError):
+            continue
         if not 0 <= idx < len(studies):
             continue
         s = studies[idx]
@@ -106,7 +134,7 @@ def sort_judgements(studies: list[dict], judgements: list[dict], causal: bool = 
             "beleg": j.get("beleg") if haltung != "unklar" else None,
             "kurz": j.get("kurz"),
             "einschraenkung": j.get("einschraenkung") or None,
-            "design": j.get("design") or "sonstiges",
+            "design": design_of(s) or j.get("design") or "sonstiges",
             "bezug": j.get("bezug") or "direkt",
         })
     return result

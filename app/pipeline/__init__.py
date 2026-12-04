@@ -32,7 +32,7 @@ def check_claim(claim: str, queries: list[str]) -> dict:
         raw = [s for s in raw if s["doi"] not in replaced]
         studies, more_dropped = filter_and_rank(merge_by_doi(raw))
 
-    buckets = judge(claim, studies[:10])
+    buckets = judge(claim, studies[:14])
     result = {
         "behauptung": claim,
         "ergebnis": verdict(buckets),

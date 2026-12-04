@@ -71,6 +71,26 @@ class Judge(unittest.TestCase):
         v = verdict({"pro": [obs, obs], "contra": [exp], "unklar": [], "kausal": True})
         self.assertTrue(v.startswith("Studienlage spricht"), v)
 
+    def test_design_from_metadata(self):
+        from app.pipeline.judge import design_of
+        meta_rct = study(pub_types=["Meta-Analysis"], abstract="We pooled 12 randomized controlled trials of fish oil.")
+        meta_obs = study(pub_types=["Meta-Analysis"], title="Sunscreen and melanoma", abstract="We pooled 9 prospective cohort studies.")
+        meta_obs["study_type"], meta_rct["study_type"] = "Meta-Analyse", "Meta-Analyse"
+        self.assertEqual(design_of(meta_rct), "experimentell")
+        self.assertEqual(design_of(meta_obs), "beobachtend")
+
+    def test_broken_model_items_do_not_crash(self):
+        s = study()
+        s["study_type"], s["evidence_level"] = "RCT", 4
+        out = sort_judgements([s], ["kaputt", {"nr": "x"}, {"nr": 1, "haltung": "unklar", "beleg": "", "kurz": "k"}])
+        self.assertEqual(len(out["unklar"]), 1)
+
+    def test_query_expansion(self):
+        from app.pipeline.search import expand_queries
+        q = expand_queries(["sunscreen melanoma", "sunscreen skin cancer"])
+        self.assertIn("sunscreen melanoma randomized controlled trial", q)
+        self.assertEqual(len(q), 4)
+
     def test_verdict(self):
         item = {"evidenzstufe": 4}
         self.assertTrue(verdict({"pro": [item, item], "contra": [], "unklar": []}).startswith("Studienlage stützt"))

@@ -136,9 +136,20 @@ def rebuild_abstract(inv: dict | None) -> str:
 
 
 # ---------------------------------------------------------------- Kombiniert
+def expand_queries(queries: list[str]) -> list[str]:
+    """Ergänzt gezielte Suchen nach den stärksten Studientypen, damit Schlüsselstudien nicht fehlen."""
+    base = queries[0] if queries else ""
+    extra = [f"{base} randomized controlled trial", f"{base} systematic review meta-analysis"]
+    out: list[str] = []
+    for q in list(queries) + extra:
+        if q and q not in out:
+            out.append(q)
+    return out
+
+
 def search_all(queries: list[str], per_query: int = 6) -> list[dict]:
     studies: list[dict] = []
-    for q in queries:
+    for q in expand_queries(queries):
         for fn in (search_pubmed, search_openalex):
             try:
                 studies.extend(fn(q, per_query))
