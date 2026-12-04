@@ -25,7 +25,7 @@ SECTIONS = [
 
 def find_pmcid(doi: str) -> str | None:
     """Sucht die frei zugängliche Volltext-ID (PMCID) zu einer DOI. None = kein freier Volltext."""
-    data = get_json(f"{EPMC}/search", {"query": f'DOI:"{doi}"', "format": "json", "resultType": "lite"})
+    data = get_json(f"{EPMC}/search", {"query": f'DOI:"{doi}"', "format": "json", "resultType": "lite"}, timeout=8)
     for hit in data.get("resultList", {}).get("result", []):
         if hit.get("pmcid") and hit.get("isOpenAccess") == "Y":
             return hit["pmcid"]
@@ -69,7 +69,7 @@ def load_context(study: dict) -> dict:
         pmcid = find_pmcid(study["doi"])
         if not pmcid:
             return study
-        sections = extract_sections(get_text(f"{EPMC}/{pmcid}/fullTextXML"))
+        sections = extract_sections(get_text(f"{EPMC}/{pmcid}/fullTextXML", timeout=15))
     except Exception as err:
         print(f"[volltext] {study.get('doi')}: {err}")
         return study

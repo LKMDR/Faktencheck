@@ -222,6 +222,15 @@ class StructuredAnswer(unittest.TestCase):
             del os.environ["ANTHROPIC_API_KEY"]
 
 
+class Breaker(unittest.TestCase):
+    def test_failing_service_is_skipped(self):
+        from app.pipeline import http
+        http._FAILURES["kaputt.example"] = http.BREAKER_LIMIT
+        with self.assertRaises(http.ServiceUnavailable):
+            http.get_text("https://kaputt.example/x")
+        http._FAILURES.clear()
+
+
 class Cache(unittest.TestCase):
     def test_roundtrip_and_word_order(self):
         cache.put("Kaffee stört den Schlaf", {"ok": 1})

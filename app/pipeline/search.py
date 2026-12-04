@@ -11,6 +11,7 @@ Jede Studie wird in ein einheitliches dict überführt:
 import os
 import re
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 
 from .http import get_json, get_text
 
@@ -154,13 +155,22 @@ def expand_queries(queries: list[str]) -> list[str]:
 
 
 def search_all(queries: list[str], per_query: int = 6) -> list[dict]:
+    """Alle Suchanfragen in beiden Datenbanken gleichzeitig (statt nacheinander)."""
+    jobs = [(fn, q) for q in expand_queries(queries) for fn in (search_pubmed, search_openalex)]
+
+    def run(job):
+        fn, q = job
+        try:
+            return fn(q, per_query)
+        except Exception as err:  # eine Quelle darf ausfallen, die andere läuft weiter
+            print(f"[search] {fn.__name__} fehlgeschlagen: {err}")
+            return []
+
     studies: list[dict] = []
-    for q in expand_queries(queries):
-        for fn in (search_pubmed, search_openalex):
-            try:
-                studies.extend(fn(q, per_query))
-            except Exception as err:  # eine Quelle darf ausfallen, die andere läuft weiter
-                print(f"[search] {fn.__name__} fehlgeschlagen: {err}")
+    # PubMed erlaubt ohne Schlüssel nur ~3 Anfragen/Sekunde – daher höchstens 3 gleichzeitig
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for found in pool.map(run, jobs):
+            studies.extend(found)
     return merge_by_doi(studies)
 
 

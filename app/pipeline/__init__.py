@@ -2,6 +2,8 @@
 
 Die App urteilt nicht über die Behauptung – sie legt die Studien beider Seiten offen.
 """
+from concurrent.futures import ThreadPoolExecutor
+
 from . import cache
 from .claims import extract_claims
 from .fulltext import load_context
@@ -36,7 +38,8 @@ def check_claim(claim: str, queries: list[str]) -> dict:
         raw = [s for s in raw if s["doi"] not in replaced]
         studies, more_dropped = filter_and_rank(merge_by_doi(raw))
 
-    selected = [load_context(s) for s in studies[:12]]  # Kontext: Volltext lesen, wo frei verfügbar
+    with ThreadPoolExecutor(max_workers=4) as pool:  # Kontext: Volltext lesen, wo frei verfügbar
+        selected = list(pool.map(load_context, studies[:12]))
     buckets = judge(claim, selected)
     result = {
         "behauptung": claim,

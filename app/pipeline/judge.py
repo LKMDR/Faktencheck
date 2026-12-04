@@ -14,6 +14,7 @@ Schutzmechanismen:
 """
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor
 
 from .llm import ask_json
 
@@ -108,25 +109,31 @@ def _listing(chunk: list[dict], offset: int) -> str:
     return "\n\n".join(parts)
 
 
-def _rate(system: str, claim: str, studies: list[dict]) -> tuple[list[dict], bool]:
-    judgements, causal_votes = [], []
-    for start in range(0, len(studies), BATCH):
-        chunk = studies[start:start + BATCH]
-        data = ask_json(system, f"Behauptung: {claim}\n\nStudien:\n{_listing(chunk, start)}", SCHEMA, max_tokens=4000)
-        judgements.extend(j for j in data.get("bewertungen", []) if isinstance(j, dict))
-        causal_votes.append(bool(data.get("kausal")))
-    return judgements, any(causal_votes)
+def _rate_chunk(args) -> dict:
+    system, claim, chunk, start = args
+    try:
+        return ask_json(system, f"Behauptung: {claim}\n\nStudien:\n{_listing(chunk, start)}", SCHEMA, max_tokens=4000)
+    except Exception as err:  # ein Paket darf scheitern – seine Studien landen dann bei „unklar“
+        print(f"[einordnung] Paket ab Studie {start + 1} fehlgeschlagen: {err}")
+        return {}
 
 
 def judge(claim: str, studies: list[dict]) -> dict:
     if not studies:
         return {"pro": [], "contra": [], "unklar": [], "kausal": False}
-    first, causal = _rate(SYSTEM, claim, studies)
-    second = None
-    if USE_SECOND_OPINION:
-        second, causal2 = _rate(SECOND_OPINION, claim, studies)
-        causal = causal or causal2
-    return sort_judgements(studies, first, causal, second)
+    systems = [SYSTEM] + ([SECOND_OPINION] if USE_SECOND_OPINION else [])
+    jobs = [(sys_, claim, studies[i:i + BATCH], i) for sys_ in systems for i in range(0, len(studies), BATCH)]
+    with ThreadPoolExecutor(max_workers=4) as pool:  # alle Pakete und beide Prüfungen gleichzeitig
+        answers = list(pool.map(_rate_chunk, jobs))
+    per_system: dict[str, list] = {sys_: [] for sys_ in systems}
+    causal = False
+    for (sys_, *_), data in zip(jobs, answers):
+        per_system[sys_].extend(j for j in data.get("bewertungen", []) if isinstance(j, dict))
+        causal = causal or bool(data.get("kausal"))
+    second = per_system.get(SECOND_OPINION) if USE_SECOND_OPINION else None
+    if not per_system[SYSTEM]:
+        raise RuntimeError("Einordnung durch die KI ist vollständig fehlgeschlagen")
+    return sort_judgements(studies, per_system[SYSTEM], causal, second)
 
 
 def design_of(study: dict) -> str | None:
