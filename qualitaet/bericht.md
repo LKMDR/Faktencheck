@@ -1,6 +1,23 @@
-# Qualitätstest – 04.12.2026 16:38 UTC
+# Qualitätstest – 04.12.2026 16:49 UTC
 
-Modus: **nur Studiensuche (kein API-Schlüssel hinterlegt)**
+Modus: **komplett (Suche + KI-Einordnung)**
+
+## Zusammenfassung
+
+**0 von 10** Behauptungen wie erwartet eingeordnet.
+
+| Behauptung | erwartet | Checker | |
+|---|---|---|---|
+| Rauchen erhöht das Risiko für Lungenkrebs | pro | Fehler | ❌ |
+| Impfungen verursachen Autismus | contra | Fehler | ❌ |
+| Zucker macht Kinder hyperaktiv | contra | Fehler | ❌ |
+| Kreatin schadet den Nieren gesunder Menschen | contra | Fehler | ❌ |
+| Regelmäßige Bewegung senkt das Risiko für Depressionen | pro | Fehler | ❌ |
+| Musik von Mozart macht Babys schlauer | contra | Fehler | ❌ |
+| Vitamin C verhindert Erkältungen | contra | Fehler | ❌ |
+| Kaffee nach 14 Uhr verschlechtert den Schlaf | pro | Fehler | ❌ |
+| Intervallfasten führt zu mehr Gewichtsverlust als normale Diät | gemischt | Fehler | ❌ |
+| Dehnen vor dem Sport verhindert Verletzungen | contra | Fehler | ❌ |
 
 ## Rauchen erhöht das Risiko für Lungenkrebs
 Erwartet: **pro** · Suchanfragen: smoking lung cancer risk, tobacco lung carcinoma cohort
@@ -12,7 +29,8 @@ Erwartet: **pro** · Suchanfragen: smoking lung cancer risk, tobacco lung carcin
   - Kohortenstudie · 2022 · Lung cancer (Amsterdam, Netherlands) · [Neighborhood disadvantage and lung cancer risk in a national cohort of never smoking Black](https://doi.org/10.1016/j.lungcan.2022.08.022)
   - Kohortenstudie · 2006 · Thorax · [Impaired lung function and lung cancer incidence in a cohort of Swedish construction worke](https://doi.org/10.1136/thx.2006.064196)
   - Sonstige Studie · 2024 · Journal of Oncology Research and Therapy · [Vaping, Smoking and Lung Cancer Risk](https://doi.org/10.29011/2574-710x.10229)
-- Dauer: 4 s
+- ⚠️ Fehler: Anfrage fehlgeschlagen: https://api.anthropic.com/v1/messages
+- Dauer: 10 s
 
 ## Impfungen verursachen Autismus
 Erwartet: **contra** · Suchanfragen: vaccines autism, MMR vaccine autism risk
@@ -24,11 +42,12 @@ Erwartet: **contra** · Suchanfragen: vaccines autism, MMR vaccine autism risk
   - Kohortenstudie · 2025 · Annals of internal medicine · [Aluminum-Adsorbed Vaccines and Chronic Diseases in Childhood : A Nationwide Cohort Study.](https://doi.org/10.7326/annals-25-00997)
   - Kohortenstudie · 2019 · Annals of internal medicine · [Measles, Mumps, Rubella Vaccination and Autism: A Nationwide Cohort Study.](https://doi.org/10.7326/m18-2101)
   - Sonstige Studie · 2025 · PLoS biology · [Vaccines work… and do not cause autism.](https://doi.org/10.1371/journal.pbio.3003143)
-- Dauer: 3 s
+- ⚠️ Fehler: Anfrage fehlgeschlagen: https://api.anthropic.com/v1/messages
+- Dauer: 9 s
 
 ## Zucker macht Kinder hyperaktiv
 Erwartet: **contra** · Suchanfragen: sugar hyperactivity children, sucrose behavior children double blind
-- Treffer roh: 20 · nach Urquellen-Filter: 12 · aussortiert: Preprint (nicht begutachtet) (2), Zeitschrift nicht seriös indexiert (1), keine DOI (1)
+- Treffer roh: 21 · nach Urquellen-Filter: 12 · aussortiert: Preprint (nicht begutachtet) (2), Zeitschrift nicht seriös indexiert (1), keine DOI (1)
 - Top-Studien nach Evidenz:
   - Meta-Analyse · 2026 · Frontiers in Nutrition · [Sugar-sweetened beverage consumption and attention-deficit/hyperactivity disorder symptoms](https://doi.org/10.3389/fnut.2026.1858738)
   - Meta-Analyse · 2020 · Complementary therapies in medicine · [Sugar consumption, sugar sweetened beverages and Attention Deficit Hyperactivity Disorder:](https://doi.org/10.1016/j.ctim.2020.102512)
@@ -36,7 +55,8 @@ Erwartet: **contra** · Suchanfragen: sugar hyperactivity children, sucrose beha
   - RCT · 2020 · Journal of paediatrics and child health · [Oral sucrose for analgesia in children aged between 3 months and 3 years undergoing transu](https://doi.org/10.1111/jpc.14559)
   - RCT · 2004 · BMC psychiatry · [Zinc sulfate as an adjunct to methylphenidate for the treatment of attention deficit hyper](https://doi.org/10.1186/1471-244x-4-9)
   - RCT · 1994 · The New England journal of medicine · [Effects of diets high in sucrose or aspartame on the behavior and cognitive performance of](https://doi.org/10.1056/nejm199402033300501)
-- Dauer: 3 s
+- ⚠️ Fehler: Anfrage fehlgeschlagen: https://api.anthropic.com/v1/messages
+- Dauer: 9 s
 
 ## Kreatin schadet den Nieren gesunder Menschen
 Erwartet: **contra** · Suchanfragen: creatine supplementation kidney function, creatine renal safety healthy
@@ -44,11 +64,12 @@ Erwartet: **contra** · Suchanfragen: creatine supplementation kidney function, 
 - Top-Studien nach Evidenz:
   - Meta-Analyse · 2025 · BMC nephrology · [Effect of creatine supplementation on kidney function: a systematic review and meta-analys](https://doi.org/10.1186/s12882-025-04558-6)
   - Meta-Analyse · 2026 · Journal of renal nutrition : the officia · [The Effect of Creatine Supplementation on Kidney Function: A Systematic Review and Meta-An](https://doi.org/10.1053/j.jrn.2026.04.010)
-  - Meta-Analyse · 2026 · International urology and nephrology · [Impact of creatine supplementation on kidney health: a systematic review and meta-analysis](https://doi.org/10.1007/s11255-026-05287-x)
+  - Meta-Analyse · 2026 · International urology and nephrology · [Creatine supplementation and kidney function in healthy, physically active adults: a syste](https://doi.org/10.1007/s11255-026-05495-5)
   - Meta-Analyse · 2019 · Journal of renal nutrition : the officia · [Effects of Creatine Supplementation on Renal Function: A Systematic Review and Meta-Analys](https://doi.org/10.1053/j.jrn.2019.05.004)
   - RCT · 2023 · Advances in therapy · [Safety, Tolerability and Pharmacokinetics of Single and Multiple Doses of Mirogabalin in H](https://doi.org/10.1007/s12325-022-02424-7)
   - Sonstige Studie · 2026 · European Journal of Translational and Cl · [Influence of whey protein and creatine supplementation on liver and kidney function](https://doi.org/10.31373/ejtcm/219510)
-- Dauer: 3 s
+- ⚠️ Fehler: Anfrage fehlgeschlagen: https://api.anthropic.com/v1/messages
+- Dauer: 9 s
 
 ## Regelmäßige Bewegung senkt das Risiko für Depressionen
 Erwartet: **pro** · Suchanfragen: physical activity depression risk, exercise depressive symptoms meta-analysis
@@ -60,7 +81,8 @@ Erwartet: **pro** · Suchanfragen: physical activity depression risk, exercise d
   - Meta-Analyse · 2025 · International journal of mental health n · [The Effects of Aerobic and Resistance Exercise on Depression and Anxiety: Systematic Revie](https://doi.org/10.1111/inm.70054)
   - Meta-Analyse · 2025 · JAMA network open · [Exercise Interventions for Depression, Anxiety, and Quality of Life in Older Adults With C](https://doi.org/10.1001/jamanetworkopen.2024.57859)
   - Meta-Analyse · 2024 · BMJ (Clinical research ed.) · [Effect of exercise for depression: systematic review and network meta-analysis of randomis](https://doi.org/10.1136/bmj-2023-075847)
-- Dauer: 3 s
+- ⚠️ Fehler: Anfrage fehlgeschlagen: https://api.anthropic.com/v1/messages
+- Dauer: 14 s
 
 ## Musik von Mozart macht Babys schlauer
 Erwartet: **contra** · Suchanfragen: Mozart effect intelligence, music listening spatial reasoning
@@ -72,7 +94,8 @@ Erwartet: **contra** · Suchanfragen: Mozart effect intelligence, music listenin
   - Sonstige Studie · 2021 · Infinity Journal · [THE RELATIONSHIP BETWEEN MUSICAL INTELLIGENCE AND THE ENHANCEMENT OF MATHEMATICAL CONNECTI](https://doi.org/10.22460/infinity.v10i2.p191-202)
   - Sonstige Studie · 2020 · Psychological research · [The effects of music on spatial reasoning.](https://doi.org/10.1007/s00426-019-01182-6)
   - Sonstige Studie · 2016 · Psychomusicology Music Mind and Brain · [Listening to classical music results in a positive correlation between spatial reasoning a](https://doi.org/10.1037/pmu0000139)
-- Dauer: 3 s
+- ⚠️ Fehler: Anfrage fehlgeschlagen: https://api.anthropic.com/v1/messages
+- Dauer: 12 s
 
 ## Vitamin C verhindert Erkältungen
 Erwartet: **contra** · Suchanfragen: vitamin C common cold prevention, ascorbic acid upper respiratory infection
@@ -84,7 +107,8 @@ Erwartet: **contra** · Suchanfragen: vitamin C common cold prevention, ascorbic
   - Narratives Review · 2025 · Polish archives of internal medicine · [Vitamin C for the common cold and pneumonia.](https://doi.org/10.20452/pamw.16926)
   - Narratives Review · 2023 · Inflammopharmacology · [The effects of vitamin C on respiratory, allergic and immunological diseases: an experimen](https://doi.org/10.1007/s10787-023-01169-1)
   - Narratives Review · 2020 · Frontiers in immunology · [The Long History of Vitamin C: From Prevention of the Common Cold to Potential Aid in the ](https://doi.org/10.3389/fimmu.2020.574029)
-- Dauer: 4 s
+- ⚠️ Fehler: Anfrage fehlgeschlagen: https://api.anthropic.com/v1/messages
+- Dauer: 10 s
 
 ## Kaffee nach 14 Uhr verschlechtert den Schlaf
 Erwartet: **pro** · Suchanfragen: caffeine afternoon slow wave sleep, caffeine timing sleep quality
@@ -96,7 +120,8 @@ Erwartet: **pro** · Suchanfragen: caffeine afternoon slow wave sleep, caffeine 
   - Narratives Review · 2025 · Sports Medicine · [Caffeine and Sports Performance: The Conflict between Caffeine Intake to Enhance Performan](https://doi.org/10.1007/s40279-025-02245-y)
   - Sonstige Studie · 2024 · Nutrients · [Caffeine Intake Alters Recovery Sleep after Sleep Deprivation](https://doi.org/10.3390/nu16203442)
   - Narratives Review · 2024 · Progress in brain research · [Coffee and sleep: Benefits and risks.](https://doi.org/10.1016/bs.pbr.2024.06.014)
-- Dauer: 2 s
+- ⚠️ Fehler: Anfrage fehlgeschlagen: https://api.anthropic.com/v1/messages
+- Dauer: 9 s
 
 ## Intervallfasten führt zu mehr Gewichtsverlust als normale Diät
 Erwartet: **gemischt** · Suchanfragen: intermittent fasting versus calorie restriction weight loss, time restricted eating randomized trial weight
@@ -108,7 +133,8 @@ Erwartet: **gemischt** · Suchanfragen: intermittent fasting versus calorie rest
   - Systematisches Review · 2025 · Primary care diabetes · [Intermittent fasting versus continuous caloric restriction for glycemic control and weight](https://doi.org/10.1016/j.pcd.2025.02.006)
   - RCT · 2025 · Obesity · [Time‐restricted eating, caloric reduction, and unrestricted eating effects on weight and m](https://doi.org/10.1002/oby.24252)
   - RCT · 2023 · JAMA network open · [Effect of Time-Restricted Eating on Weight Loss in Adults With Type 2 Diabetes: A Randomiz](https://doi.org/10.1001/jamanetworkopen.2023.39337)
-- Dauer: 3 s
+- ⚠️ Fehler: Anfrage fehlgeschlagen: https://api.anthropic.com/v1/messages
+- Dauer: 9 s
 
 ## Dehnen vor dem Sport verhindert Verletzungen
 Erwartet: **contra** · Suchanfragen: stretching before exercise injury prevention, static stretching injury risk
@@ -120,5 +146,6 @@ Erwartet: **contra** · Suchanfragen: stretching before exercise injury preventi
   - Systematisches Review · 2023 · British journal of sports medicine · [Diagnosis, prevention and treatment of common shoulder injuries in sport: grading the evid](https://doi.org/10.1136/bjsports-2022-105674)
   - Systematisches Review · 2016 · Applied physiology, nutrition, and metab · [Acute effects of muscle stretching on physical performance, range of motion, and injury in](https://doi.org/10.1139/apnm-2015-0235)
   - Systematisches Review · 2008 · Research in Sports Medicine · [A Systematic Review into the Efficacy of Static Stretching as Part of a Warm-Up for the Pr](https://doi.org/10.1080/15438620802310784)
-- Dauer: 3 s
+- ⚠️ Fehler: Anfrage fehlgeschlagen: https://api.anthropic.com/v1/messages
+- Dauer: 8 s
 
