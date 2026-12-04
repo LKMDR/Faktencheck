@@ -46,6 +46,10 @@ def parse_pubmed_xml(xml: str) -> list[dict]:
             if aid.get("IdType") == "doi" and aid.text:
                 doi = aid.text.strip().lower()
                 break
+        pmcid = None  # ID des frei zugänglichen Volltexts in PubMed Central, falls vorhanden
+        for aid in art.findall("./PubmedData/ArticleIdList/ArticleId"):
+            if aid.get("IdType") == "pmc" and aid.text:
+                pmcid = aid.text.strip()
         if doi is None:  # Fallback: DOI direkt am Artikel (ELocationID)
             for eid in art.findall(".//Article/ELocationID"):
                 if eid.get("EIdType") == "doi" and eid.text:
@@ -60,6 +64,7 @@ def parse_pubmed_xml(xml: str) -> list[dict]:
         out.append({
             "doi": doi,
             "pmid": art.findtext(".//PMID"),
+            "pmcid": pmcid,
             "title": "".join(art.find(".//ArticleTitle").itertext()).strip() if art.find(".//ArticleTitle") is not None else "",
             "year": int(year) if year and year.isdigit() else None,
             "journal": art.findtext(".//Journal/Title") or "",
@@ -113,6 +118,7 @@ def openalex_to_study(w: dict) -> dict:
     return {
         "doi": doi,
         "pmid": None,
+        "pmcid": None,
         "title": w.get("title") or "",
         "year": w.get("publication_year"),
         "journal": src.get("display_name") or "",
@@ -189,8 +195,8 @@ def merge_by_doi(studies: list[dict]) -> list[dict]:
             merged[key] = s
             continue
         m = merged[key]
-        for field in ("cited_by", "openalex_id"):
-            m[field] = m[field] or s[field]
+        for field in ("cited_by", "openalex_id", "pmcid"):
+            m[field] = m.get(field) or s.get(field)
         m["referenced_works"] = m["referenced_works"] or s["referenced_works"]
         m["retracted"] = m["retracted"] or s["retracted"]
         m["indexed"] = m["indexed"] or s["indexed"]

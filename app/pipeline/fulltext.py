@@ -7,12 +7,14 @@ zusätzlich Ergebnisse, Diskussion, Schlussfolgerung und Limitationen.
 
 Nicht frei zugängliche Studien bleiben auf das Abstract beschränkt – das wird in der App angezeigt.
 """
+import os
 import re
 import xml.etree.ElementTree as ET
 
 from .http import get_json, get_text
 
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+NCBI = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 
 # Abschnitte, die für das Verständnis zählen, und wie viel wir davon höchstens lesen (Zeichen)
 SECTIONS = [
@@ -59,17 +61,31 @@ def extract_sections(xml: str) -> dict[str, str]:
     return found
 
 
+def fetch_sections(pmcid: str) -> dict[str, str]:
+    """Volltext aus PubMed Central holen – zuerst bei NCBI, sonst bei Europe PMC (zwei unabhängige Quellen)."""
+    try:
+        params = {"db": "pmc", "id": pmcid.replace("PMC", ""), "retmode": "xml"}
+        if os.getenv("NCBI_API_KEY"):
+            params["api_key"] = os.environ["NCBI_API_KEY"]
+        sections = extract_sections(get_text(NCBI, params, timeout=15))
+        if sections:
+            return sections
+    except Exception as err:
+        print(f"[volltext] NCBI {pmcid}: {err}")
+    return extract_sections(get_text(f"{EPMC}/{pmcid}/fullTextXML", timeout=15))
+
+
 def load_context(study: dict) -> dict:
     """Ergänzt eine Studie um 'kontext' (gelesener Volltext) und 'gelesen' (was gelesen wurde)."""
     study["kontext"] = ""
     study["gelesen"] = "nur Zusammenfassung (Abstract)"
-    if not study.get("doi"):
+    if not study.get("doi") and not study.get("pmcid"):
         return study
     try:
-        pmcid = find_pmcid(study["doi"])
+        pmcid = study.get("pmcid") or find_pmcid(study["doi"])
         if not pmcid:
             return study
-        sections = extract_sections(get_text(f"{EPMC}/{pmcid}/fullTextXML", timeout=15))
+        sections = fetch_sections(pmcid)
     except Exception as err:
         print(f"[volltext] {study.get('doi')}: {err}")
         return study

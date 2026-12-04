@@ -209,15 +209,17 @@ class StructuredAnswer(unittest.TestCase):
     def test_tool_answer_with_quotes_is_read(self):
         from unittest import mock
         from app.pipeline import llm
-        fake = {"content": [{"type": "tool_use", "name": "antwort",
-                             "input": {"bewertungen": [{"nr": 1, "haltung": "pro", "beleg": 'Sie sagten "nein".', "kurz": "x"}]}}]}
+        import json as _json
+        payload = {"bewertungen": [{"nr": 1, "haltung": "pro", "beleg": 'Sie sagten "nein".', "kurz": "x"}]}
+        fake = {"stop_reason": "end_turn", "content": [{"type": "text", "text": _json.dumps(payload)}]}
         os.environ["ANTHROPIC_API_KEY"] = "sk-test"
         try:
             with mock.patch.object(llm, "post_json", return_value=fake) as call:
                 out = llm.ask_json("s", "u", {"type": "object"})
             self.assertEqual(out["bewertungen"][0]["beleg"], 'Sie sagten "nein".')
             sent = call.call_args[0][1]
-            self.assertEqual(sent["tool_choice"], {"type": "tool", "name": "antwort"})
+            self.assertEqual(sent["output_config"]["format"]["type"], "json_schema")
+            self.assertFalse(sent["output_config"]["format"]["schema"]["additionalProperties"])
         finally:
             del os.environ["ANTHROPIC_API_KEY"]
 
@@ -225,10 +227,23 @@ class StructuredAnswer(unittest.TestCase):
 class Breaker(unittest.TestCase):
     def test_failing_service_is_skipped(self):
         from app.pipeline import http
+        import time as _t
         http._FAILURES["kaputt.example"] = http.BREAKER_LIMIT
+        http._PAUSED_UNTIL["kaputt.example"] = _t.time() + 60
         with self.assertRaises(http.ServiceUnavailable):
             http.get_text("https://kaputt.example/x")
         http._FAILURES.clear()
+        http._PAUSED_UNTIL.clear()
+
+
+class PmcId(unittest.TestCase):
+    def test_pmcid_is_read(self):
+        xml = """<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>1</PMID><Article>
+        <Journal><JournalIssue><PubDate><Year>2020</Year></PubDate></JournalIssue><Title>J</Title></Journal>
+        <ArticleTitle>T</ArticleTitle><Abstract><AbstractText>A.</AbstractText></Abstract></Article></MedlineCitation>
+        <PubmedData><ArticleIdList><ArticleId IdType="doi">10.1/x</ArticleId><ArticleId IdType="pmc">PMC123</ArticleId>
+        </ArticleIdList></PubmedData></PubmedArticle></PubmedArticleSet>"""
+        self.assertEqual(parse_pubmed_xml(xml)[0]["pmcid"], "PMC123")
 
 
 class Cache(unittest.TestCase):

@@ -37,26 +37,38 @@ def _call(payload: dict) -> dict:
     return resp
 
 
-def ask_json(system: str, user: str, schema: dict, max_tokens: int = 2000) -> dict:
-    """Fragt das Modell mit festem Antwortformat (Tool-Aufruf mit JSON-Schema).
+def _strict(schema):
+    """Strukturierte Ausgaben verlangen additionalProperties: false bei jedem Objekt."""
+    if isinstance(schema, dict):
+        out = {k: _strict(v) for k, v in schema.items()}
+        if out.get("type") == "object":
+            out.setdefault("additionalProperties", False)
+        return out
+    if isinstance(schema, list):
+        return [_strict(v) for v in schema]
+    return schema
 
-    Die API liefert die Antwort dann als fertig geparstes Objekt – kein fehleranfälliges
-    Herauslesen von JSON aus Text, auch wenn Zitate Anführungszeichen enthalten.
+
+def ask_json(system: str, user: str, schema: dict, max_tokens: int = 2000) -> dict:
+    """Fragt das Modell mit festem Antwortformat (JSON-Schema über output_config).
+
+    Die API garantiert dann gültiges JSON passend zum Schema – auch wenn Zitate Anführungszeichen
+    enthalten. Funktioniert laut Anthropic-Doku mit allen Modellen.
     """
     resp = _call({
         "model": MODEL,
         "max_tokens": max_tokens,
-        "system": system + "\nGib deine Antwort ausschließlich über das Werkzeug „antwort“.",
+        "system": system,
         "messages": [{"role": "user", "content": user}],
-        "tools": [{"name": "antwort", "description": "Strukturierte Antwort", "input_schema": schema}],
-        "tool_choice": {"type": "tool", "name": "antwort"},
+        "output_config": {"format": {"type": "json_schema", "schema": _strict(schema)}},
     })
     if resp.get("stop_reason") == "max_tokens":
         raise ValueError("Antwort der KI wurde abgeschnitten (Längenlimit) – weniger Studien pro Anfrage schicken")
-    for block in resp.get("content", []):
-        if block.get("type") == "tool_use":
-            return block.get("input") or {}
-    raise ValueError("Modell hat keine strukturierte Antwort geliefert")
+    if resp.get("stop_reason") == "refusal":
+        raise ValueError("KI hat die Antwort verweigert")
+    text = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+    return json.loads(text)
+
 
 
 def extract_json(text: str):

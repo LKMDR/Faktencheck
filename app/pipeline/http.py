@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -20,7 +21,12 @@ USER_AGENT = f"Faktencheck/0.1 (mailto:{os.getenv('CONTACT_EMAIL', 'kontakt@exam
 
 # Dienste, die in diesem Lauf wiederholt versagt haben, werden übersprungen (spart Wartezeit)
 _FAILURES: dict[str, int] = {}
-BREAKER_LIMIT = 4
+_PAUSED_UNTIL: dict[str, float] = {}
+BREAKER_LIMIT = 4      # so viele Fehler hintereinander …
+BREAKER_PAUSE = 60.0   # … dann diesen Dienst so viele Sekunden pausieren, danach neu versuchen
+_THROTTLE = {"eutils.ncbi.nlm.nih.gov": 0.12 if os.getenv("NCBI_API_KEY") else 0.35}  # NCBI: max. 3 bzw. 10 Anfragen/Sekunde
+_LAST_CALL: dict[str, float] = {}
+_LOCK = threading.Lock()
 
 
 class ServiceUnavailable(RuntimeError):
@@ -48,7 +54,16 @@ def post_json(url: str, payload: dict, headers: dict, timeout: int = 60) -> dict
 def _request(url, data, headers, retries, timeout) -> str:
     host = urllib.parse.urlsplit(url).netloc
     if _FAILURES.get(host, 0) >= BREAKER_LIMIT:
-        raise ServiceUnavailable(f"{host} vorübergehend übersprungen (zu viele Fehler in diesem Lauf)")
+        if time.time() < _PAUSED_UNTIL.get(host, 0):
+            raise ServiceUnavailable(f"{host} kurz pausiert (zu viele Fehler hintereinander)")
+        _FAILURES[host] = BREAKER_LIMIT - 1  # Pause vorbei: noch ein Versuch
+    gap = _THROTTLE.get(host)
+    if gap:
+        with _LOCK:
+            wait = _LAST_CALL.get(host, 0) + gap - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            _LAST_CALL[host] = time.time()
     headers = {"User-Agent": USER_AGENT, **headers}
     last_err = None
     for attempt in range(retries + 1):
@@ -65,10 +80,13 @@ def _request(url, data, headers, retries, timeout) -> str:
                 break
             if err.code == 429 and "budget" in detail.lower():  # Tageskontingent leer – heute zwecklos
                 _FAILURES[host] = BREAKER_LIMIT
+                _PAUSED_UNTIL[host] = time.time() + 24 * 3600
                 break
             time.sleep(1.0 * (attempt + 1))
         except Exception as err:  # Netzwerkfehler, Zeitüberschreitung …
             last_err = RuntimeError(redact(err))
             time.sleep(1.5 * (attempt + 1))
     _FAILURES[host] = _FAILURES.get(host, 0) + 1
+    if _FAILURES[host] >= BREAKER_LIMIT and _PAUSED_UNTIL.get(host, 0) < time.time():
+        _PAUSED_UNTIL[host] = time.time() + BREAKER_PAUSE
     raise RuntimeError(redact(f"Anfrage an {host} fehlgeschlagen – {last_err}")) from None

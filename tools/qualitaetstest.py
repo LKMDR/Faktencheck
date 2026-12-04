@@ -22,8 +22,9 @@ from app.pipeline.http import redact  # noqa: E402
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASES = os.path.join(HERE, "qualitaet", "testfaelle.txt")
 KEYS = os.path.join(HERE, "qualitaet", "schluesselstudien.txt")
-REPORT = os.path.join(HERE, "qualitaet", "bericht.md")
-SAMPLE = os.path.join(HERE, "qualitaet", "stichprobe.md")
+_TAG = re.sub(r"[^a-z0-9.-]", "", os.getenv("LLM_MODEL", "standard").lower())
+REPORT = os.path.join(HERE, "qualitaet", f"bericht-{_TAG}.md")      # pro Modell eigene Datei,
+SAMPLE = os.path.join(HERE, "qualitaet", f"stichprobe-{_TAG}.md")   # damit sich Läufe nicht überschreiben
 SIDE = {"dafür": "pro", "dagegen": "contra"}
 
 
