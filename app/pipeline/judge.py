@@ -18,7 +18,28 @@ Regeln:
 - "beleg" muss ein vollständiger Satz sein, wörtlich und unverändert aus dem Abstract kopiert.
 - "kurz" = ein deutscher Satz, was die Studie gefunden hat (keine Übertreibung).
 - Achte auf Unterschiede zwischen Behauptung und Studie (Tiere statt Menschen, andere Dosis, Korrelation statt Kausalität) und nenne sie in "einschraenkung".
-Format: {"bewertungen": [{"nr": 1, "haltung": "pro|contra|unklar", "beleg": "...", "kurz": "...", "einschraenkung": "..."}]}"""
+Bewerte jede Studie genau einmal."""
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "bewertungen": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "nr": {"type": "integer"},
+                    "haltung": {"type": "string", "enum": ["pro", "contra", "unklar"]},
+                    "beleg": {"type": "string", "description": "Ein Satz, wörtlich aus dem Abstract kopiert"},
+                    "kurz": {"type": "string", "description": "Ein deutscher Satz: was die Studie gefunden hat"},
+                    "einschraenkung": {"type": "string"},
+                },
+                "required": ["nr", "haltung", "beleg", "kurz"],
+            },
+        }
+    },
+    "required": ["bewertungen"],
+}
 
 
 def _norm(text: str) -> str:
@@ -37,7 +58,7 @@ def judge(claim: str, studies: list[dict]) -> dict:
         f"[{i}] {s['title']} ({s.get('year')}, {s['study_type']})\n{s['abstract'][:2500]}"
         for i, s in enumerate(studies, 1)
     )
-    data = ask_json(SYSTEM, f"Behauptung: {claim}\n\nStudien:\n{listing}", max_tokens=3000)
+    data = ask_json(SYSTEM, f"Behauptung: {claim}\n\nStudien:\n{listing}", SCHEMA, max_tokens=4000)
     return sort_judgements(studies, data.get("bewertungen", []))
 
 

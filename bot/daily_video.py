@@ -41,7 +41,23 @@ Aufbau in genau 5 Folien:
  5. "Selbst prüfen? Link in Bio – {APP_URL}"
 Jede Folie: "bild" = kurzer Bildschirmtext (max. 12 Wörter), "sprecher" = gesprochener Satz (max. 25 Wörter).
 Dazu "beschreibung": Videobeschreibung mit den DOI-Links der genannten Studien und 5 Hashtags.
-Format: {{"folien": [{{"bild": "...", "sprecher": "..."}}], "beschreibung": "..."}}"""
+"""
+
+SCRIPT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "folien": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"bild": {"type": "string"}, "sprecher": {"type": "string"}},
+                "required": ["bild", "sprecher"],
+            },
+        },
+        "beschreibung": {"type": "string"},
+    },
+    "required": ["folien", "beschreibung"],
+}
 
 
 def next_claim() -> tuple[str, list[str]] | None:
@@ -59,7 +75,7 @@ def make_script(claim: str, result: dict) -> dict:
     for side in ("pro", "contra"):
         slim[side] = [{k: s[k] for k in ("titel", "jahr", "studientyp", "kurz", "link", "einschraenkung")}
                       for s in result[side][:3]]
-    return ask_json(SCRIPT_SYSTEM, json.dumps(slim, ensure_ascii=False))
+    return ask_json(SCRIPT_SYSTEM, json.dumps(slim, ensure_ascii=False), SCRIPT_SCHEMA)
 
 
 def tts(text: str, path: str) -> float | None:

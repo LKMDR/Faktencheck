@@ -129,6 +129,23 @@ class Secrets(unittest.TestCase):
             del os.environ["ANTHROPIC_API_KEY"]
 
 
+class StructuredAnswer(unittest.TestCase):
+    def test_tool_answer_with_quotes_is_read(self):
+        from unittest import mock
+        from app.pipeline import llm
+        fake = {"content": [{"type": "tool_use", "name": "antwort",
+                             "input": {"bewertungen": [{"nr": 1, "haltung": "pro", "beleg": 'Sie sagten "nein".', "kurz": "x"}]}}]}
+        os.environ["ANTHROPIC_API_KEY"] = "sk-test"
+        try:
+            with mock.patch.object(llm, "post_json", return_value=fake) as call:
+                out = llm.ask_json("s", "u", {"type": "object"})
+            self.assertEqual(out["bewertungen"][0]["beleg"], 'Sie sagten "nein".')
+            sent = call.call_args[0][1]
+            self.assertEqual(sent["tool_choice"], {"type": "tool", "name": "antwort"})
+        finally:
+            del os.environ["ANTHROPIC_API_KEY"]
+
+
 class Cache(unittest.TestCase):
     def test_roundtrip_and_word_order(self):
         cache.put("Kaffee stört den Schlaf", {"ok": 1})
