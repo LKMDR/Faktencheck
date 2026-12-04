@@ -10,3 +10,9 @@ Vitamin C verhindert Erkältungen | contra | vitamin C common cold prevention | 
 Kaffee nach 14 Uhr verschlechtert den Schlaf | pro | caffeine afternoon slow wave sleep | caffeine timing sleep quality
 Intervallfasten führt zu mehr Gewichtsverlust als normale Diät | gemischt | intermittent fasting versus calorie restriction weight loss | time restricted eating randomized trial weight
 Dehnen vor dem Sport verhindert Verletzungen | contra | stretching before exercise injury prevention | static stretching injury risk
+# --- Kontrollfälle (ab 4.12. dazu, damit nicht nur auf die ersten 10 optimiert wird) ---
+Handystrahlung verursacht Hirntumore | contra | mobile phone use brain tumor risk | radiofrequency exposure glioma cohort
+Homöopathie wirkt besser als Placebo | contra | homeopathy versus placebo meta-analysis | homeopathy efficacy systematic review
+Sonnencreme schützt vor Hautkrebs | pro | sunscreen skin cancer prevention randomized | regular sunscreen use melanoma
+Meditation reduziert Angst | pro | mindfulness meditation anxiety meta-analysis | meditation programs psychological stress
+Omega-3-Kapseln senken das Herzinfarktrisiko | gemischt | omega-3 supplementation myocardial infarction | fish oil cardiovascular events randomized

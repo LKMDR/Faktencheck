@@ -17,12 +17,19 @@ Regeln:
 - Urteile NUR anhand des Abstracts, nicht nach Vorwissen.
 - "beleg" muss ein vollständiger Satz sein, wörtlich und unverändert aus dem Abstract kopiert.
 - "kurz" = ein deutscher Satz, was die Studie gefunden hat (keine Übertreibung).
+- Werte das HAUPTERGEBNIS der Studie für die Allgemeinbevölkerung bzw. die Gruppe, um die es in der Behauptung geht.
+  Ergebnisse von Untergruppen (z. B. nur Leistungssportler, nur Kranke) zählen nicht als pro/contra, sondern als "unklar" mit Hinweis in "einschraenkung".
+  Der "beleg" muss das Hauptergebnis wiedergeben, nicht eine Untergruppe.
+- "design": "experimentell" (randomisiert/kontrolliert oder Meta-Analyse solcher Studien), "beobachtend" (Kohorte, Fall-Kontrolle, Querschnitt oder Meta-Analyse solcher Studien), sonst "sonstiges".
+- "bezug": "direkt", wenn die Studie genau die Aussage der Behauptung prüft (gleiche Ursache, gleiche Wirkung, Menschen); "indirekt", wenn nur verwandt (andere Wirkung, z. B. ADHS-Diagnose statt kurzfristiges Verhalten, andere Gruppe, Tiere).
 - Achte auf Unterschiede zwischen Behauptung und Studie (Tiere statt Menschen, andere Dosis, Korrelation statt Kausalität) und nenne sie in "einschraenkung".
+- "kausal" (einmal für die Behauptung): true, wenn die Behauptung Ursache und Wirkung behauptet ("macht", "verursacht", "verhindert", "senkt", "schadet").
 Bewerte jede Studie genau einmal."""
 
 SCHEMA = {
     "type": "object",
     "properties": {
+        "kausal": {"type": "boolean", "description": "Behauptet die Aussage Ursache und Wirkung?"},
         "bewertungen": {
             "type": "array",
             "items": {
@@ -33,12 +40,14 @@ SCHEMA = {
                     "beleg": {"type": "string", "description": "Ein Satz, wörtlich aus dem Abstract kopiert"},
                     "kurz": {"type": "string", "description": "Ein deutscher Satz: was die Studie gefunden hat"},
                     "einschraenkung": {"type": "string"},
+                    "design": {"type": "string", "enum": ["experimentell", "beobachtend", "sonstiges"]},
+                    "bezug": {"type": "string", "enum": ["direkt", "indirekt"]},
                 },
-                "required": ["nr", "haltung", "beleg", "kurz"],
+                "required": ["nr", "haltung", "beleg", "kurz", "design", "bezug"],
             },
         }
     },
-    "required": ["bewertungen"],
+    "required": ["kausal", "bewertungen"],
 }
 
 
@@ -59,11 +68,25 @@ def judge(claim: str, studies: list[dict]) -> dict:
         for i, s in enumerate(studies, 1)
     )
     data = ask_json(SYSTEM, f"Behauptung: {claim}\n\nStudien:\n{listing}", SCHEMA, max_tokens=4000)
-    return sort_judgements(studies, data.get("bewertungen", []))
+    return sort_judgements(studies, data.get("bewertungen", []), bool(data.get("kausal")))
 
 
-def sort_judgements(studies: list[dict], judgements: list[dict]) -> dict:
-    result = {"pro": [], "contra": [], "unklar": []}
+def weight(item: dict, causal: bool) -> float:
+    """Gewicht einer Studie für das Gesamturteil.
+
+    Evidenzstufe als Basis; indirekte Studien zählen wenig; bei Ursache-Wirkungs-Aussagen
+    zählen Beobachtungsstudien (nur Zusammenhang) halb so viel wie Experimente.
+    """
+    w = float(item["evidenzstufe"])
+    if item.get("bezug") == "indirekt":
+        w *= 0.3
+    if causal and item.get("design") == "beobachtend":
+        w *= 0.5
+    return w
+
+
+def sort_judgements(studies: list[dict], judgements: list[dict], causal: bool = False) -> dict:
+    result = {"pro": [], "contra": [], "unklar": [], "kausal": causal}
     for j in judgements:
         idx = j.get("nr", 0) - 1
         if not 0 <= idx < len(studies):
@@ -83,15 +106,17 @@ def sort_judgements(studies: list[dict], judgements: list[dict]) -> dict:
             "beleg": j.get("beleg") if haltung != "unklar" else None,
             "kurz": j.get("kurz"),
             "einschraenkung": j.get("einschraenkung") or None,
+            "design": j.get("design") or "sonstiges",
+            "bezug": j.get("bezug") or "direkt",
         })
     return result
 
 
 def verdict(buckets: dict) -> str:
     """Neutrale Zusammenfassung der Studienlage – bewusst kein 'wahr/falsch'."""
-    def weight(items):
-        return sum(i["evidenzstufe"] for i in items)
-    pro, contra = weight(buckets["pro"]), weight(buckets["contra"])
+    causal = bool(buckets.get("kausal"))
+    pro = sum(weight(i, causal) for i in buckets["pro"])
+    contra = sum(weight(i, causal) for i in buckets["contra"])
     if pro == contra == 0:
         return "Keine belastbaren Studien gefunden"
     thin = " (dünne Studienlage)" if max(pro, contra) < 4 else ""

@@ -74,7 +74,7 @@ def main():
                 out.append(f"- **Ergebnis: {res['ergebnis']}** → {'✅ passt' if ok else '❌ weicht ab'}")
                 for side in ("pro", "contra"):
                     for s in res[side][:4]:
-                        out.append(f"  - {side.upper()}: {s['studientyp']} {s['jahr']} – {s['kurz']}")
+                        out.append(f"  - {side.upper()}: {s['studientyp']} {s['jahr']} ({s.get('design')}, {s.get('bezug')}) – {s['kurz']}")
                         if s.get("beleg"):
                             out.append(f"    > {s['beleg'][:300]}")
                 out.append(f"- Unklar eingeordnet: {len(res['unklar'])}")

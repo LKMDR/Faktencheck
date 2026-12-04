@@ -64,6 +64,13 @@ class Judge(unittest.TestCase):
         self.assertEqual(len(out["pro"]), 0)
         self.assertEqual(len(out["unklar"]), 1)
 
+    def test_causal_claim_prefers_experiments(self):
+        # Zucker-Fall: 2 Meta-Analysen von Beobachtungsstudien (indirekt: ADHS) vs. 1 Meta-Analyse von Experimenten
+        obs = {"evidenzstufe": 6, "design": "beobachtend", "bezug": "indirekt"}
+        exp = {"evidenzstufe": 6, "design": "experimentell", "bezug": "direkt"}
+        v = verdict({"pro": [obs, obs], "contra": [exp], "unklar": [], "kausal": True})
+        self.assertTrue(v.startswith("Studienlage spricht"), v)
+
     def test_verdict(self):
         item = {"evidenzstufe": 4}
         self.assertTrue(verdict({"pro": [item, item], "contra": [], "unklar": []}).startswith("Studienlage stützt"))
