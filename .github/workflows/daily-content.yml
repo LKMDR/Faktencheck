@@ -11,14 +11,15 @@ jobs:
   video:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
 
       - name: Werkzeuge installieren (ffmpeg, Schrift, Stimme)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install -q "piper-tts==1.2.0"
+          # Stimme ist optional: schlägt die Installation fehl, entsteht das Video ohne Ton.
+          pip install -q piper-tts || echo "::warning::Stimme nicht installiert – Video ohne Ton"
           mkdir -p voices
           curl -sL -o voices/de.onnx      https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx
           curl -sL -o voices/de.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json

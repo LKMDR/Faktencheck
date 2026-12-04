@@ -64,12 +64,20 @@ def make_script(claim: str, result: dict) -> dict:
 
 def tts(text: str, path: str) -> float | None:
     """Spricht den Text mit Piper ein. Gibt die Dauer in Sekunden zurück (oder None ohne Stimme)."""
-    if not PIPER_MODEL or not shutil.which("piper"):
+    if not PIPER_MODEL or not os.path.exists(PIPER_MODEL) or not shutil.which("piper"):
         return None
-    subprocess.run(["piper", "--model", PIPER_MODEL, "--output_file", path], input=text.encode(), check=True)
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
-                         capture_output=True, text=True, check=True)
-    return float(out.stdout.strip())
+    try:
+        # -m/-f funktionieren in alten und neuen Piper-Versionen
+        subprocess.run(["piper", "-m", PIPER_MODEL, "-f", path], input=text.encode(), check=True,
+                       capture_output=True, timeout=120)
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                             capture_output=True, text=True, check=True)
+        return float(out.stdout.strip())
+    except Exception as err:  # Stimme ist nice-to-have, kein Grund für einen Absturz
+        print(f"[tts] ohne Stimme weiter: {err}")
+        if os.path.exists(path):
+            os.remove(path)
+        return None
 
 
 def render_slide(i: int, slide: dict, workdir: str) -> str:
@@ -107,6 +115,10 @@ def render_video(script: dict, name: str) -> str:
 
 
 def main() -> None:
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        print("::warning::Secret ANTHROPIC_API_KEY fehlt – Bot pausiert. "
+              "Anlegen unter Settings → Secrets and variables → Actions.")
+        return
     nxt = next_claim()
     if not nxt:
         print("Warteschlange leer – neue Behauptungen in bot/claims_queue.txt eintragen.")
