@@ -33,12 +33,13 @@ APP_URL = os.getenv("APP_URL", "faktencheck.app")
 SCRIPT_SYSTEM = f"""Du schreibst Sprechtexte für 30–40-sekündige Kurzvideos eines Faktencheck-Kanals.
 Ton: ruhig, neutral, respektvoll. Niemals Personen oder Creator angreifen, nie "Lüge" oder "Fake" sagen.
 Nur Fakten aus dem übergebenen Prüfergebnis verwenden – nichts hinzuerfinden.
+Der Kanal urteilt NICHT („stimmt“/„stimmt nicht“), er zeigt beide Seiten. Die Zuschauer entscheiden selbst.
 Aufbau in genau 5 Folien:
  1. Hook: die Behauptung als Frage (max. 10 Wörter)
- 2. Was die stärksten Studien zeigen (Studientyp + Jahr nennen)
- 3. Was dagegen spricht oder wo die Grenzen liegen
- 4. Fazit in einem Satz
- 5. "Selbst prüfen? Link in Bio – {APP_URL}"
+ 2. Was spricht dafür? Die aussagekräftigste Studie dafür (Studienart + Jahr), oder „kaum Studien dafür“
+ 3. Was spricht dagegen? Die aussagekräftigste Studie dagegen (Studienart + Jahr), oder „kaum Studien dagegen“
+ 4. Worauf man achten sollte (z. B. Experiment vs. Beobachtung, kleine Gruppe) – ohne Urteil
+ 5. "Lies selbst nach: alle Studien in der App – Link in Bio, {APP_URL}"
 Jede Folie: "bild" = kurzer Bildschirmtext (max. 12 Wörter), "sprecher" = gesprochener Satz (max. 25 Wörter).
 Dazu "beschreibung": Videobeschreibung mit den DOI-Links der genannten Studien und 5 Hashtags.
 """
@@ -71,9 +72,9 @@ def next_claim() -> tuple[str, list[str]] | None:
 
 
 def make_script(claim: str, result: dict) -> dict:
-    slim = {k: result[k] for k in ("behauptung", "ergebnis")}
+    slim = {k: result[k] for k in ("behauptung", "uebersicht", "lesehilfen")}
     for side in ("pro", "contra"):
-        slim[side] = [{k: s[k] for k in ("titel", "jahr", "studientyp", "kurz", "link", "einschraenkung")}
+        slim[side] = [{k: s.get(k) for k in ("titel", "jahr", "studientyp", "design_erklaerung", "kurz", "link", "einschraenkung")}
                       for s in result[side][:3]]
     return ask_json(SCRIPT_SYSTEM, json.dumps(slim, ensure_ascii=False), SCRIPT_SCHEMA)
 

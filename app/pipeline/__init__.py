@@ -1,7 +1,11 @@
-"""Gesamter Ablauf: Transkript -> Behauptungen -> Studien -> Urquellen -> Pro/Contra."""
+"""Gesamter Ablauf: Transkript -> Behauptungen -> Studien -> Urquellen -> Volltext -> dafür/dagegen.
+
+Die App urteilt nicht über die Behauptung – sie legt die Studien beider Seiten offen.
+"""
 from . import cache
 from .claims import extract_claims
-from .judge import judge, verdict
+from .fulltext import load_context
+from .judge import judge, overview, reading_hints
 from .quality import filter_and_rank, narrative_reviews, relevant_to
 from .search import fetch_openalex_ids, merge_by_doi, search_all
 
@@ -32,14 +36,17 @@ def check_claim(claim: str, queries: list[str]) -> dict:
         raw = [s for s in raw if s["doi"] not in replaced]
         studies, more_dropped = filter_and_rank(merge_by_doi(raw))
 
-    buckets = judge(claim, studies[:14])
+    selected = [load_context(s) for s in studies[:12]]  # Kontext: Volltext lesen, wo frei verfügbar
+    buckets = judge(claim, selected)
     result = {
         "behauptung": claim,
-        "ergebnis": verdict(buckets),
+        "uebersicht": overview(buckets),
+        "lesehilfen": reading_hints(buckets),
         "pro": buckets["pro"],
         "contra": buckets["contra"],
         "unklar": buckets["unklar"],
-        "aussortiert": len(dropped) + len(more_dropped),
+        "aussortiert": [{"titel": d.get("title"), "doi": d.get("doi"), "grund": d.get("grund")}
+                        for d in dropped + more_dropped],
     }
     cache.put(claim, result)
     return result
@@ -50,6 +57,7 @@ def check_transcript(transcript: str) -> dict:
     return {
         "transkript": transcript,
         "behauptungen": [check_claim(c["claim"], c["queries"]) for c in claims],
-        "hinweis": "Automatische Auswertung von Studien-Abstracts. Keine medizinische Beratung. "
-                   "Bitte die verlinkten Originalstudien selbst prüfen.",
+        "hinweis": "Diese App bewertet keine Aussagen. Sie zeigt Studien, die dafür und dagegen sprechen – "
+                   "automatisch ausgewählt und eingeordnet, deshalb können Fehler passieren. "
+                   "Öffne die Originalstudien und bilde dir deine eigene Meinung. Keine medizinische Beratung.",
     }

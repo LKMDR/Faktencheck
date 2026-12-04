@@ -1,0 +1,14 @@
+# Bekannte, viel zitierte Studien, die gefunden UND auf der richtigen Seite landen sollten.
+# Format: Behauptung (wie in testfaelle.txt) | Titelanfang der Studie | erwartete Seite (dafür/dagegen) | Begründung
+# Die erwartete Seite folgt der Schlussfolgerung der Autoren im Abstract, nicht unserer Meinung.
+Impfungen verursachen Autismus | Vaccines are not associated with autism | dagegen | Meta-Analyse 2014: kein Zusammenhang
+Impfungen verursachen Autismus | Measles, Mumps, Rubella Vaccination and Autism | dagegen | dänische Kohorte 2019: kein erhöhtes Risiko
+Zucker macht Kinder hyperaktiv | The effect of sugar on behavior or cognition in children | dagegen | JAMA-Meta-Analyse 1995: kein Effekt
+Zucker macht Kinder hyperaktiv | Effects of diets high in sucrose or aspartame | dagegen | NEJM 1994: kein Effekt auf Verhalten
+Kreatin schadet den Nieren gesunder Menschen | Effects of Creatine Supplementation on Renal Function | dagegen | Meta-Analyse 2019: keine Nierenschädigung
+Regelmäßige Bewegung senkt das Risiko für Depressionen | Association Between Physical Activity and Risk of Depression | dafür | JAMA Psychiatry 2022: geringeres Risiko
+Vitamin C verhindert Erkältungen | Vitamin C for preventing and treating the common cold | dagegen | Cochrane: keine Vorbeugung in der Allgemeinbevölkerung
+Kaffee nach 14 Uhr verschlechtert den Schlaf | Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed | dafür | auch 6 h vorher weniger Schlaf
+Homöopathie wirkt besser als Placebo | Are the clinical effects of homoeopathy placebo effects | dagegen | Lancet 2005: vereinbar mit Placeboeffekt
+Sonnencreme schützt vor Hautkrebs | Reduced melanoma after regular sunscreen use | dafür | randomisierte Studie (Nambour): weniger Melanome
+Handystrahlung verursacht Hirntumore | The effect of exposure to radiofrequency fields on cancer risk | dagegen | WHO-Übersicht 2024: kein Zusammenhang

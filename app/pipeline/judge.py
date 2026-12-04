@@ -1,37 +1,57 @@
-"""Bewertet je Studie: stützt sie die Behauptung, widerspricht sie, oder ist sie unklar?
+"""Ordnet jede Studie ein: stützt sie die Behauptung, widerspricht sie, oder ist sie unklar?
 
-Schutz vor KI-Erfindungen: Das Modell muss für jede Einordnung einen Satz WÖRTLICH aus dem
-Abstract zitieren. Steht dieser Satz nicht im Abstract, wird die Einordnung verworfen.
+Grundsatz: Die App urteilt NICHT über die Behauptung. Sie sortiert Studien in „spricht dafür“ und
+„spricht dagegen“ und zeigt zu jeder Studie Befund, Zitat, Studienart und Einschränkungen –
+die Meinung bilden sich die Nutzer selbst.
+
+Schutzmechanismen:
+  1. Wörtliches Zitat: Jede Einordnung braucht einen Satz, der wörtlich im gelesenen Text steht.
+     Der Code prüft das. Erfundene Belege landen bei „unklar“.
+  2. Kontext: Wo frei verfügbar, liest die KI auch Ergebnisse, Diskussion und Limitationen.
+  3. Zweite Meinung: Ein zweiter, unabhängiger Durchgang ordnet erneut ein.
+     Sind sich beide uneinig, landet die Studie bei „unklar“.
+  4. Studienart wird aus den Datenbank-Angaben bestimmt, nicht von der KI geraten.
 """
+import os
 import re
 
 from .llm import ask_json
 
-SYSTEM = """Du bist ein strenger wissenschaftlicher Gutachter.
-Du bekommst eine Behauptung und nummerierte Studien-Abstracts.
-Für jede Studie notierst du zuerst in "befund", was die Studie gefunden hat, und entscheidest dann,
-wie sich dieser Befund zur BEHAUPTUNG verhält (nicht, ob das Ergebnis "positiv" ist):
-  "stuetzt"       = der Befund bestätigt die Behauptung
-  "widerspricht"  = der Befund spricht gegen die Behauptung
-  "unklar"        = Studie passt nicht genau, Ergebnis gemischt oder nicht aussagekräftig
-Beispiele:
-  Behauptung „Kreatin schadet den Nieren“, Befund „keine Verschlechterung der Nierenfunktion“ → widerspricht.
-  Behauptung „Kreatin schadet den Nieren“, Befund „Nierenfunktion verschlechtert“ → stuetzt.
-  Behauptung „Sport senkt Depressionsrisiko“, Befund „weniger Depressionen bei Aktiven“ → stuetzt.
+SYSTEM = """Du bist ein strenger, unparteiischer wissenschaftlicher Gutachter.
+Du bekommst eine Behauptung und nummerierte Studien. Zu jeder Studie gibt es das Abstract und,
+wenn verfügbar, Auszüge aus dem Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung).
+
+Für jede Studie:
+1. "befund": Was hat die Studie gefunden? Ein Satz.
+2. "autoren_deutung": Wie deuten die Autoren selbst ihr Ergebnis? Lies dafür Diskussion, Limitationen
+   und Schlussfolgerung. Beispiel: „Serumkreatinin stieg“ kann laut Autoren am Kreatin-Stoffwechsel
+   liegen und KEIN Nierenschaden sein. Die Deutung der Autoren hat Vorrang vor einer einzelnen Zahl.
+3. "haltung" – wie verhält sich der Befund zur BEHAUPTUNG (nicht: ist das Ergebnis "positiv")?
+   "stuetzt" = bestätigt die Behauptung · "widerspricht" = spricht gegen sie · "unklar" = passt nicht genau,
+   gemischt oder nicht aussagekräftig.
+   Beispiele: Behauptung „Kreatin schadet den Nieren“ + Befund „keine Verschlechterung der Nierenfunktion“ → widerspricht.
+   Behauptung „Kreatin schadet den Nieren“ + Befund „Nierenfunktion verschlechtert“ → stuetzt.
+   Behauptung „Sport senkt Depressionsrisiko“ + Befund „weniger Depressionen bei Aktiven“ → stuetzt.
+
 Regeln:
-- Urteile NUR anhand des Abstracts, nicht nach Vorwissen.
-- "beleg" muss ein vollständiger Satz sein, wörtlich und unverändert aus dem Abstract kopiert.
-- "kurz" = ein deutscher Satz, was die Studie gefunden hat (keine Übertreibung).
-- Werte das HAUPTERGEBNIS der Studie für die Allgemeinbevölkerung bzw. die Gruppe, um die es in der Behauptung geht.
-  Ergebnisse von Untergruppen (z. B. nur Leistungssportler, nur Kranke) zählen nicht als pro/contra, sondern als "unklar" mit Hinweis in "einschraenkung".
-  Der "beleg" muss das Hauptergebnis wiedergeben, nicht eine Untergruppe.
-- "design": "experimentell" (randomisiert/kontrolliert oder Meta-Analyse solcher Studien), "beobachtend" (Kohorte, Fall-Kontrolle, Querschnitt oder Meta-Analyse solcher Studien), sonst "sonstiges".
-- "bezug": "direkt", wenn die Studie genau die Aussage der Behauptung prüft (gleiche Ursache, gleiche Wirkung, Menschen); "indirekt", wenn nur verwandt (andere Wirkung, z. B. ADHS-Diagnose statt kurzfristiges Verhalten, andere Gruppe, Tiere).
-- Achte auf Unterschiede zwischen Behauptung und Studie (Tiere statt Menschen, andere Dosis, Korrelation statt Kausalität) und nenne sie in "einschraenkung".
-- Wenn ein Abstract sagt, dass die methodisch besten Studien (geringes Verzerrungsrisiko, hohe Qualität) keinen Effekt zeigen, dann IST das das Hauptergebnis, auch wenn die Gesamtanalyse einen Effekt zeigt.
-- Neuere und größere Übersichtsarbeiten wiegen schwerer als ältere, kleinere.
-- "kausal" (einmal für die Behauptung): true, wenn die Behauptung Ursache und Wirkung behauptet ("macht", "verursacht", "verhindert", "senkt", "schadet").
+- Urteile NUR anhand des gegebenen Textes, nicht nach Vorwissen.
+- "beleg": ein vollständiger Satz, wörtlich und unverändert aus dem gegebenen Text kopiert, der das Hauptergebnis zeigt.
+- Werte das HAUPTERGEBNIS für die Gruppe, um die es in der Behauptung geht. Ergebnisse von Untergruppen
+  (z. B. nur Leistungssportler, nur Kranke) → "unklar" mit Hinweis in "einschraenkung".
+- Sagen die Autoren, dass die methodisch besten Studien keinen Effekt zeigen, ist DAS das Hauptergebnis.
+- "bezug": "direkt", wenn die Studie genau die Aussage prüft (gleiche Ursache, gleiche Wirkung, Menschen);
+  sonst "indirekt" (andere Wirkung, andere Gruppe, Tiere).
+- "einschraenkung": was Leser wissen sollten (Tiere statt Menschen, kleine Gruppe, kurze Dauer, nur Zusammenhang
+  statt Ursache, Finanzierung durch Hersteller, von den Autoren genannte Limitationen).
+- "teilnehmer": Anzahl der Teilnehmer bzw. einbezogenen Studien, wenn genannt, sonst leer.
+- "kausal" (einmal für die Behauptung): true, wenn die Behauptung Ursache und Wirkung behauptet.
 Bewerte jede Studie genau einmal."""
+
+SECOND_OPINION = """Du bist ein zweiter, unabhängiger Gutachter. Ein Kollege hat diese Studien bereits eingeordnet,
+du siehst sein Ergebnis aber nicht. Prüfe besonders sorgfältig, ob der Befund die Behauptung wirklich stützt
+oder ihr widerspricht – Richtungsfehler sind der häufigste Fehler. Im Zweifel: "unklar".
+
+""" + SYSTEM
 
 SCHEMA = {
     "type": "object",
@@ -43,55 +63,74 @@ SCHEMA = {
                 "type": "object",
                 "properties": {
                     "nr": {"type": "integer"},
-                    "befund": {"type": "string", "description": "Was die Studie gefunden hat, ein Satz"},
+                    "befund": {"type": "string"},
+                    "autoren_deutung": {"type": "string"},
                     "haltung": {"type": "string", "enum": ["stuetzt", "widerspricht", "unklar"]},
-                    "beleg": {"type": "string", "description": "Ein Satz, wörtlich aus dem Abstract kopiert"},
-                    "kurz": {"type": "string", "description": "Ein deutscher Satz: was die Studie gefunden hat"},
+                    "beleg": {"type": "string", "description": "Ein Satz, wörtlich aus dem gegebenen Text kopiert"},
+                    "kurz": {"type": "string", "description": "Ein deutscher Satz in einfachen Worten: was die Studie gefunden hat"},
                     "einschraenkung": {"type": "string"},
-                    "design": {"type": "string", "enum": ["experimentell", "beobachtend", "sonstiges"]},
+                    "teilnehmer": {"type": "string"},
                     "bezug": {"type": "string", "enum": ["direkt", "indirekt"]},
                 },
-                "required": ["nr", "befund", "haltung", "beleg", "kurz", "design", "bezug"],
+                "required": ["nr", "befund", "autoren_deutung", "haltung", "beleg", "kurz", "bezug"],
             },
-        }
+        },
     },
     "required": ["kausal", "bewertungen"],
 }
+
+DESIGN_ERKLAERUNG = {
+    "experimentell": "Experiment mit Vergleichsgruppe: kann Ursache und Wirkung zeigen.",
+    "beobachtend": "Beobachtungsstudie: zeigt einen Zusammenhang, beweist aber keine Ursache.",
+    "sonstiges": "Andere Studienart: Aussagekraft im Einzelfall prüfen.",
+}
+
+BATCH = 3  # Studien pro Anfrage (mit Volltext-Auszügen) – klein halten, damit nichts abgeschnitten wird
+USE_SECOND_OPINION = os.getenv("ZWEITE_MEINUNG", "1") == "1"
 
 
 def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^\w\s%.,-]", "", text.lower())).strip()
 
 
-def quote_is_verbatim(quote: str, abstract: str) -> bool:
+def quote_is_verbatim(quote: str, source_text: str) -> bool:
     q = _norm(quote)
-    return len(q) >= 25 and q in _norm(abstract)
+    return len(q) >= 25 and q in _norm(source_text)
 
 
-BATCH = 5  # Studien pro Anfrage – kleiner = keine abgeschnittenen Antworten, genauer
+def _listing(chunk: list[dict], offset: int) -> str:
+    parts = []
+    for i, s in enumerate(chunk, offset + 1):
+        block = f"[{i}] {s['title']} ({s.get('year')}, {s['study_type']})\nAbstract: {s['abstract'][:2500]}"
+        if s.get("kontext"):
+            block += f"\nVolltext-Auszüge:\n{s['kontext']}"
+        parts.append(block)
+    return "\n\n".join(parts)
+
+
+def _rate(system: str, claim: str, studies: list[dict]) -> tuple[list[dict], bool]:
+    judgements, causal_votes = [], []
+    for start in range(0, len(studies), BATCH):
+        chunk = studies[start:start + BATCH]
+        data = ask_json(system, f"Behauptung: {claim}\n\nStudien:\n{_listing(chunk, start)}", SCHEMA, max_tokens=4000)
+        judgements.extend(j for j in data.get("bewertungen", []) if isinstance(j, dict))
+        causal_votes.append(bool(data.get("kausal")))
+    return judgements, any(causal_votes)
 
 
 def judge(claim: str, studies: list[dict]) -> dict:
     if not studies:
         return {"pro": [], "contra": [], "unklar": [], "kausal": False}
-    judgements, causal_votes = [], []
-    for start in range(0, len(studies), BATCH):
-        chunk = studies[start:start + BATCH]
-        listing = "\n\n".join(
-            f"[{i}] {s['title']} ({s.get('year')}, {s['study_type']})\n{s['abstract'][:2500]}"
-            for i, s in enumerate(chunk, start + 1)
-        )
-        data = ask_json(SYSTEM, f"Behauptung: {claim}\n\nStudien:\n{listing}", SCHEMA, max_tokens=4000)
-        judgements.extend(data.get("bewertungen", []))
-        causal_votes.append(bool(data.get("kausal")))
-    return sort_judgements(studies, judgements, any(causal_votes))
+    first, causal = _rate(SYSTEM, claim, studies)
+    second = None
+    if USE_SECOND_OPINION:
+        second, causal2 = _rate(SECOND_OPINION, claim, studies)
+        causal = causal or causal2
+    return sort_judgements(studies, first, causal, second)
 
 
 def design_of(study: dict) -> str | None:
-    """Studiendesign aus den Metadaten bestimmen – verlässlicher als die Einschätzung der KI.
-
-    None = nicht eindeutig, dann gilt die Einschätzung der KI.
-    """
+    """Studienart aus den Metadaten bestimmen – verlässlicher als die Einschätzung der KI."""
     typ = study.get("study_type")
     text = f"{study.get('title', '')} {study.get('abstract', '')}".lower()
     randomized = bool(re.search(r"randomi[sz]ed|randomi[sz]ation|\brcts?\b|placebo-controlled", text))
@@ -109,11 +148,7 @@ def design_of(study: dict) -> str | None:
 
 
 def weight(item: dict, causal: bool) -> float:
-    """Gewicht einer Studie für das Gesamturteil.
-
-    Evidenzstufe als Basis; indirekte Studien zählen wenig; bei Ursache-Wirkungs-Aussagen
-    zählen Beobachtungsstudien (nur Zusammenhang) halb so viel wie Experimente.
-    """
+    """Aussagekraft einer Studie – nur zum SORTIEREN innerhalb einer Spalte, nicht für ein Urteil."""
     w = float(item["evidenzstufe"])
     if item.get("bezug") == "indirekt":
         w *= 0.3
@@ -122,21 +157,45 @@ def weight(item: dict, causal: bool) -> float:
     return w
 
 
-def sort_judgements(studies: list[dict], judgements: list[dict], causal: bool = False) -> dict:
+def _stance(j: dict | None) -> str:
+    if not j:
+        return "unklar"
+    return {"stuetzt": "pro", "widerspricht": "contra"}.get(j.get("haltung"), "unklar")
+
+
+def sort_judgements(studies: list[dict], judgements: list, causal: bool = False,
+                    second: list | None = None) -> dict:
     result = {"pro": [], "contra": [], "unklar": [], "kausal": causal}
+    second_by_nr = {}
+    for j in second or []:
+        try:
+            second_by_nr[int(j.get("nr"))] = j
+        except (TypeError, ValueError, AttributeError):
+            continue
+    seen = set()
     for j in judgements:
         if not isinstance(j, dict):  # unerwartetes Format der KI – überspringen statt abstürzen
             continue
         try:
-            idx = int(j.get("nr", 0)) - 1
+            nr = int(j.get("nr", 0))
         except (TypeError, ValueError):
             continue
-        if not 0 <= idx < len(studies):
+        idx = nr - 1
+        if not 0 <= idx < len(studies) or nr in seen:
             continue
+        seen.add(nr)
         s = studies[idx]
-        haltung = {"stuetzt": "pro", "widerspricht": "contra"}.get(j.get("haltung"), j.get("haltung", "unklar"))
-        if haltung not in result or not quote_is_verbatim(j.get("beleg", ""), s["abstract"]):
-            haltung = "unklar"  # nicht belegbar -> nicht als Pro/Contra werten
+        haltung = _stance(j)
+        grund = None
+        source = f"{s['abstract']} {s.get('kontext', '')}"
+        if haltung != "unklar" and not quote_is_verbatim(j.get("beleg", ""), source):
+            haltung, grund = "unklar", "Zitat nicht wörtlich im Text gefunden"
+        if haltung != "unklar" and second is not None and _stance(second_by_nr.get(nr)) != haltung:
+            haltung, grund = "unklar", "Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen"
+        design = design_of(s) or "sonstiges"
+        einschraenkung = j.get("einschraenkung") or ""
+        if grund:
+            einschraenkung = f"{grund}. {einschraenkung}".strip()
         result[haltung].append({
             "titel": s["title"],
             "jahr": s.get("year"),
@@ -145,25 +204,43 @@ def sort_judgements(studies: list[dict], judgements: list[dict], causal: bool = 
             "evidenzstufe": s["evidence_level"],
             "doi": s["doi"],
             "link": f"https://doi.org/{s['doi']}",
-            "beleg": j.get("beleg") if haltung != "unklar" else None,
             "kurz": j.get("kurz"),
-            "einschraenkung": j.get("einschraenkung") or None,
-            "design": design_of(s) or j.get("design") or "sonstiges",
+            "autoren_deutung": j.get("autoren_deutung") or None,
+            "beleg": j.get("beleg") if haltung != "unklar" else None,
+            "einschraenkung": einschraenkung or None,
+            "teilnehmer": j.get("teilnehmer") or None,
+            "design": design,
+            "design_erklaerung": DESIGN_ERKLAERUNG[design],
             "bezug": j.get("bezug") or "direkt",
+            "gelesen": s.get("gelesen", "nur Zusammenfassung (Abstract)"),
         })
+    for side in ("pro", "contra", "unklar"):
+        result[side].sort(key=lambda i: weight(i, causal), reverse=True)
     return result
 
 
-def verdict(buckets: dict) -> str:
-    """Neutrale Zusammenfassung der Studienlage – bewusst kein 'wahr/falsch'."""
-    causal = bool(buckets.get("kausal"))
-    pro = sum(weight(i, causal) for i in buckets["pro"])
-    contra = sum(weight(i, causal) for i in buckets["contra"])
-    if pro == contra == 0:
-        return "Keine belastbaren Studien gefunden"
-    thin = " (dünne Studienlage)" if max(pro, contra) < 4 else ""
-    if pro >= 2 * contra:
-        return "Studienlage stützt die Aussage überwiegend" + thin
-    if contra >= 2 * pro:
-        return "Studienlage spricht überwiegend gegen die Aussage" + thin
-    return "Studienlage ist gemischt"
+def overview(buckets: dict) -> str:
+    """Neutrale Übersicht – zählt nur, urteilt nicht."""
+    return (f"{len(buckets['pro'])} Studien sprechen dafür, {len(buckets['contra'])} dagegen, "
+            f"{len(buckets['unklar'])} sind unklar oder passen nicht genau.")
+
+
+def reading_hints(buckets: dict) -> list[str]:
+    """Neutrale Lesehilfen, damit Nutzer die Studien selbst einschätzen können."""
+    hints = []
+    for side, label in (("pro", "dafür"), ("contra", "dagegen")):
+        items = buckets[side]
+        if items and buckets.get("kausal") and all(i["design"] == "beobachtend" for i in items):
+            hints.append(f"Alle Studien {label} sind Beobachtungsstudien. Sie zeigen einen Zusammenhang, "
+                         "aber keinen Beweis für Ursache und Wirkung.")
+        if items and all(i["bezug"] == "indirekt" for i in items):
+            hints.append(f"Die Studien {label} prüfen die Aussage nur indirekt (z. B. andere Gruppe oder andere Wirkung).")
+    if not buckets["pro"] and not buckets["contra"]:
+        hints.append("Es wurden keine Studien gefunden, die die Aussage eindeutig prüfen. "
+                     "Das heißt nicht, dass sie stimmt oder nicht stimmt – es fehlt schlicht an passenden Belegen.")
+    read_full = sum("Volltext" in i["gelesen"] for side in ("pro", "contra") for i in buckets[side])
+    total = len(buckets["pro"]) + len(buckets["contra"])
+    if total:
+        hints.append(f"Bei {read_full} von {total} eingeordneten Studien wurde auch der Volltext gelesen, "
+                     "bei den übrigen nur die Zusammenfassung.")
+    return hints

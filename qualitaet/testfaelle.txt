@@ -1,18 +1,17 @@
-# Testfälle mit bekannter Studienlage (wissenschaftlicher Konsens).
-# Format: Behauptung | erwartet (pro / contra / gemischt) | englische Suchanfrage | weitere Suchanfrage
-Rauchen erhöht das Risiko für Lungenkrebs | pro | smoking lung cancer risk | tobacco lung carcinoma cohort
-Impfungen verursachen Autismus | contra | vaccines autism | MMR vaccine autism risk
-Zucker macht Kinder hyperaktiv | contra | sugar hyperactivity children | sucrose behavior children double blind
-Kreatin schadet den Nieren gesunder Menschen | contra | creatine supplementation kidney function | creatine renal safety healthy
-Regelmäßige Bewegung senkt das Risiko für Depressionen | pro | physical activity depression risk | exercise depressive symptoms meta-analysis
-Musik von Mozart macht Babys schlauer | contra | Mozart effect intelligence | music listening spatial reasoning
-Vitamin C verhindert Erkältungen | contra | vitamin C common cold prevention | ascorbic acid upper respiratory infection
-Kaffee nach 14 Uhr verschlechtert den Schlaf | pro | caffeine afternoon slow wave sleep | caffeine timing sleep quality
-Intervallfasten führt zu mehr Gewichtsverlust als normale Diät | gemischt | intermittent fasting versus calorie restriction weight loss | time restricted eating randomized trial weight
-Dehnen vor dem Sport verhindert Verletzungen | contra | stretching before exercise injury prevention | static stretching injury risk
-# --- Kontrollfälle (ab 4.12. dazu, damit nicht nur auf die ersten 10 optimiert wird) ---
-Handystrahlung verursacht Hirntumore | contra | mobile phone use brain tumor risk | radiofrequency exposure glioma cohort
-Homöopathie wirkt besser als Placebo | contra | homeopathy versus placebo meta-analysis | homeopathy efficacy systematic review
-Sonnencreme schützt vor Hautkrebs | pro | sunscreen skin cancer prevention randomized | regular sunscreen use melanoma
-Meditation reduziert Angst | pro | mindfulness meditation anxiety meta-analysis | meditation programs psychological stress
-Omega-3-Kapseln senken das Herzinfarktrisiko | gemischt | omega-3 supplementation myocardial infarction | fish oil cardiovascular events randomized
+# Testbehauptungen. Format: Behauptung | englische Suchanfrage | weitere Suchanfrage
+# Die App urteilt nicht – geprüft wird, ob sie die wichtigen Studien BEIDER Seiten findet und richtig einsortiert.
+Rauchen erhöht das Risiko für Lungenkrebs | smoking lung cancer risk | tobacco lung carcinoma cohort
+Impfungen verursachen Autismus | vaccines autism | MMR vaccine autism risk
+Zucker macht Kinder hyperaktiv | sugar hyperactivity children | sucrose behavior children double blind
+Kreatin schadet den Nieren gesunder Menschen | creatine supplementation kidney function | creatine renal safety healthy
+Regelmäßige Bewegung senkt das Risiko für Depressionen | physical activity depression risk | exercise depressive symptoms meta-analysis
+Musik von Mozart macht Babys schlauer | Mozart effect intelligence | music listening spatial reasoning
+Vitamin C verhindert Erkältungen | vitamin C common cold prevention | ascorbic acid upper respiratory infection
+Kaffee nach 14 Uhr verschlechtert den Schlaf | caffeine afternoon slow wave sleep | caffeine timing sleep quality
+Intervallfasten führt zu mehr Gewichtsverlust als normale Diät | intermittent fasting versus calorie restriction weight loss | time restricted eating randomized trial weight
+Dehnen vor dem Sport verhindert Verletzungen | stretching before exercise injury prevention | static stretching injury risk
+Handystrahlung verursacht Hirntumore | mobile phone use brain tumor risk | radiofrequency exposure glioma cohort
+Homöopathie wirkt besser als Placebo | homeopathy versus placebo meta-analysis | homeopathy efficacy systematic review
+Sonnencreme schützt vor Hautkrebs | sunscreen skin cancer prevention randomized | regular sunscreen use melanoma
+Meditation reduziert Angst | mindfulness meditation anxiety meta-analysis | meditation programs psychological stress
+Omega-3-Kapseln senken das Herzinfarktrisiko | omega-3 supplementation myocardial infarction | fish oil cardiovascular events randomized

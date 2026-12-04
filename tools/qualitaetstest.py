@@ -1,97 +1,134 @@
-"""Qualitätstest: Behauptungen mit bekannter Studienlage durch den Checker schicken und einen Bericht schreiben.
+"""Qualitätstest: Findet der Checker die wichtigen Studien beider Seiten und sortiert er sie richtig ein?
 
-Ohne ANTHROPIC_API_KEY läuft nur die Studiensuche (zeigt, ob die richtigen Studien gefunden werden).
-Mit Schlüssel zusätzlich die Einordnung pro/contra und der Vergleich mit der erwarteten Antwort.
+Die App urteilt nicht über Behauptungen. Deshalb misst der Test nicht „richtiges Urteil“, sondern:
+  1. Schlüsselstudien gefunden?            (qualitaet/schluesselstudien.txt)
+  2. Schlüsselstudien auf der richtigen Seite?
+  3. Beide Seiten vertreten? Wie viel Volltext gelesen?
+  4. Stichprobe: 5 zufällige Einordnungen zum Nachprüfen durch einen Menschen (qualitaet/stichprobe.md)
 
 Aufruf:  python -m tools.qualitaetstest
 """
 import os
+import random
+import re
 import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from app.pipeline import check_claim  # noqa: E402
-from app.pipeline.quality import filter_and_rank  # noqa: E402
+from app.pipeline import check_claim, llm  # noqa: E402
 from app.pipeline.http import redact  # noqa: E402
-from app.pipeline.search import search_all  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASES = os.path.join(HERE, "qualitaet", "testfaelle.txt")
+KEYS = os.path.join(HERE, "qualitaet", "schluesselstudien.txt")
 REPORT = os.path.join(HERE, "qualitaet", "bericht.md")
+SAMPLE = os.path.join(HERE, "qualitaet", "stichprobe.md")
+SIDE = {"dafür": "pro", "dagegen": "contra"}
 
 
-def load_cases():
-    for line in open(CASES, encoding="utf-8"):
+def rows(path):
+    for line in open(path, encoding="utf-8"):
         parts = [p.strip() for p in line.split("|")]
-        if len(parts) >= 3 and not parts[0].startswith("#"):
-            yield parts[0], parts[1], parts[2:]
+        if len(parts) >= 2 and not parts[0].startswith("#"):
+            yield parts
 
 
-def expected_bucket(verdict: str) -> str:
-    if verdict.startswith("Studienlage stützt"):
-        return "pro"
-    if verdict.startswith("Studienlage spricht"):
-        return "contra"
-    if verdict.startswith("Studienlage ist gemischt"):
-        return "gemischt"
-    return "keine"
+def norm(t: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (t or "").lower())
 
 
-def study_line(s: dict) -> str:
-    return f"  - {s['study_type']} · {s.get('year')} · {s.get('journal','')[:40]} · [{s['title'][:90]}](https://doi.org/{s['doi']})"
+def find_key(result: dict, title_start: str):
+    """Sucht eine Schlüsselstudie im Ergebnis. Gibt die Seite zurück (pro/contra/unklar) oder None."""
+    for side in ("pro", "contra", "unklar"):
+        for s in result[side]:
+            if norm(s["titel"]).startswith(norm(title_start)[:40]):
+                return side
+    return None
 
 
 def main():
-    full = bool(os.getenv("ANTHROPIC_API_KEY"))
-    out = [f"# Qualitätstest – {time.strftime('%d.%m.%Y %H:%M')} UTC",
-           "",
-           f"Modus: **{'komplett (Suche + KI-Einordnung)' if full else 'nur Studiensuche (kein API-Schlüssel hinterlegt)'}**",
-           ""]
-    hits = total = 0
-    rows = []
-    for claim, expected, queries in load_cases():
-        total += 1
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        print("Kein API-Schlüssel – Test übersprungen.")
+        return
+    keys: dict[str, list] = {}
+    for claim, title, side, why in rows(KEYS):
+        keys.setdefault(claim, []).append((title, SIDE[side], why))
+
+    model = os.getenv("LLM_MODEL", llm.MODEL)
+    out, key_rows, all_items = [], [], []
+    t_start = time.time()
+    for claim, *queries in rows(CASES):
         t0 = time.time()
         out.append(f"## {claim}")
-        out.append(f"Erwartet: **{expected}** · Suchanfragen: {', '.join(queries)}")
         try:
-            raw = search_all(queries)
-            kept, dropped = filter_and_rank(list(raw))
-            reasons = {}
-            for d in dropped:
-                reasons[d["grund"]] = reasons.get(d["grund"], 0) + 1
-            out.append(f"- Treffer roh: {len(raw)} · nach Urquellen-Filter: {len(kept)} · aussortiert: "
-                       + (", ".join(f"{k} ({v})" for k, v in reasons.items()) or "keine"))
-            out.append("- Top-Studien nach Evidenz:")
-            out.extend(study_line(s) for s in kept[:6])
-            if full:
-                res = check_claim(claim, queries)
-                got = expected_bucket(res["ergebnis"])
-                ok = got == expected
-                hits += ok
-                rows.append((claim, expected, got, ok))
-                out.append(f"- **Ergebnis: {res['ergebnis']}** → {'✅ passt' if ok else '❌ weicht ab'}")
-                for side in ("pro", "contra"):
-                    for s in res[side][:4]:
-                        out.append(f"  - {side.upper()}: {s['studientyp']} {s['jahr']} ({s.get('design')}, {s.get('bezug')}) – {s['kurz']}")
-                        if s.get("beleg"):
-                            out.append(f"    > {s['beleg'][:300]}")
-                out.append(f"- Unklar eingeordnet: {len(res['unklar'])}")
+            res = check_claim(claim, queries)
         except Exception as err:
-            out.append(f"- ⚠️ Fehler: {redact(err)}")
-            rows.append((claim, expected, "Fehler", False))
-        out.append(f"- Dauer: {time.time() - t0:.0f} s")
+            out += [f"- ⚠️ Fehler: {redact(err)}", ""]
+            for title, exp, why in keys.get(claim, []):
+                key_rows.append((claim, title, exp, "Fehler"))
+            continue
+        full = sum("Volltext" in s["gelesen"] for side in ("pro", "contra", "unklar") for s in res[side])
+        n = len(res["pro"]) + len(res["contra"]) + len(res["unklar"])
+        out.append(f"- {res['uebersicht']} · Volltext gelesen: {full} von {n} · Dauer {time.time() - t0:.0f} s")
+        for h in res["lesehilfen"]:
+            out.append(f"- Lesehilfe: {h}")
+        for side, label in (("pro", "DAFÜR"), ("contra", "DAGEGEN")):
+            for s in res[side]:
+                all_items.append((claim, label, s))
+                out.append(f"  - {label}: {s['studientyp']} {s['jahr']} ({s['design']}, {s['bezug']}, {s['gelesen']}) – {s['kurz']}")
+                if s.get("autoren_deutung"):
+                    out.append(f"    Deutung der Autoren: {s['autoren_deutung']}")
+                out.append(f"    > {(s.get('beleg') or '')[:300]}")
+                out.append(f"    {s['link']}")
+        for s in res["unklar"]:
+            out.append(f"  - UNKLAR: {s['studientyp']} {s['jahr']} – {s['kurz']} ({s.get('einschraenkung') or ''})"[:300])
+        for title, exp, why in keys.get(claim, []):
+            key_rows.append((claim, title, exp, find_key(res, title)))
         out.append("")
-    if full:
-        summary = ["## Zusammenfassung", "", f"**{hits} von {total}** Behauptungen wie erwartet eingeordnet.", "",
-                   "| Behauptung | erwartet | Checker | |", "|---|---|---|---|"]
-        summary += [f"| {c} | {e} | {g} | {'✅' if ok else '❌'} |" for c, e, g, ok in rows]
-        out[4:4] = summary + [""]
-    os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+
+    found = sum(1 for *_, got in key_rows if got not in (None, "Fehler"))
+    right = sum(1 for _, _, exp, got in key_rows if got == exp)
+    label = {"pro": "dafür", "contra": "dagegen", "unklar": "unklar", None: "nicht gefunden", "Fehler": "Fehler"}
+    head = [f"# Qualitätstest – {time.strftime('%d.%m.%Y %H:%M')} UTC",
+            "",
+            f"Modell: `{model}` · Zweite Meinung: {'an' if os.getenv('ZWEITE_MEINUNG', '1') == '1' else 'aus'} · "
+            f"Dauer gesamt: {(time.time() - t_start) / 60:.1f} min · KI-Verbrauch: {llm.USAGE['input']:,} Eingabe- / "
+            f"{llm.USAGE['output']:,} Ausgabe-Tokens",
+            "",
+            "## Schlüsselstudien",
+            "",
+            f"**Gefunden: {found} von {len(key_rows)} · Richtig einsortiert: {right} von {len(key_rows)}**",
+            "",
+            "| Behauptung | Schlüsselstudie | erwartet | App | |",
+            "|---|---|---|---|---|"]
+    head += [f"| {c} | {t[:60]} | {label[e]} | {label[g]} | {'✅' if g == e else ('➖' if g == 'unklar' else '❌')} |"
+             for c, t, e, g in key_rows]
+    head += ["", "➖ = gefunden, aber als unklar eingestuft (nicht falsch, aber nicht hilfreich)", ""]
+
     with open(REPORT, "w", encoding="utf-8") as f:
-        f.write(redact("\n".join(out)) + "\n")
-    print(redact("\n".join(out)))
+        f.write(redact("\n".join(head + out)) + "\n")
+
+    random.seed(time.strftime("%Y%m%d%H"))
+    pick = random.sample(all_items, min(5, len(all_items)))
+    sample = ["# Stichprobe zum Selbst-Prüfen",
+              "",
+              "Öffne jeden Link und beantworte zwei Fragen. Dauer: ca. 10 Minuten.",
+              "1. Steht das Zitat wirklich in der Studie (Zusammenfassung oder Volltext)?",
+              "2. Spricht die Studie wirklich für bzw. gegen die Aussage, so wie die App es zeigt?",
+              ""]
+    for i, (claim, side, s) in enumerate(pick, 1):
+        sample += [f"## {i}. {claim}",
+                   f"- App sagt: **spricht {side.lower()}**",
+                   f"- Studie: {s['titel']} ({s['jahr']}) – {s['link']}",
+                   f"- Zitat: „{s.get('beleg')}“",
+                   f"- Gelesen: {s['gelesen']}",
+                   "- [ ] Zitat steht in der Studie",
+                   "- [ ] Einordnung stimmt",
+                   ""]
+    with open(SAMPLE, "w", encoding="utf-8") as f:
+        f.write(redact("\n".join(sample)) + "\n")
+    print(redact("\n".join(head)))
 
 
 if __name__ == "__main__":

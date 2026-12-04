@@ -11,6 +11,7 @@ from .http import post_json
 
 API_URL = "https://api.anthropic.com/v1/messages"
 MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5")
+USAGE = {"input": 0, "output": 0}  # Verbrauch seit Programmstart (für Kostenvergleich)
 
 
 def ask(system: str, user: str, max_tokens: int = 2000) -> str:
@@ -29,7 +30,11 @@ def _call(payload: dict) -> dict:
         raise RuntimeError("ANTHROPIC_API_KEY fehlt (siehe .env.example)")
     if any(ch.isspace() for ch in key):
         raise RuntimeError("ANTHROPIC_API_KEY enthält Leerzeichen oder einen Zeilenumbruch – bitte neu und in einer Zeile einfügen")
-    return post_json(API_URL, payload, {"x-api-key": key, "anthropic-version": "2023-06-01"})
+    resp = post_json(API_URL, payload, {"x-api-key": key, "anthropic-version": "2023-06-01"})
+    usage = resp.get("usage") or {}
+    USAGE["input"] += int(usage.get("input_tokens") or 0)
+    USAGE["output"] += int(usage.get("output_tokens") or 0)
+    return resp
 
 
 def ask_json(system: str, user: str, schema: dict, max_tokens: int = 2000) -> dict:

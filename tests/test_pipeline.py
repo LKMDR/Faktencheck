@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["CACHE_DB"] = os.path.join(tempfile.mkdtemp(), "test.db")
 
 from app.pipeline import cache  # noqa: E402
-from app.pipeline.judge import quote_is_verbatim, sort_judgements, verdict  # noqa: E402
+from app.pipeline.judge import overview, quote_is_verbatim, reading_hints, sort_judgements  # noqa: E402
 from app.pipeline.llm import extract_json  # noqa: E402
 from app.pipeline.quality import filter_and_rank, is_acceptable, study_type  # noqa: E402
 from app.pipeline.search import merge_by_doi, parse_pubmed_xml, rebuild_abstract  # noqa: E402
@@ -64,12 +64,34 @@ class Judge(unittest.TestCase):
         self.assertEqual(len(out["pro"]), 0)
         self.assertEqual(len(out["unklar"]), 1)
 
-    def test_causal_claim_prefers_experiments(self):
-        # Zucker-Fall: 2 Meta-Analysen von Beobachtungsstudien (indirekt: ADHS) vs. 1 Meta-Analyse von Experimenten
-        obs = {"evidenzstufe": 6, "design": "beobachtend", "bezug": "indirekt"}
-        exp = {"evidenzstufe": 6, "design": "experimentell", "bezug": "direkt"}
-        v = verdict({"pro": [obs, obs], "contra": [exp], "unklar": [], "kausal": True})
-        self.assertTrue(v.startswith("Studienlage spricht"), v)
+    def test_no_verdict_only_counts(self):
+        b = {"pro": [{}, {}], "contra": [{}], "unklar": [], "kausal": False}
+        self.assertEqual(overview(b), "2 Studien sprechen dafür, 1 dagegen, 0 sind unklar oder passen nicht genau.")
+
+    def test_second_opinion_disagreement_goes_to_unklar(self):
+        s = study()
+        s["study_type"], s["evidence_level"] = "RCT", 4
+        good = "Caffeine taken six hours before bedtime reduced total sleep time by more than one hour."
+        first = [{"nr": 1, "haltung": "stuetzt", "beleg": good, "kurz": "k"}]
+        second = [{"nr": 1, "haltung": "widerspricht", "beleg": good, "kurz": "k"}]
+        out = sort_judgements([s], first, True, second)
+        self.assertEqual(len(out["unklar"]), 1)
+        self.assertIn("unterschiedlichen", out["unklar"][0]["einschraenkung"])
+        agree = sort_judgements([s], first, True, first)
+        self.assertEqual(len(agree["pro"]), 1)
+
+    def test_quote_from_fulltext_counts(self):
+        s = study()
+        s["study_type"], s["evidence_level"] = "RCT", 4
+        s["kontext"] = "Diskussion: The rise in serum creatinine reflects creatine metabolism rather than kidney damage."
+        q = "The rise in serum creatinine reflects creatine metabolism rather than kidney damage."
+        out = sort_judgements([s], [{"nr": 1, "haltung": "widerspricht", "beleg": q, "kurz": "k"}])
+        self.assertEqual(len(out["contra"]), 1)
+
+    def test_hint_for_observational_only(self):
+        item = {"design": "beobachtend", "bezug": "direkt", "gelesen": "nur Zusammenfassung (Abstract)"}
+        hints = reading_hints({"pro": [item], "contra": [], "unklar": [], "kausal": True})
+        self.assertTrue(any("Beobachtungsstudien" in h for h in hints))
 
     def test_design_from_metadata(self):
         from app.pipeline.judge import design_of
@@ -96,14 +118,34 @@ class Judge(unittest.TestCase):
         from app.pipeline.search import expand_queries
         q = expand_queries(["sunscreen melanoma", "sunscreen skin cancer"])
         self.assertIn("sunscreen melanoma randomized controlled trial", q)
-        self.assertEqual(len(q), 4)
+        self.assertIn("sunscreen melanoma no effect", q)
+        self.assertEqual(len(q), 6)
 
-    def test_verdict(self):
-        item = {"evidenzstufe": 4}
-        self.assertTrue(verdict({"pro": [item, item], "contra": [], "unklar": []}).startswith("Studienlage stützt"))
-        self.assertIn("dünne", verdict({"pro": [{"evidenzstufe": 1}], "contra": [], "unklar": []}))
-        self.assertEqual(verdict({"pro": [item], "contra": [item], "unklar": []}), "Studienlage ist gemischt")
-        self.assertEqual(verdict({"pro": [], "contra": [], "unklar": []}), "Keine belastbaren Studien gefunden")
+
+
+class Fulltext(unittest.TestCase):
+    def test_sections_from_jats(self):
+        from app.pipeline.fulltext import extract_sections
+        xml = """<article><front><abstract><p>Kurz.</p></abstract></front><body>
+        <sec sec-type="results"><title>Results</title><p>Serum creatinine rose by 10%.</p></sec>
+        <sec><title>Discussion</title><p>This reflects creatine metabolism.</p>
+        <p>A limitation of this study is the short duration.</p></sec>
+        <sec><title>Conclusions</title><p>No kidney damage.</p></sec></body>
+        <back><ref-list><ref><p>Literatur soll nicht gelesen werden.</p></ref></ref-list></back></article>"""
+        sec = extract_sections(xml)
+        self.assertIn("Serum creatinine", sec["Ergebnisse"])
+        self.assertIn("creatine metabolism", sec["Diskussion"])
+        self.assertIn("short duration", sec["Limitationen"])
+        self.assertIn("No kidney damage", sec["Schlussfolgerung"])
+        self.assertNotIn("Literatur", " ".join(sec.values()))
+
+    def test_no_open_access_keeps_abstract_only(self):
+        from unittest import mock
+        from app.pipeline import fulltext
+        with mock.patch.object(fulltext, "find_pmcid", return_value=None):
+            s = fulltext.load_context(study())
+        self.assertEqual(s["kontext"], "")
+        self.assertIn("nur Zusammenfassung", s["gelesen"])
 
 
 class Parsing(unittest.TestCase):

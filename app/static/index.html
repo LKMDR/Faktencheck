@@ -18,7 +18,12 @@
   textarea { width:100%; min-height:90px; border:1px solid var(--line); border-radius:10px; padding:10px; font:inherit }
   button { width:100%; padding:14px; border:0; border-radius:12px; background:var(--ink); color:#fff; font-size:1rem; font-weight:600; margin-top:12px }
   button:disabled { opacity:.5 }
-  .verdict { font-weight:700; font-size:1.05rem }
+  .overview { font-weight:600; margin:8px 0 }
+  .hints { background:#f6f5f1; border-radius:10px; padding:8px 12px; font-size:.88rem; margin:8px 0 }
+  .hints li { margin:2px 0 }
+  details { margin-top:10px; font-size:.9rem }
+  summary { cursor:pointer; color:var(--muted) }
+  .tag { display:inline-block; font-size:.75rem; border:1px solid var(--line); border-radius:6px; padding:0 6px; margin-right:4px }
   .cols { display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px }
   @media (min-width:600px){ .cols { grid-template-columns:1fr 1fr } }
   .col h3 { margin:0 0 6px; font-size:.95rem }
@@ -34,7 +39,7 @@
 <body>
 <main>
   <h1>Was sagen die Studien?</h1>
-  <p class="sub">Reel aufnehmen oder teilen – wir suchen die Originalstudien dafür und dagegen.</p>
+  <p class="sub">Reel aufnehmen oder teilen – wir zeigen dir Originalstudien, die dafür und dagegen sprechen. Die Meinung bildest du dir selbst.</p>
 
   <div class="card">
     <label class="drop" for="file"><span id="fileLabel">📹 Bildschirmaufnahme oder Audio auswählen</span></label>
@@ -46,8 +51,9 @@
   </div>
 
   <div id="results"></div>
-  <p class="hint">Automatische Auswertung von Studien-Abstracts. Keine medizinische Beratung.
-    Jede Studie ist mit der Originalquelle (DOI) verlinkt – bitte selbst nachlesen.</p>
+  <p class="hint">Diese App bewertet keine Aussagen. Sie zeigt Studien beider Seiten, automatisch ausgewählt und
+    eingeordnet – dabei können Fehler passieren. Jede Studie ist mit der Originalquelle verlinkt:
+    öffne sie und bilde dir deine eigene Meinung. Keine medizinische Beratung.</p>
 </main>
 
 <script>
@@ -89,29 +95,36 @@ $("go").addEventListener("click", async () => {
 function studyHtml(s) {
   return `<div class="study">
     <a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.titel)}</a>
-    <div class="meta">${esc(s.studientyp)} · ${esc(s.zeitschrift)} · ${esc(s.jahr)}</div>
+    <div class="meta">${esc(s.studientyp)} · ${esc(s.zeitschrift)} · ${esc(s.jahr)}${s.teilnehmer ? " · " + esc(s.teilnehmer) : ""}</div>
+    <div class="meta"><span class="tag">${esc(s.design === "experimentell" ? "Experiment" : s.design === "beobachtend" ? "Beobachtung" : "Sonstige")}</span>${esc(s.design_erklaerung)}</div>
     <div>${esc(s.kurz)}</div>
+    ${s.autoren_deutung ? `<div class="meta">Deutung der Autoren: ${esc(s.autoren_deutung)}</div>` : ""}
     ${s.beleg ? `<blockquote>„${esc(s.beleg)}“</blockquote>` : ""}
     ${s.einschraenkung ? `<div class="meta">⚠ ${esc(s.einschraenkung)}</div>` : ""}
+    <div class="meta">Gelesen: ${esc(s.gelesen)}</div>
   </div>`;
 }
 
 function render(data) {
   if (!data.behauptungen.length) {
-    $("results").innerHTML = `<div class="card">In diesem Video wurde keine wissenschaftlich prüfbare Aussage gefunden.</div>`;
+    $("results").innerHTML = `<div class="card">In diesem Video wurde keine Aussage gefunden, die sich mit Studien prüfen lässt.</div>`;
     return;
   }
   $("results").innerHTML = data.behauptungen.map((b) => `
     <div class="card">
-      <div class="meta">Behauptung</div>
+      <div class="meta">So haben wir die Aussage verstanden – stimmt das?</div>
       <div><strong>${esc(b.behauptung)}</strong></div>
-      <p class="verdict">${esc(b.ergebnis)}</p>
+      <p class="overview">${esc(b.uebersicht)}</p>
+      ${b.lesehilfen && b.lesehilfen.length ? `<ul class="hints">${b.lesehilfen.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
       <div class="cols">
-        <div class="col pro"><h3>Spricht dafür (${b.pro.length})</h3>${b.pro.map(studyHtml).join("") || '<div class="meta">keine</div>'}</div>
-        <div class="col contra"><h3>Spricht dagegen (${b.contra.length})</h3>${b.contra.map(studyHtml).join("") || '<div class="meta">keine</div>'}</div>
+        <div class="col pro"><h3>Spricht dafür (${b.pro.length})</h3>${b.pro.map(studyHtml).join("") || '<div class="meta">keine gefunden</div>'}</div>
+        <div class="col contra"><h3>Spricht dagegen (${b.contra.length})</h3>${b.contra.map(studyHtml).join("") || '<div class="meta">keine gefunden</div>'}</div>
       </div>
-      <div class="meta" style="margin-top:8px">${b.aussortiert} Quellen aussortiert (keine DOI, Preprint, zurückgezogen, Sekundärquelle …)</div>
-    </div>`).join("");
+      <details><summary>Unklar oder nicht genau passend (${b.unklar.length})</summary>${b.unklar.map(studyHtml).join("") || '<div class="meta">keine</div>'}</details>
+      <details><summary>Aussortiert und warum (${b.aussortiert.length})</summary>
+        ${b.aussortiert.map((d) => `<div class="meta">${d.doi ? `<a href="https://doi.org/${esc(d.doi)}" target="_blank" rel="noopener">${esc(d.titel)}</a>` : esc(d.titel)} – ${esc(d.grund)}</div>`).join("") || '<div class="meta">nichts</div>'}
+      </details>
+    </div>`).join("") + (data.transkript ? `<details class="card"><summary>Transkript des Videos</summary><p class="meta">${esc(data.transkript)}</p></details>` : "");
 }
 
 // Ergebnis nach "Teilen -> Faktencheck" anzeigen

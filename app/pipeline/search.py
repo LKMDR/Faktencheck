@@ -137,9 +137,15 @@ def rebuild_abstract(inv: dict | None) -> str:
 
 # ---------------------------------------------------------------- Kombiniert
 def expand_queries(queries: list[str]) -> list[str]:
-    """Ergänzt gezielte Suchen nach den stärksten Studientypen, damit Schlüsselstudien nicht fehlen."""
+    """Ergänzt gezielte Suchen, damit Schlüsselstudien BEIDER Seiten nicht fehlen.
+
+    - stärkste Studientypen (randomisierte Studien, Übersichtsarbeiten)
+    - ausdrücklich Studien ohne Effekt, damit die Gegenseite nicht untergeht
+      (Studien mit „Effekt gefunden“ werden häufiger veröffentlicht und häufiger gefunden)
+    """
     base = queries[0] if queries else ""
-    extra = [f"{base} randomized controlled trial", f"{base} systematic review meta-analysis"]
+    extra = [f"{base} randomized controlled trial", f"{base} systematic review meta-analysis",
+             f"{base} no effect", f"{base} no association"]
     out: list[str] = []
     for q in list(queries) + extra:
         if q and q not in out:
