@@ -9,10 +9,15 @@ from .llm import ask_json
 
 SYSTEM = """Du bist ein strenger wissenschaftlicher Gutachter.
 Du bekommst eine Behauptung und nummerierte Studien-Abstracts.
-Für jede Studie entscheidest du:
-  "pro"     = das Ergebnis der Studie stützt die Behauptung
-  "contra"  = das Ergebnis widerspricht der Behauptung
-  "unklar"  = Studie passt nicht genau, Ergebnis gemischt oder nicht aussagekräftig
+Für jede Studie notierst du zuerst in "befund", was die Studie gefunden hat, und entscheidest dann,
+wie sich dieser Befund zur BEHAUPTUNG verhält (nicht, ob das Ergebnis "positiv" ist):
+  "stuetzt"       = der Befund bestätigt die Behauptung
+  "widerspricht"  = der Befund spricht gegen die Behauptung
+  "unklar"        = Studie passt nicht genau, Ergebnis gemischt oder nicht aussagekräftig
+Beispiele:
+  Behauptung „Kreatin schadet den Nieren“, Befund „keine Verschlechterung der Nierenfunktion“ → widerspricht.
+  Behauptung „Kreatin schadet den Nieren“, Befund „Nierenfunktion verschlechtert“ → stuetzt.
+  Behauptung „Sport senkt Depressionsrisiko“, Befund „weniger Depressionen bei Aktiven“ → stuetzt.
 Regeln:
 - Urteile NUR anhand des Abstracts, nicht nach Vorwissen.
 - "beleg" muss ein vollständiger Satz sein, wörtlich und unverändert aus dem Abstract kopiert.
@@ -38,14 +43,15 @@ SCHEMA = {
                 "type": "object",
                 "properties": {
                     "nr": {"type": "integer"},
-                    "haltung": {"type": "string", "enum": ["pro", "contra", "unklar"]},
+                    "befund": {"type": "string", "description": "Was die Studie gefunden hat, ein Satz"},
+                    "haltung": {"type": "string", "enum": ["stuetzt", "widerspricht", "unklar"]},
                     "beleg": {"type": "string", "description": "Ein Satz, wörtlich aus dem Abstract kopiert"},
                     "kurz": {"type": "string", "description": "Ein deutscher Satz: was die Studie gefunden hat"},
                     "einschraenkung": {"type": "string"},
                     "design": {"type": "string", "enum": ["experimentell", "beobachtend", "sonstiges"]},
                     "bezug": {"type": "string", "enum": ["direkt", "indirekt"]},
                 },
-                "required": ["nr", "haltung", "beleg", "kurz", "design", "bezug"],
+                "required": ["nr", "befund", "haltung", "beleg", "kurz", "design", "bezug"],
             },
         }
     },
@@ -62,15 +68,23 @@ def quote_is_verbatim(quote: str, abstract: str) -> bool:
     return len(q) >= 25 and q in _norm(abstract)
 
 
+BATCH = 5  # Studien pro Anfrage – kleiner = keine abgeschnittenen Antworten, genauer
+
+
 def judge(claim: str, studies: list[dict]) -> dict:
     if not studies:
-        return {"pro": [], "contra": [], "unklar": []}
-    listing = "\n\n".join(
-        f"[{i}] {s['title']} ({s.get('year')}, {s['study_type']})\n{s['abstract'][:2500]}"
-        for i, s in enumerate(studies, 1)
-    )
-    data = ask_json(SYSTEM, f"Behauptung: {claim}\n\nStudien:\n{listing}", SCHEMA, max_tokens=4000)
-    return sort_judgements(studies, data.get("bewertungen", []), bool(data.get("kausal")))
+        return {"pro": [], "contra": [], "unklar": [], "kausal": False}
+    judgements, causal_votes = [], []
+    for start in range(0, len(studies), BATCH):
+        chunk = studies[start:start + BATCH]
+        listing = "\n\n".join(
+            f"[{i}] {s['title']} ({s.get('year')}, {s['study_type']})\n{s['abstract'][:2500]}"
+            for i, s in enumerate(chunk, start + 1)
+        )
+        data = ask_json(SYSTEM, f"Behauptung: {claim}\n\nStudien:\n{listing}", SCHEMA, max_tokens=4000)
+        judgements.extend(data.get("bewertungen", []))
+        causal_votes.append(bool(data.get("kausal")))
+    return sort_judgements(studies, judgements, any(causal_votes))
 
 
 def design_of(study: dict) -> str | None:
@@ -120,7 +134,7 @@ def sort_judgements(studies: list[dict], judgements: list[dict], causal: bool = 
         if not 0 <= idx < len(studies):
             continue
         s = studies[idx]
-        haltung = j.get("haltung", "unklar")
+        haltung = {"stuetzt": "pro", "widerspricht": "contra"}.get(j.get("haltung"), j.get("haltung", "unklar"))
         if haltung not in result or not quote_is_verbatim(j.get("beleg", ""), s["abstract"]):
             haltung = "unklar"  # nicht belegbar -> nicht als Pro/Contra werten
         result[haltung].append({

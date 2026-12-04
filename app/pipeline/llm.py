@@ -32,7 +32,7 @@ def _call(payload: dict) -> dict:
     return post_json(API_URL, payload, {"x-api-key": key, "anthropic-version": "2023-06-01"})
 
 
-def ask_json(system: str, user: str, schema: dict, max_tokens: int = 2000) -> dict:
+def ask_json(system: str, user: str, schema: dict, max_tokens: int = 2000, temperature: float = 0.0) -> dict:
     """Fragt das Modell mit festem Antwortformat (Tool-Aufruf mit JSON-Schema).
 
     Die API liefert die Antwort dann als fertig geparstes Objekt – kein fehleranfälliges
@@ -45,7 +45,10 @@ def ask_json(system: str, user: str, schema: dict, max_tokens: int = 2000) -> di
         "messages": [{"role": "user", "content": user}],
         "tools": [{"name": "antwort", "description": "Strukturierte Antwort", "input_schema": schema}],
         "tool_choice": {"type": "tool", "name": "antwort"},
+        "temperature": temperature,  # 0 = möglichst gleichbleibende Antworten
     })
+    if resp.get("stop_reason") == "max_tokens":
+        raise ValueError("Antwort der KI wurde abgeschnitten (Längenlimit) – weniger Studien pro Anfrage schicken")
     for block in resp.get("content", []):
         if block.get("type") == "tool_use":
             return block.get("input") or {}

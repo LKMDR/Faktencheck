@@ -79,6 +79,13 @@ class Judge(unittest.TestCase):
         self.assertEqual(design_of(meta_rct), "experimentell")
         self.assertEqual(design_of(meta_obs), "beobachtend")
 
+    def test_new_stance_words_are_mapped(self):
+        s = study()
+        s["study_type"], s["evidence_level"] = "RCT", 4
+        good = "Caffeine taken six hours before bedtime reduced total sleep time by more than one hour."
+        out = sort_judgements([s], [{"nr": 1, "haltung": "widerspricht", "beleg": good, "kurz": "k"}])
+        self.assertEqual(len(out["contra"]), 1)
+
     def test_broken_model_items_do_not_crash(self):
         s = study()
         s["study_type"], s["evidence_level"] = "RCT", 4
