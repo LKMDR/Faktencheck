@@ -87,6 +87,21 @@ class Parsing(unittest.TestCase):
         self.assertEqual((s["doi"], s["year"], s["journal"]), ("10.1/abc", 2019, "Sleep"))
         self.assertIn("Meta-Analysis", s["pub_types"])
 
+    def test_pubmed_ignores_reference_dois(self):
+        xml = """<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>1</PMID><Article>
+        <Journal><JournalIssue><PubDate><MedlineDate>1995 Nov 22-29</MedlineDate></PubDate></JournalIssue><Title>JAMA</Title></Journal>
+        <ArticleTitle>Sugar and behavior</ArticleTitle><Abstract><AbstractText>Text.</AbstractText></Abstract></Article>
+        </MedlineCitation><PubmedData><ArticleIdList><ArticleId IdType="doi">10.1/eigene</ArticleId></ArticleIdList>
+        <ReferenceList><Reference><ArticleIdList><ArticleId IdType="doi">10.9/zitiert</ArticleId></ArticleIdList></Reference></ReferenceList>
+        </PubmedData></PubmedArticle></PubmedArticleSet>"""
+        s = parse_pubmed_xml(xml)[0]
+        self.assertEqual(s["doi"], "10.1/eigene")
+        self.assertEqual(s["year"], 1995)
+
+    def test_merge_same_title_different_source(self):
+        merged = merge_by_doi([study(doi="10.1/a", title="Coffee and Sleep."), study(doi=None, title="Coffee and sleep")])
+        self.assertEqual(len(merged), 1)
+
     def test_merge_keeps_longer_abstract(self):
         merged = merge_by_doi([study(abstract="kurz"), study(abstract=ABSTRACT, cited_by=99, source_db="openalex")])
         self.assertEqual(len(merged), 1)

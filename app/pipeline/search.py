@@ -9,6 +9,7 @@ Jede Studie wird in ein einheitliches dict überführt:
    cited_by, openalex_id, referenced_works}
 """
 import os
+import re
 import xml.etree.ElementTree as ET
 
 from .http import get_json, get_text
@@ -38,13 +39,23 @@ def search_pubmed(query: str, limit: int = 8) -> list[dict]:
 def parse_pubmed_xml(xml: str) -> list[dict]:
     out = []
     for art in ET.fromstring(xml).findall(".//PubmedArticle"):
+        # Nur die IDs der Studie selbst – NICHT die ArticleIdList der zitierten Literatur (ReferenceList)!
         doi = None
-        for aid in art.findall(".//ArticleIdList/ArticleId"):
+        for aid in art.findall("./PubmedData/ArticleIdList/ArticleId"):
             if aid.get("IdType") == "doi" and aid.text:
                 doi = aid.text.strip().lower()
+                break
+        if doi is None:  # Fallback: DOI direkt am Artikel (ELocationID)
+            for eid in art.findall(".//Article/ELocationID"):
+                if eid.get("EIdType") == "doi" and eid.text:
+                    doi = eid.text.strip().lower()
+                    break
         abstract = " ".join("".join(t.itertext()).strip() for t in art.findall(".//Abstract/AbstractText"))
         pub_types = [p.text for p in art.findall(".//PublicationTypeList/PublicationType") if p.text]
         year = art.findtext(".//JournalIssue/PubDate/Year") or art.findtext(".//ArticleDate/Year")
+        if not year:  # z. B. <MedlineDate>1995 Nov 22-29</MedlineDate>
+            m = re.match(r"(\d{4})", art.findtext(".//JournalIssue/PubDate/MedlineDate") or "")
+            year = m.group(1) if m else None
         out.append({
             "doi": doi,
             "pmid": art.findtext(".//PMID"),
@@ -139,9 +150,15 @@ def search_all(queries: list[str], per_query: int = 6) -> list[dict]:
 def merge_by_doi(studies: list[dict]) -> list[dict]:
     """Dubletten zusammenführen. PubMed-Daten (Studientyp) haben Vorrang, OpenAlex ergänzt."""
     merged: dict[str, dict] = {}
+    by_title: dict[str, str] = {}
     for s in studies:
-        key = s["doi"] or s["title"].lower()
+        tkey = re.sub(r"[^a-z0-9]", "", (s["title"] or "").lower())[:120]
+        key = s["doi"] or tkey
+        if key not in merged and tkey and tkey in by_title:
+            key = by_title[tkey]  # gleiche Studie, nur anders gefunden
         if key not in merged:
+            if tkey:
+                by_title[tkey] = key
             merged[key] = s
             continue
         m = merged[key]
