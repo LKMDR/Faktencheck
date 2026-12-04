@@ -2,6 +2,7 @@
 import json
 import os
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -34,7 +35,14 @@ def _request(url, data, headers, retries, timeout) -> str:
             req = urllib.request.Request(url, data=data, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read().decode("utf-8")
-        except Exception as err:  # Netzwerkfehler, 429, 5xx …
+        except urllib.error.HTTPError as err:
+            detail = err.read().decode("utf-8", "replace")[:300]
+            last_err = RuntimeError(f"HTTP {err.code}: {detail}")
+            if err.code in (400, 401, 403, 404):  # Wiederholen hilft hier nicht
+                break
+            time.sleep(1.5 * (attempt + 1))
+        except Exception as err:  # Netzwerkfehler, Zeitüberschreitung …
             last_err = err
             time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"Anfrage fehlgeschlagen: {url}") from last_err
+    host = urllib.parse.urlsplit(url).netloc
+    raise RuntimeError(f"Anfrage an {host} fehlgeschlagen – {last_err}") from last_err
