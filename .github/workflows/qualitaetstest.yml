@@ -1,0 +1,33 @@
+name: Qualitätstest
+on:
+  workflow_dispatch:   # per Knopfdruck im Tab "Actions"
+
+permissions:
+  contents: write      # Bericht wird ins Repository geschrieben (qualitaet/bericht.md)
+
+concurrency:
+  group: repo-schreiben
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: Testfälle durch den Checker schicken
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          CACHE_DB: /tmp/qualitaet.db   # frisch prüfen, keinen alten Zwischenspeicher nutzen
+        run: python -m tools.qualitaetstest
+      - name: Bericht speichern
+        run: |
+          git config user.name  "qualitaetstest"
+          git config user.email "qualitaetstest@users.noreply.github.com"
+          git add qualitaet/bericht.md
+          git commit -m "Qualitätstest: neuer Bericht" || echo "nichts zu speichern"
+          git pull --rebase -q origin main && git push
