@@ -1,18 +1,18 @@
-# Qualitätstest – 04.12.2026 15:58 UTC
+# Qualitätstest – 04.12.2026 16:01 UTC
 
 Modus: **nur Studiensuche (kein API-Schlüssel hinterlegt)**
 
 ## Rauchen erhöht das Risiko für Lungenkrebs
 Erwartet: **pro** · Suchanfragen: smoking lung cancer risk, tobacco lung carcinoma cohort
-- Treffer roh: 24 · nach Urquellen-Filter: 12 · aussortiert: keine DOI (1)
+- Treffer roh: 23 · nach Urquellen-Filter: 12 · aussortiert: keine DOI (1)
 - Top-Studien nach Evidenz:
   - Meta-Analyse · 2026 · Cancer epidemiology · [Secondhand smoke and lung cancer risk in never-smoking women: A cohort and meta-analysis s](https://doi.org/10.1016/j.canep.2026.103051)
   - Meta-Analyse · 1997 · BMJ (Clinical research ed.) · [The accumulated evidence on lung cancer and environmental tobacco smoke.](https://doi.org/10.1136/bmj.315.7114.980)
   - Kohortenstudie · 2023 · Cancers · [Incidence of Concomitant Neoplastic Diseases, Tumor Characteristics, and the Survival of P](https://doi.org/10.3390/cancers15061896)
-  - Kohortenstudie · 2023 · Cancers · [Incidence of Concomitant Neoplastic Diseases, Tumor Characteristics, and the Survival of P](https://doi.org/10.1097/jto.0b013e318145af79)
   - Kohortenstudie · 2022 · Lung cancer (Amsterdam, Netherlands) · [Neighborhood disadvantage and lung cancer risk in a national cohort of never smoking Black](https://doi.org/10.1016/j.lungcan.2022.08.022)
   - Kohortenstudie · 2006 · Thorax · [Impaired lung function and lung cancer incidence in a cohort of Swedish construction worke](https://doi.org/10.1136/thx.2006.064196)
-- Dauer: 2 s
+  - Sonstige Studie · 2024 · Journal of Oncology Research and Therapy · [Vaping, Smoking and Lung Cancer Risk](https://doi.org/10.29011/2574-710x.10229)
+- Dauer: 3 s
 
 ## Impfungen verursachen Autismus
 Erwartet: **contra** · Suchanfragen: vaccines autism, MMR vaccine autism risk
@@ -23,43 +23,43 @@ Erwartet: **contra** · Suchanfragen: vaccines autism, MMR vaccine autism risk
   - Kohortenstudie · 2026 · The Pediatric infectious disease journal · [Association Between First MMR Vaccination Before Age 2 Years and Childhood Autism in a U.S](https://doi.org/10.1097/inf.0000000000005349)
   - Kohortenstudie · 2025 · Annals of internal medicine · [Aluminum-Adsorbed Vaccines and Chronic Diseases in Childhood : A Nationwide Cohort Study.](https://doi.org/10.7326/annals-25-00997)
   - Kohortenstudie · 2019 · Annals of internal medicine · [Measles, Mumps, Rubella Vaccination and Autism: A Nationwide Cohort Study.](https://doi.org/10.7326/m18-2101)
-  - Sonstige Studie · 2025 · PLoS biology · [Vaccines work… and do not cause autism.](https://doi.org/10.1377/hlthaff.2023.00775)
-- Dauer: 1 s
+  - Sonstige Studie · 2025 · PLoS biology · [Vaccines work… and do not cause autism.](https://doi.org/10.1371/journal.pbio.3003143)
+- Dauer: 2 s
 
 ## Zucker macht Kinder hyperaktiv
 Erwartet: **contra** · Suchanfragen: sugar hyperactivity children, sucrose behavior children double blind
-- Treffer roh: 21 · nach Urquellen-Filter: 12 · aussortiert: Preprint (nicht begutachtet) (2), Zeitschrift nicht seriös indexiert (1), keine DOI (1)
+- Treffer roh: 20 · nach Urquellen-Filter: 12 · aussortiert: Preprint (nicht begutachtet) (2), Zeitschrift nicht seriös indexiert (1), keine DOI (1)
 - Top-Studien nach Evidenz:
   - Meta-Analyse · 2026 · Frontiers in Nutrition · [Sugar-sweetened beverage consumption and attention-deficit/hyperactivity disorder symptoms](https://doi.org/10.3389/fnut.2026.1858738)
   - Meta-Analyse · 2020 · Complementary therapies in medicine · [Sugar consumption, sugar sweetened beverages and Attention Deficit Hyperactivity Disorder:](https://doi.org/10.1016/j.ctim.2020.102512)
-  - Meta-Analyse · None · JAMA · [The effect of sugar on behavior or cognition in children. A meta-analysis.](https://doi.org/10.1001/jama.1995.03530200053037)
+  - Meta-Analyse · 1995 · JAMA · [The effect of sugar on behavior or cognition in children. A meta-analysis.](https://doi.org/10.1001/jama.1995.03530200053037)
   - RCT · 2020 · Journal of paediatrics and child health · [Oral sucrose for analgesia in children aged between 3 months and 3 years undergoing transu](https://doi.org/10.1111/jpc.14559)
-  - RCT · 2004 · BMC Psychiatry · [Zinc sulfate as an adjunct to methylphenidate for the treatment of attention deficit hyper](https://doi.org/10.1186/1471-244x-4-9)
-  - RCT · 2004 · BMC psychiatry · [Zinc sulfate as an adjunct to methylphenidate for the treatment of attention deficit hyper](https://doi.org/10.1016/j.pnpbp.2003.09.034)
-- Dauer: 4 s
+  - RCT · 2004 · BMC psychiatry · [Zinc sulfate as an adjunct to methylphenidate for the treatment of attention deficit hyper](https://doi.org/10.1186/1471-244x-4-9)
+  - RCT · 1994 · The New England journal of medicine · [Effects of diets high in sucrose or aspartame on the behavior and cognitive performance of](https://doi.org/10.1056/nejm199402033300501)
+- Dauer: 2 s
 
 ## Kreatin schadet den Nieren gesunder Menschen
 Erwartet: **contra** · Suchanfragen: creatine supplementation kidney function, creatine renal safety healthy
-- Treffer roh: 23 · nach Urquellen-Filter: 12 · aussortiert: Zeitschrift nicht seriös indexiert (2)
+- Treffer roh: 21 · nach Urquellen-Filter: 12 · aussortiert: Zeitschrift nicht seriös indexiert (2)
 - Top-Studien nach Evidenz:
-  - Meta-Analyse · 2025 · BMC Nephrology · [Effect of creatine supplementation on kidney function: a systematic review and meta-analys](https://doi.org/10.1186/s12882-025-04558-6)
+  - Meta-Analyse · 2025 · BMC nephrology · [Effect of creatine supplementation on kidney function: a systematic review and meta-analys](https://doi.org/10.1186/s12882-025-04558-6)
   - Meta-Analyse · 2026 · Journal of renal nutrition : the officia · [The Effect of Creatine Supplementation on Kidney Function: A Systematic Review and Meta-An](https://doi.org/10.1053/j.jrn.2026.04.010)
-  - Meta-Analyse · 2026 · International urology and nephrology · [Impact of creatine supplementation on kidney health: a systematic review and meta-analysis](https://doi.org/10.1016/j.pcl.2007.04.009)
-  - Meta-Analyse · 2025 · BMC nephrology · [Effect of creatine supplementation on kidney function: a systematic review and meta-analys](https://doi.org/10.1053/j.jrn.2019.05.004)
-  - Systematisches Review · 2026 · Nutrients · [Creatine Supplementation Across Health and Performance Outcomes: An Umbrella Review of Sys](https://doi.org/10.1186/s13643-022-02029-9)
-  - RCT · 2023 · Advances in therapy · [Safety, Tolerability and Pharmacokinetics of Single and Multiple Doses of Mirogabalin in H](https://doi.org/10.1016/j.clinthera.2021.03.015)
-- Dauer: 3 s
+  - Meta-Analyse · 2026 · International urology and nephrology · [Impact of creatine supplementation on kidney health: a systematic review and meta-analysis](https://doi.org/10.1007/s11255-026-05287-x)
+  - Meta-Analyse · 2019 · Journal of renal nutrition : the officia · [Effects of Creatine Supplementation on Renal Function: A Systematic Review and Meta-Analys](https://doi.org/10.1053/j.jrn.2019.05.004)
+  - RCT · 2026 · Diabetologia · [A randomised clinical trial testing the safety of and metabolic responses to short-term du](https://doi.org/10.1007/s00125-026-06751-0)
+  - Sonstige Studie · 2026 · European Journal of Translational and Cl · [Influence of whey protein and creatine supplementation on liver and kidney function](https://doi.org/10.31373/ejtcm/219510)
+- Dauer: 2 s
 
 ## Regelmäßige Bewegung senkt das Risiko für Depressionen
 Erwartet: **pro** · Suchanfragen: physical activity depression risk, exercise depressive symptoms meta-analysis
-- Treffer roh: 22 · nach Urquellen-Filter: 12 · aussortiert: Zeitschrift nicht seriös indexiert (1)
+- Treffer roh: 20 · nach Urquellen-Filter: 12 · aussortiert: Zeitschrift nicht seriös indexiert (1)
 - Top-Studien nach Evidenz:
-  - Meta-Analyse · 2022 · JAMA Psychiatry · [Association Between Physical Activity and Risk of Depression: A Systematic Review and Meta](https://doi.org/10.1001/jamapsychiatry.2022.0609)
-  - Meta-Analyse · 2023 · British Journal of Sports Medicine · [Exercise as medicine for depressive symptoms? A systematic review and meta-analysis with m](https://doi.org/10.1136/bjsports-2022-106282)
+  - Meta-Analyse · 2022 · JAMA psychiatry · [Association Between Physical Activity and Risk of Depression: A Systematic Review and Meta](https://doi.org/10.1001/jamapsychiatry.2022.0609)
+  - Meta-Analyse · 2023 · British journal of sports medicine · [Exercise as medicine for depressive symptoms? A systematic review and meta-analysis with m](https://doi.org/10.1136/bjsports-2022-106282)
   - Meta-Analyse · 2025 · Journal of affective disorders · [Occupational physical activity and depression risk: A systematic review and dose-response ](https://doi.org/10.1016/j.jad.2025.119983)
-  - Meta-Analyse · 2025 · International journal of mental health n · [The Effects of Aerobic and Resistance Exercise on Depression and Anxiety: Systematic Revie](https://doi.org/10.1016/j.psychres.2019.112601)
-  - Meta-Analyse · 2025 · JAMA network open · [Exercise Interventions for Depression, Anxiety, and Quality of Life in Older Adults With C](https://doi.org/10.1200/jco.23.02780)
-  - Meta-Analyse · 2024 · BMJ (Clinical research ed.) · [Effect of exercise for depression: systematic review and network meta-analysis of randomis](https://doi.org/10.1136/bjsports-2020-102955)
+  - Meta-Analyse · 2025 · International journal of mental health n · [The Effects of Aerobic and Resistance Exercise on Depression and Anxiety: Systematic Revie](https://doi.org/10.1111/inm.70054)
+  - Meta-Analyse · 2025 · JAMA network open · [Exercise Interventions for Depression, Anxiety, and Quality of Life in Older Adults With C](https://doi.org/10.1001/jamanetworkopen.2024.57859)
+  - Meta-Analyse · 2024 · BMJ (Clinical research ed.) · [Effect of exercise for depression: systematic review and network meta-analysis of randomis](https://doi.org/10.1136/bmj-2023-075847)
 - Dauer: 3 s
 
 ## Musik von Mozart macht Babys schlauer
@@ -72,53 +72,53 @@ Erwartet: **contra** · Suchanfragen: Mozart effect intelligence, music listenin
   - Sonstige Studie · 2021 · Infinity Journal · [THE RELATIONSHIP BETWEEN MUSICAL INTELLIGENCE AND THE ENHANCEMENT OF MATHEMATICAL CONNECTI](https://doi.org/10.22460/infinity.v10i2.p191-202)
   - Sonstige Studie · 2020 · Psychological research · [The effects of music on spatial reasoning.](https://doi.org/10.1007/s00426-019-01182-6)
   - Sonstige Studie · 2016 · Psychomusicology Music Mind and Brain · [Listening to classical music results in a positive correlation between spatial reasoning a](https://doi.org/10.1037/pmu0000139)
-- Dauer: 3 s
+- Dauer: 2 s
 
 ## Vitamin C verhindert Erkältungen
 Erwartet: **contra** · Suchanfragen: vitamin C common cold prevention, ascorbic acid upper respiratory infection
-- Treffer roh: 20 · nach Urquellen-Filter: 12 · aussortiert: keine DOI (1)
+- Treffer roh: 19 · nach Urquellen-Filter: 12 · aussortiert: keine DOI (1)
 - Top-Studien nach Evidenz:
-  - Meta-Analyse · 2023 · BMC public health · [Vitamin C reduces the severity of common colds: a meta-analysis.](https://doi.org/10.1038/s41430-022-01091-9)
-  - Meta-Analyse · 2013 · The Cochrane database of systematic revi · [Vitamin C for preventing and treating the common cold.](https://doi.org/10.1002/14651858.cd000980.pub3)
+  - Meta-Analyse · 2024 · Nutrients · [The Efficacy of Multivitamin, Vitamin A, Vitamin B, Vitamin C, and Vitamin D Supplements i](https://doi.org/10.3390/nu16091345)
+  - Meta-Analyse · 2023 · BMC public health · [Vitamin C reduces the severity of common colds: a meta-analysis.](https://doi.org/10.1186/s12889-023-17229-8)
+  - Meta-Analyse · 2013 · The Cochrane database of systematic revi · [Vitamin C for preventing and treating the common cold.](https://doi.org/10.1002/14651858.cd000980.pub4)
   - RCT · 1976 · Journal of Epidemiology & Community Heal · [A randomized controlled trial of vitamin C in the prevention and amelioration of the commo](https://doi.org/10.1136/jech.30.3.193)
   - Narratives Review · 2025 · Polish archives of internal medicine · [Vitamin C for the common cold and pneumonia.](https://doi.org/10.20452/pamw.16926)
-  - Narratives Review · 2023 · Inflammopharmacology · [The effects of vitamin C on respiratory, allergic and immunological diseases: an experimen](https://doi.org/10.1016/0091-6749(73)90141-3)
-  - Narratives Review · 2020 · Frontiers in Immunology · [The Long History of Vitamin C: From Prevention of the Common Cold to Potential Aid in the ](https://doi.org/10.3389/fimmu.2020.574029)
-- Dauer: 4 s
+  - Narratives Review · 2023 · Inflammopharmacology · [The effects of vitamin C on respiratory, allergic and immunological diseases: an experimen](https://doi.org/10.1007/s10787-023-01169-1)
+- Dauer: 3 s
 
 ## Kaffee nach 14 Uhr verschlechtert den Schlaf
 Erwartet: **pro** · Suchanfragen: caffeine afternoon slow wave sleep, caffeine timing sleep quality
-- Treffer roh: 19 · nach Urquellen-Filter: 12 · aussortiert: Preprint (nicht begutachtet) (1), Zeitschrift nicht seriös indexiert (1)
+- Treffer roh: 18 · nach Urquellen-Filter: 12 · aussortiert: Preprint (nicht begutachtet) (1), Zeitschrift nicht seriös indexiert (1)
 - Top-Studien nach Evidenz:
   - Systematisches Review · 2017 · Sleep medicine reviews · [Coffee, caffeine, and sleep: A systematic review of epidemiological studies and randomized](https://doi.org/10.1016/j.smrv.2016.01.006)
-  - RCT · 2024 · SLEEP · [Dose and timing effects of caffeine on subsequent sleep: a randomized clinical crossover t](https://doi.org/10.1093/sleep/zsae230)
-  - RCT · 2025 · Sleep · [Dose and timing effects of caffeine on subsequent sleep: a randomized clinical crossover t](https://doi.org/10.7759/cureus.14313)
+  - RCT · 2025 · Sleep · [Dose and timing effects of caffeine on subsequent sleep: a randomized clinical crossover t](https://doi.org/10.1093/sleep/zsae230)
   - RCT · 2020 · Biochemical Pharmacology · [Wide awake at bedtime? Effects of caffeine on sleep and circadian timing in male adolescen](https://doi.org/10.1016/j.bcp.2020.114283)
   - Narratives Review · 2025 · Sports Medicine · [Caffeine and Sports Performance: The Conflict between Caffeine Intake to Enhance Performan](https://doi.org/10.1007/s40279-025-02245-y)
   - Sonstige Studie · 2024 · Nutrients · [Caffeine Intake Alters Recovery Sleep after Sleep Deprivation](https://doi.org/10.3390/nu16203442)
+  - Narratives Review · 2024 · Progress in brain research · [Coffee and sleep: Benefits and risks.](https://doi.org/10.1016/bs.pbr.2024.06.014)
 - Dauer: 2 s
 
 ## Intervallfasten führt zu mehr Gewichtsverlust als normale Diät
 Erwartet: **gemischt** · Suchanfragen: intermittent fasting versus calorie restriction weight loss, time restricted eating randomized trial weight
-- Treffer roh: 24 · nach Urquellen-Filter: 12 · aussortiert: Preprint (nicht begutachtet) (1)
+- Treffer roh: 22 · nach Urquellen-Filter: 12 · aussortiert: Preprint (nicht begutachtet) (1)
 - Top-Studien nach Evidenz:
-  - Meta-Analyse · 2026 · The Cochrane database of systematic revi · [Intermittent fasting for adults with overweight or obesity.](https://doi.org/10.1146/annurev-nutr-052020-041327)
-  - Meta-Analyse · 2023 · Nutrients · [The Effect of Intermittent Fasting on Appetite: A Systematic Review and Meta-Analysis.](https://doi.org/10.1186/s13063-018-2451-8)
-  - Meta-Analyse · 2022 · Nutrients · [Intermittent Fasting versus Continuous Calorie Restriction: Which Is Better for Weight Los](https://doi.org/10.1016/j.jnutbio.2009.01.020)
+  - Meta-Analyse · 2026 · The Cochrane database of systematic revi · [Intermittent fasting for adults with overweight or obesity.](https://doi.org/10.1002/14651858.cd015610.pub2)
+  - Meta-Analyse · 2025 · Current nutrition reports · [Intermittent Fasting for the Prevention of Cardiovascular Disease Risks: Systematic Review](https://doi.org/10.1007/s13668-025-00684-7)
+  - Meta-Analyse · 2022 · Nutrients · [Intermittent Fasting versus Continuous Calorie Restriction: Which Is Better for Weight Los](https://doi.org/10.3390/nu14091781)
   - Systematisches Review · 2024 · The Canadian journal of cardiology · [Risks and Benefits of Intermittent Fasting for the Aging Cardiovascular System.](https://doi.org/10.1016/j.cjca.2024.02.004)
   - RCT · 2025 · Obesity · [Time‐restricted eating, caloric reduction, and unrestricted eating effects on weight and m](https://doi.org/10.1002/oby.24252)
-  - RCT · 2023 · JAMA Network Open · [Effect of Time-Restricted Eating on Weight Loss in Adults With Type 2 Diabetes: A Randomiz](https://doi.org/10.1001/jamanetworkopen.2023.39337)
-- Dauer: 3 s
+  - RCT · 2023 · JAMA network open · [Effect of Time-Restricted Eating on Weight Loss in Adults With Type 2 Diabetes: A Randomiz](https://doi.org/10.1001/jamanetworkopen.2023.39337)
+- Dauer: 2 s
 
 ## Dehnen vor dem Sport verhindert Verletzungen
 Erwartet: **contra** · Suchanfragen: stretching before exercise injury prevention, static stretching injury risk
 - Treffer roh: 21 · nach Urquellen-Filter: 12 · aussortiert: Preprint (nicht begutachtet) (1), Zeitschrift nicht seriös indexiert (1)
 - Top-Studien nach Evidenz:
-  - Meta-Analyse · 2024 · The Cochrane database of systematic revi · [Rehabilitation for ankle fractures in adults.](https://doi.org/10.1002/14651858.cd005595.pub3)
+  - Meta-Analyse · 2024 · The Cochrane database of systematic revi · [Rehabilitation for ankle fractures in adults.](https://doi.org/10.1002/14651858.cd005595.pub4)
   - Meta-Analyse · 2023 · The American journal of sports medicine · [Evidence-Based Hamstring Injury Prevention and Risk Factor Management: A Systematic Review](https://doi.org/10.1177/03635465221083998)
   - Meta-Analyse · 2014 · British journal of sports medicine · [The effectiveness of exercise interventions to prevent sports injuries: a systematic revie](https://doi.org/10.1136/bjsports-2013-092538)
-  - Systematisches Review · 2023 · British journal of sports medicine · [Diagnosis, prevention and treatment of common shoulder injuries in sport: grading the evid](https://doi.org/10.1016/j.apmr.2021.03.027)
+  - Systematisches Review · 2023 · British journal of sports medicine · [Diagnosis, prevention and treatment of common shoulder injuries in sport: grading the evid](https://doi.org/10.1136/bjsports-2022-105674)
   - Systematisches Review · 2016 · Applied physiology, nutrition, and metab · [Acute effects of muscle stretching on physical performance, range of motion, and injury in](https://doi.org/10.1139/apnm-2015-0235)
   - Systematisches Review · 2008 · Research in Sports Medicine · [A Systematic Review into the Efficacy of Static Stretching as Part of a Warm-Up for the Pr](https://doi.org/10.1080/15438620802310784)
-- Dauer: 5 s
+- Dauer: 2 s
 
