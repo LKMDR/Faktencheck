@@ -33,6 +33,7 @@ jobs:
           CACHE_DB: /tmp/qualitaet.db   # frisch prüfen, keinen alten Zwischenspeicher nutzen
           LLM_MODEL: ${{ inputs.modell }}
           ZWEITE_MEINUNG: ${{ inputs.zweite_meinung }}
+          DIAGNOSE: "1"
         run: python -m tools.qualitaetstest
       - name: Bericht speichern
         run: |

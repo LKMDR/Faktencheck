@@ -78,7 +78,7 @@ def score(s: dict) -> float:
     return level * 100 + min(year - 1990, 40) + min(cites, 2000) ** 0.5 / 5
 
 
-def filter_and_rank(studies: list[dict], max_n: int = 15) -> tuple[list[dict], list[dict]]:
+def filter_and_rank(studies: list[dict], max_n: int = 10**6) -> tuple[list[dict], list[dict]]:
     keep, dropped = [], []
     for s in studies:
         ok, reason = is_acceptable(s)

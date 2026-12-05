@@ -2,6 +2,7 @@
 
 Die App urteilt nicht über die Behauptung – sie legt die Studien beider Seiten offen.
 """
+import os
 from concurrent.futures import ThreadPoolExecutor
 
 from . import cache
@@ -12,17 +13,22 @@ from .quality import filter_and_rank, narrative_reviews, relevant_to
 from .search import fetch_openalex_ids, merge_by_doi, search_all
 
 
+MAX_STUDIEN = 12  # so viele Studien werden gelesen und eingeordnet (Kosten und Wartezeit)
+
+
 def check_claim(claim: str, queries: list[str]) -> dict:
-    cached = cache.get(claim)
+    diagnose = os.getenv("DIAGNOSE") == "1"
+    cached = None if diagnose else cache.get(claim)
     if cached:
         return cached
 
     raw = search_all(queries)
+    raw_titles = [s.get("title", "") for s in raw]
     studies, dropped = filter_and_rank(raw)
 
     # Urquellen-Prinzip: Narrative Reviews durch die Originalstudien aus ihrer Literaturliste ersetzen.
     replaced: set[str] = set()
-    for review in narrative_reviews(studies):
+    for review in narrative_reviews(studies[:MAX_STUDIEN]):
         try:
             refs = [r for r in fetch_openalex_ids(review["referenced_works"]) if relevant_to(r, queries)]
         except Exception as err:
@@ -38,8 +44,9 @@ def check_claim(claim: str, queries: list[str]) -> dict:
         raw = [s for s in raw if s["doi"] not in replaced]
         studies, more_dropped = filter_and_rank(merge_by_doi(raw))
 
+    cut = studies[MAX_STUDIEN:]
     with ThreadPoolExecutor(max_workers=4) as pool:  # Kontext: Volltext lesen, wo frei verfügbar
-        selected = list(pool.map(load_context, studies[:12]))
+        selected = list(pool.map(load_context, studies[:MAX_STUDIEN]))
     buckets = judge(claim, selected)
     result = {
         "behauptung": claim,
@@ -49,8 +56,13 @@ def check_claim(claim: str, queries: list[str]) -> dict:
         "contra": buckets["contra"],
         "unklar": buckets["unklar"],
         "aussortiert": [{"titel": d.get("title"), "doi": d.get("doi"), "grund": d.get("grund")}
-                        for d in dropped + more_dropped],
+                        for d in dropped + more_dropped]
+                       + [{"titel": c.get("title"), "doi": c.get("doi"),
+                           "grund": f"nicht unter den {MAX_STUDIEN} aussagekräftigsten Treffern"} for c in cut],
     }
+    if diagnose:  # nur für den Qualitätstest: an welcher Stelle gehen Studien verloren?
+        result["_diagnose"] = {"roh": raw_titles}
+        return result
     cache.put(claim, result)
     return result
 

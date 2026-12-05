@@ -48,6 +48,17 @@ def find_key(result: dict, title_start: str):
     return None
 
 
+def lost_where(result: dict, title_start: str) -> str:
+    """Diagnose für nicht eingeordnete Schlüsselstudien: Wo sind sie verloren gegangen?"""
+    key = norm(title_start)[:40]
+    for d in result.get("aussortiert", []):
+        if norm(d.get("titel")).startswith(key):
+            return f"aussortiert: {d.get('grund')}"
+    if any(norm(t).startswith(key) for t in result.get("_diagnose", {}).get("roh", [])):
+        return "gefunden, dann verloren (Dublette/Review-Ersatz)"
+    return "von der Suche nicht gefunden"
+
+
 def main():
     if not os.getenv("ANTHROPIC_API_KEY"):
         print("Kein API-Schlüssel – Test übersprungen.")
@@ -85,7 +96,10 @@ def main():
         for s in res["unklar"]:
             out.append(f"  - UNKLAR: {s['studientyp']} {s['jahr']} – {s['kurz']} ({s.get('einschraenkung') or ''})"[:300])
         for title, exp, why in keys.get(claim, []):
-            key_rows.append((claim, title, exp, find_key(res, title)))
+            got = find_key(res, title)
+            key_rows.append((claim, title, exp, got))
+            if got is None:
+                out.append(f"- 🔎 Schlüsselstudie „{title[:60]}“: {lost_where(res, title)}")
         out.append("")
 
     found = sum(1 for *_, got in key_rows if got not in (None, "Fehler"))
