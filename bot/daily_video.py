@@ -76,7 +76,7 @@ def make_script(claim: str, result: dict) -> dict:
     for side in ("pro", "contra"):
         slim[side] = [{k: s.get(k) for k in ("titel", "jahr", "studientyp", "design_erklaerung", "kurz", "link", "einschraenkung")}
                       for s in result[side][:3]]
-    return ask_json(SCRIPT_SYSTEM, json.dumps(slim, ensure_ascii=False), SCRIPT_SCHEMA)
+    return ask_json(SCRIPT_SYSTEM, json.dumps(slim, ensure_ascii=False), SCRIPT_SCHEMA, max_tokens=6000)
 
 
 def tts(text: str, path: str) -> float | None:
