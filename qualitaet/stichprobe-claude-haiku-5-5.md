@@ -4,43 +4,43 @@
 1. Steht das Zitat wirklich in der Studie (Zusammenfassung oder Volltext)?
 2. Spricht die Studie wirklich für bzw. gegen die Aussage, so wie die App es zeigt?
 
-## 1. Homöopathie wirkt besser als Placebo
-- App sagt: **spricht dafür**
-- Studie: Homeopathy for postoperative ileus? A meta-analysis. (1997) – https://doi.org/10.1097/00004836-199712000-00016
-- Zitat: „Meta-analyses indicated a statistically significant (p < 0.05) weighted mean difference (WMD) in favor of homeopathy (compared with placebo) on the time to first flatus.“
-- Gelesen: nur Zusammenfassung (Abstract)
-- [ ] Zitat steht in der Studie
-- [ ] Einordnung stimmt
-
-## 2. Kreatin schadet den Nieren gesunder Menschen
+## 1. Melatonin hilft gegen Jetlag
 - App sagt: **spricht dagegen**
-- Studie: Creatine supplementation improves performance, but is it safe? Double-blind placebo-controlled study. (2020) – https://doi.org/10.23736/s0022-4707.20.10437-7
-- Zitat: „No modification of red blood cells parameters, white blood cells profile, blood lipid profile, metabolic and urine markers, hepatic and renal function were observed in the supplemented group.“
+- Studie: Use of melatonin in recovery from jet-lag following an eastward flight across 10 time-zones (2000) – https://doi.org/10.1080/001401300750003934
+- Zitat: „Subjects taking melatonin showed no significant differences from the placebo group in perceived irritability, concentration, meal satisfaction, ease in getting to sleep and staying asleep, frequency of bowel motion and consistency of the faeces.“
 - Gelesen: nur Zusammenfassung (Abstract)
 - [ ] Zitat steht in der Studie
 - [ ] Einordnung stimmt
 
-## 3. Rauchen erhöht das Risiko für Lungenkrebs
-- App sagt: **spricht dafür**
-- Studie: Smoking as a risk factor for lung cancer in women and men: a systematic review and meta-analysis (2018) – https://doi.org/10.1136/bmjopen-2018-021611
-- Zitat: „The pooled multiple-adjusted lung cancer RR was 6.99 (95% Confidence Interval (CI) 5.09 to 9.59) in women and 7.33 (95% CI 4.90 to 10.96) in men.“
-- Gelesen: Abstract + Volltext (Ergebnisse, Diskussion, Limitationen)
+## 2. Antioxidantien-Pillen verlängern das Leben
+- App sagt: **spricht dagegen**
+- Studie: Mortality in randomized trials of antioxidant supplements for primary and secondary prevention: systematic review and meta-analysis. (2007) – https://doi.org/10.1001/jama.297.8.842
+- Zitat: „In 47 low-bias trials with 180 938 participants, the antioxidant supplements significantly increased mortality (RR, 1.05; 95% CI, 1.02-1.08).“
+- Gelesen: nur Zusammenfassung (Abstract)
 - [ ] Zitat steht in der Studie
 - [ ] Einordnung stimmt
 
-## 4. Homöopathie wirkt besser als Placebo
-- App sagt: **spricht dafür**
-- Studie: Efficacy of homoeopathic treatment: Systematic review of meta-analyses of randomised placebo-controlled homoeopathy trials for any indication. (2023) – https://doi.org/10.1186/s13643-023-02313-2
-- Zitat: „Effect estimates for all trials in each MA showed a significant positive effect of homoeopathy compared to placebo (5 of 5 MAs, no data in 1 MA).“
-- Gelesen: Abstract + Volltext (Ergebnisse, Schlussfolgerung, Diskussion, Limitationen)
+## 3. Dehnen vor dem Sport verhindert Verletzungen
+- App sagt: **spricht dagegen**
+- Studie: A randomized trial of preexercise stretching for prevention of lower-limb injury (2000) – https://doi.org/10.1097/00005768-200002000-00004
+- Zitat: „There was no significant effect of preexercise stretching on all-injuries risk (hazard ratio [HR] = 0.95, 95% CI 0.77-1.18), soft-tissue injury risk (HR = 0.83, 95% CI 0.63-1.09), or bone injury risk (HR = 1.22, 95% CI 0.86-1.76).“
+- Gelesen: nur Zusammenfassung (Abstract)
 - [ ] Zitat steht in der Studie
 - [ ] Einordnung stimmt
 
-## 5. Regelmäßige Bewegung senkt das Risiko für Depressionen
-- App sagt: **spricht dafür**
-- Studie: Association of reallocating time between physical activity and sedentary behavior on the risk of depression: a systematic review and meta-analysis (2025) – https://doi.org/10.3389/fpsyg.2025.1505061
-- Zitat: „Reallocating SB to LPA and MVPA was significantly associated with reductions in depression risk (b = -0.04, 95% CI = -0.06 to -0.03, p < 0.001; b = -0.11, 95% CI = -0.19 to -0.03, p = 0.004).“
-- Gelesen: Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)
+## 4. Antioxidantien-Pillen verlängern das Leben
+- App sagt: **spricht dagegen**
+- Studie: Efficacy of vitamin and antioxidant supplements in prevention of cardiovascular disease: systematic review and meta-analysis of randomised controlled trials (2013) – https://doi.org/10.1136/bmj.f10
+- Zitat: „There is no evidence to support the use of vitamin and antioxidant supplements for prevention of cardiovascular diseases.“
+- Gelesen: Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)
+- [ ] Zitat steht in der Studie
+- [ ] Einordnung stimmt
+
+## 5. Kreatin schadet den Nieren gesunder Menschen
+- App sagt: **spricht dagegen**
+- Studie: Effects of Creatine Supplementation on Renal Function: A Systematic Review and Meta-Analysis. (2019) – https://doi.org/10.1053/j.jrn.2019.05.004
+- Zitat: „The findings indicate that creatine supplementation does not induce renal damage in the studied amounts and durations.“
+- Gelesen: nur Zusammenfassung (Abstract)
 - [ ] Zitat steht in der Studie
 - [ ] Einordnung stimmt
 

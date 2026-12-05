@@ -1,15 +1,17 @@
-# Qualitätstest – 05.12.2026 09:38 UTC
+# Qualitätstest – 05.12.2026 09:58 UTC
 
-Modell: `claude-haiku-5-5` · Zweite Meinung: an · Dauer gesamt: 15.2 min · KI-Verbrauch: 781,706 Eingabe- / 291,290 Ausgabe-Tokens
+Modell: `claude-haiku-5-5` · Zweite Meinung: an · Dauer gesamt: 18.7 min · KI-Verbrauch: 930,422 Eingabe- / 350,791 Ausgabe-Tokens
 
 ## Schlüsselstudien
 
-**Gefunden: 7 von 11 · Richtig einsortiert: 7 von 11**
+**Alle: gefunden 10 von 15 · richtig einsortiert 9 von 15**
+
+**Davon unabhängig (Erwartung aus Cochrane, nicht von Claude): gefunden 2 von 4 · richtig einsortiert 1 von 4**
 
 | Behauptung | Schlüsselstudie | erwartet | App | |
 |---|---|---|---|---|
 | Impfungen verursachen Autismus | Vaccines are not associated with autism | dagegen | dagegen | ✅ |
-| Impfungen verursachen Autismus | Measles, Mumps, Rubella Vaccination and Autism | dagegen | nicht gefunden | ❌ |
+| Impfungen verursachen Autismus | Measles, Mumps, Rubella Vaccination and Autism | dagegen | dagegen | ✅ |
 | Zucker macht Kinder hyperaktiv | The effect of sugar on behavior or cognition in children | dagegen | dagegen | ✅ |
 | Zucker macht Kinder hyperaktiv | Effects of diets high in sucrose or aspartame | dagegen | nicht gefunden | ❌ |
 | Kreatin schadet den Nieren gesunder Menschen | Effects of Creatine Supplementation on Renal Function | dagegen | dagegen | ✅ |
@@ -19,480 +21,632 @@ Modell: `claude-haiku-5-5` · Zweite Meinung: an · Dauer gesamt: 15.2 min · KI
 | Handystrahlung verursacht Hirntumore | The effect of exposure to radiofrequency fields on cancer ri | dagegen | dagegen | ✅ |
 | Homöopathie wirkt besser als Placebo | Are the clinical effects of homoeopathy placebo effects | dagegen | nicht gefunden | ❌ |
 | Sonnencreme schützt vor Hautkrebs | Reduced melanoma after regular sunscreen use | dafür | dafür | ✅ |
+| Honig lindert Husten bei Kindern (unabhängig) | Honey for acute cough in children | dafür | unklar | ➖ |
+| Probiotika verhindern Durchfall durch Antibiotika bei Kindern (unabhängig) | Probiotics for the prevention of pediatric antibiotic-associ | dafür | dafür | ✅ |
+| Melatonin hilft gegen Jetlag (unabhängig) | Melatonin for the prevention and treatment of jet lag | dafür | nicht gefunden | ❌ |
+| Antioxidantien-Pillen verlängern das Leben (unabhängig) | Antioxidant supplements for prevention of mortality | dagegen | nicht gefunden | ❌ |
 
 ➖ = gefunden, aber als unklar eingestuft (nicht falsch, aber nicht hilfreich)
 
 ## Rauchen erhöht das Risiko für Lungenkrebs
-- 5 Studien sprechen dafür, 0 dagegen, 7 sind unklar oder passen nicht genau. · Volltext gelesen: 7 von 12 · Dauer 79 s
-- Lesehilfe: Bei 2 von 5 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAFÜR: Meta-Analyse 2018 (beobachtend, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen)) – Rauchen ist mit einem deutlich erhöhten Lungenkrebsrisiko verbunden, bei Frauen wie bei Männern.
-    Deutung der Autoren: Die Autoren sehen keinen Geschlechtsunterschied im raucherbedingten Lungenkrebsrisiko, halten aber einen künftig sichtbaren Unterschied bei Frauen für möglich, da der Tabakkonsum bei Frauen noch nicht voll ausgereift ist.
+- 6 Studien sprechen dafür, 0 dagegen, 6 sind unklar oder passen nicht genau. · Volltext gelesen: 5 von 12 · Dauer 70 s
+- Lesehilfe: Bei 1 von 6 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAFÜR: Meta-Analyse 2023 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Raucher in China erkranken mehrfach häufiger an Lungenkrebs als Nichtraucher, und aktuelle Raucher haben das höchste Risiko.
+    Deutung der Autoren: Die Autoren betonen, dass das relative Risiko stabil zwischen 2 und 6 liegt, frühes Aufhören das Risiko etwas senkt und vollständiger Verzicht auf Rauchen der beste Weg ist, schädliche Wirkungen zu vermeiden.
+    > Compared with that of nonsmokers, the pooled RR (95% CI) for "ever" "former" and "current" smokers were 3.26 (2.79-3.82), 2.95 (1.71-5.08), and 5.16 (2.58-10.34) among men, 3.18 (2.78-3.63), 2.70 (2.08-3.51), and 4.27 (3.61-5.06) among women, and 2.71 (2.12-3.46), 2.66 (2.45-2.88), and 4.21 (3.25-5.
+    https://doi.org/10.3967/bes2023.075
+  - DAFÜR: Meta-Analyse 2018 (beobachtend, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen)) – Rauchen ging bei Frauen und Männern mit einem etwa siebenfach höheren Lungenkrebsrisiko einher, ohne Unterschied zwischen den Geschlechtern.
+    Deutung der Autoren: The authors conclude that smoking yields similar lung cancer risks in women and men, while noting the risks in women may be underestimated because the smoking epidemic in women is not yet mature.
     > The pooled multiple-adjusted lung cancer RR was 6.99 (95% Confidence Interval (CI) 5.09 to 9.59) in women and 7.33 (95% CI 4.90 to 10.96) in men.
     https://doi.org/10.1136/bmjopen-2018-021611
-  - DAFÜR: Meta-Analyse 2024 (sonstiges, indirekt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen)) – Menschen, die nie geraucht haben, aber Tabakrauch anderer einatmen, bekommen häufiger Lungenkrebs als Menschen ohne Rauchexposition.
-    Deutung der Autoren: Die Autoren deuten die Ergebnisse als eindeutigen Beleg für einen Zusammenhang zwischen Passivrauchen und Lungenkrebs; sie sprechen von Assoziation, nicht von Ursache.
-    > This meta-analysis shows that exposure to SHS increases by more than 20% the risk of lung cancer among never-smokers, providing definitive evidence of the association between SHS exposure and lung cancer risk.
-    https://doi.org/10.1183/16000617.0077-2024
-  - DAFÜR: Meta-Analyse 2026 (beobachtend, indirekt, nur Zusammenfassung (Abstract)) – Frauen, die nie geraucht haben, aber dem Rauch anderer ausgesetzt waren, hatten ein höheres Lungenkrebsrisiko.
-    Deutung der Autoren: Die Autoren sehen Secondhand-Smoke als Risikofaktor für Lungenkrebs bei nie rauchenden Frauen, stärker in asiatischen Populationen, und fordern strengere Tabakkontrolle.
-    > SHS exposure was associated with an increased lung cancer risk (HR=1.52, 95% CI: 1.19-1.95).
-    https://doi.org/10.1016/j.canep.2026.103051
-  - DAFÜR: Meta-Analyse 2022 (beobachtend, indirekt, nur Zusammenfassung (Abstract)) – Wer rauchlosen Tabak oder Wasserpfeife nutzt, hat laut dieser Auswertung ein höheres Risiko, an Lungenkrebs zu erkranken.
-    Deutung der Autoren: Die Autoren sehen die Befunde als Unterstützung der Hypothese, dass rauchloser Tabak und Wasserpfeife das Lungenkrebsrisiko erhöhen; sie betonen Assoziationen aus Fall-Kontroll- und Kohortenstudien.
-    > This meta-analysis of case-control/cohort studies supports the hypothesis that use of smokeless tobacco and waterpipe smoking is associated with increased risk of developing lung cancer.
+  - DAFÜR: Meta-Analyse 2015 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Rauchen erhöht das Lungenkrebsrisiko stark, bei Arbeitern mit Asbestbelastung noch mehr. Die Studie betrachtet vor allem Asbest.
+    Deutung der Autoren: Die Autoren sehen eine additive Synergie zwischen Asbest und Rauchen. Rauchen allein wird als deutlicher Risikofaktor gewertet.
+    > Our meta-analysis showed a significant difference in risk of developing lung cancer among asbestos exposed and/or smoking workers compared to controls (A-S-), odds ratios for the disease (95% CI) were (i) 1.70 (A+S-, 1.31-2.21), (ii) 5.65; (A-S+, 3.38-9.42), (iii) 8.70 (A+S+, 5.8-13.10).
+    https://doi.org/10.1371/journal.pone.0135798
+  - DAFÜR: Meta-Analyse 1997 (sonstiges, indirekt, nur Zusammenfassung (Abstract)) – Menschen, die nie geraucht haben, aber mit einem Raucher leben, bekommen häufiger Lungenkrebs. Das spricht dafür, dass Tabakrauch Lungenkrebs verursacht.
+    Deutung der Autoren: Die Autoren ziehen den Schluss, dass das Einatmen fremden Tabakrauchs eine Ursache für Lungenkrebs ist, gestützt durch Dosis-Wirkungs-Beziehung und biochemische Belege.
+    > The excess risk of lung cancer was 24% (95% confidence interval 13% to 36%) in non-smokers who lived with a smoker (P < 0.001).
+    https://doi.org/10.1136/bmj.315.7114.980
+  - DAFÜR: Meta-Analyse 2022 (beobachtend, indirekt, nur Zusammenfassung (Abstract)) – Kautabak, Betelnuss und Wasserpfeife gingen mit einem höheren Lungenkrebsrisiko einher, vor allem bei Menschen, die keine Zigaretten rauchen.
+    Deutung der Autoren: The authors conclude that smokeless tobacco and waterpipe smoking are associated with increased lung cancer risk and that betel quid may be particularly hazardous.
+    > The random effects meta-analysis showed that exclusive use of any type of smokeless tobacco (pooled RR = 1.53, 95%CI 1.09 - 2.14), betel quid chewing (pooled RR = 1.77, 95%CI 1.06 - 2.95), and waterpipe smoking (pooled RR = 3.25, 95%CI 2.01 - 5.25) were significantly associated with an increased ris
     https://doi.org/10.31557/apjcp.2022.23.5.1451
-  - DAFÜR: Meta-Analyse 2021 (beobachtend, indirekt, nur Zusammenfassung (Abstract)) – Wer weniger raucht, hat ein geringeres Lungenkrebsrisiko als Dauerraucher mit hohem Konsum; das stützt indirekt, dass Rauchen das Risiko erhöht.
-    Deutung der Autoren: Eine deutliche Reduktion kann das Lungenkrebsrisiko senken, das Risiko bleibt aber hoch; vollständiger Rauchstopp gilt als die wirksamste Maßnahme.
-    > Compared with continuing heavy smokers, we found decreased lung cancer risk for those who reduced CPD by more than 50% (RR = 0.72, 95% CI: 0.52, 0.91), from heavy to moderate (RR = 0.66, 95% CI: 0.46, 0.85), and from heavy to light (RR = 0.60, 95% CI: 0.49, 0.72).
-    https://doi.org/10.1093/ntr/ntaa156
-  - UNKLAR: Meta-Analyse 2025 – Bei Lungenkrebs mit Hirnmetastasen spielte Rauchen bei nicht-kleinzelligem Krebs keine signifikante Rolle; bei kleinzelligem Krebs beeinflusste der Raucherstatus das Überleben. (Die Studie betrifft Patienten mit bereits diagnostiziertem Lungenkrebs und sagt nichts übe
-  - UNKLAR: Meta-Analyse 2025 – Raucher hatten ein höheres Risiko für Lungenerkrankungen mit Vernarbung, aber die Studie untersucht keinen Lungenkrebs. (Anderes Krankheitsbild (ILD statt Lungenkrebs); Beobachtungsstudien mit hoher Heterogenität und hohem Verzerrungsrisiko; Selbstangaben zur Expositi
-  - UNKLAR: Meta-Analyse 2024 – Wer im Krankenhaus eine Rauchstopp-Beratung bekommt, hört häufiger mit dem Rauchen auf als Patienten ohne Beratung. (Misst Rauchverzicht, nicht Krebsrisiko; viele Studien mit hohem Verzerrungsrisiko.)
-  - UNKLAR: Meta-Analyse 2024 – Bei Menschen mit berufsbedingter Silikose und Asbestose ist Lungenkrebs häufiger, doch Rauchen als Ursache wird hier nicht untersucht. (Berufliche Staubexposition statt Rauchen; viele Studien mit geringer Qualität; kumulative Exposition oft nicht berücksichtigt; Ursac
-  - UNKLAR: Meta-Analyse 2023 – Hilfen zum Aufhören helfen Hochrisikorauchern, die an einer Lungenkrebs-Vorsorge teilnehmen, besser beim Rauchstopp; das sagt aber nichts direkt darüber, wie Rauchen das Lungenkrebsrisiko erhöht. (Nur 8 randomisierte Studien mit insgesamt 988 Teilnehmern; Abbruchquote
-  - UNKLAR: Meta-Analyse 2022 – Es geht um Früherkennung von Lungenkrebs per Screening, nicht um die Ursache Rauchen; das Ergebnis zur Sterblichkeit fehlt im Auszug. (Untersucht Früherkennung, nicht die Wirkung des Rauchens; der Textauszug bricht vor dem Hauptergebnis ab.)
-  - UNKLAR: Meta-Analyse 2026 – Das Rauchen von Cannabis könnte das Lungenkrebsrisiko erhöhen, die Belege sind aber schwach und widersprüchlich. (Es geht um Cannabis, nicht um Tabak. Die Ergebnisse sind uneinheitlich, die Kohortenbefunde stammen aus wenigen Studien mit hoher Heterogenität.)
+  - DAFÜR: Meta-Analyse 2026 (beobachtend, indirekt, nur Zusammenfassung (Abstract)) – Passivrauch ging bei Frauen, die nie geraucht haben, mit einem höheren Lungenkrebsrisiko einher.
+    Deutung der Autoren: The authors conclude that secondhand smoke is a risk factor for lung cancer in never-smoking women and that reducing exposure could prevent a substantial share of cases.
+    > SHS exposure is a risk factor for lung cancer in never-smoking women, with stronger effects observed in Asian populations.
+    https://doi.org/10.1016/j.canep.2026.103051
+  - UNKLAR: Meta-Analyse 2023 – Hilfen zum Rauchstopp bringen Menschen mit hohem Lungenkrebsrisiko eher dazu, mit dem Rauchen aufzuhören. Die Studie untersucht aber nicht, ob Rauchen Lungenkrebs verursacht. (Untersucht nur den Erfolg von Rauchstopp-Hilfen, nicht die Ursache von Lungenkrebs. Nur 8 St
+  - UNKLAR: Meta-Analyse 2025 – Die Studie untersucht, wo Lungenkrebs streut und wie lange Patienten danach leben; zum Einfluss des Rauchens auf die Entstehung von Lungenkrebs sagt sie nichts aus. (Prüft Metastasen bei bereits erkranktem Lungenkrebs, nicht die Entstehung; Rauchen nur als Nebenfaktor
+  - UNKLAR: Meta-Analyse 2024 – Die Studie fragt, ob Lungenfibrose durch berufliche Stoffe das Lungenkrebsrisiko erhöht; Rauchen wird nur als Störfaktor berücksichtigt. (Geht um berufliche Staubbelastung, nicht um Rauchen; die Rolle des Rauchens bleibt ungeklärt, da kumulative Exposition oft fehlt; 
+  - UNKLAR: Meta-Analyse 2012 – Die Studie zeigt, dass Rauch aus Kohle- und Holzfeuer im Haus mit mehr Lungenkrebs verbunden ist, nicht Tabakrauch. (Untersucht Rauch von Heizen und Kochen, nicht Zigarettenrauch; nur Zusammenhang, keine Ursache belegt; bei Männern war der Effekt nicht signifikant.)
+  - UNKLAR: Meta-Analyse 2026 – Cannabisrauchen könnte das Lungenkrebsrisiko erhöhen, aber die Ergebnisse sind uneinheitlich. Die Studie untersucht Cannabis, nicht Tabak. (Untersucht Marihuana statt Tabak. Nur Zusammenhang, keine Ursache belegt. Fall-Kontroll-Studien ohne signifikantes Ergebnis, sta
+  - UNKLAR: Meta-Analyse 2024 – Frühere Lungenkrankheiten erhöhen bei Nie-Rauchern das Lungenkrebsrisiko. Rauchen selbst wird hier nicht untersucht. (Nur Nie-Raucher untersucht, daher keine Aussage zum Rauchen. Es handelt sich um eine Konferenzzusammenfassung mit nur Abstract. Nur Zusammenhang, kein
 
 ## Impfungen verursachen Autismus
-- 0 Studien sprechen dafür, 5 dagegen, 7 sind unklar oder passen nicht genau. · Volltext gelesen: 4 von 12 · Dauer 60 s
-- Lesehilfe: Bei 2 von 5 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAGEGEN: Meta-Analyse 2021 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Für Kinder zeigte sich nach der MMR-Impfung kein erhöhtes Autismusrisiko, und die Belege dafür gelten als stark.
-    Deutung der Autoren: Die Autoren sehen über eine große Zahl an Studien hinweg nur wenige Zusammenhänge zwischen Impfungen und ernsten unerwünschten Ereignissen, weisen aber darauf hin, dass seltene Ereignisse schwer zu untersuchen sind.
+- 0 Studien sprechen dafür, 6 dagegen, 6 sind unklar oder passen nicht genau. · Volltext gelesen: 3 von 12 · Dauer 79 s
+- Lesehilfe: Bei 2 von 6 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAGEGEN: Meta-Analyse 2021 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Nach MMR-Impfung wurde laut hoher Evidenz kein erhöhtes Autismusrisiko festgestellt.
+    Deutung der Autoren: Die Autoren stellen fest, dass für MMR hohe Evidenz gegen ein erhöhtes Autismusrisiko besteht, betonen aber, dass seltene Ereignisse schwer zu untersuchen sind und Nebenwirkungen gegen den Nutzen abzuwägen sind.
     > For children, SoE was high for no increased risk of autism following measles, mumps, and rubella (MMR) vaccine.
     https://doi.org/10.1016/j.vaccine.2021.03.079
-  - DAGEGEN: Meta-Analyse 2003 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Die Auswertung von 22 Studien zur MMR-Impfung hält einen Zusammenhang mit Autismus für unwahrscheinlich.
-    Deutung der Autoren: Die Autoren halten einen Zusammenhang zwischen MMR und Autismus für unwahrscheinlich und bemängeln, dass Sicherheitsdaten zu Impfstoffen oft unzureichend erhoben werden.
-    > Exposure to MMR is unlikely to be associated with Crohn's disease, ulcerative colitis, autism or aseptic meningitis (mumps Jeryl-Lynn strain-containing MMR).
-    https://doi.org/10.1016/s0264-410x(03)00271-8
-  - DAGEGEN: Systematisches Review 2026 (sonstiges, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Hochwertige Studien fanden keinen Zusammenhang zwischen Aluminium-haltigen Impfstoffen und Autismus.
-    Deutung der Autoren: Die Autoren schließen, dass die aktuelle Evidenz keine kausalen Zusammenhänge zwischen Aluminium-haltigen Impfstoffen und schweren oder langfristigen Gesundheitsfolgen einschließlich ASD stützt. Ökologische Studien, die einen Zusammenhang andeuten, werden nur als hypothesenerzeugend eingestuft.
+  - DAGEGEN: Systematisches Review 2026 (sonstiges, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Hochwertige Studien und große Kohorten finden keinen Zusammenhang zwischen Aluminium in Impfstoffen und Autismus.
+    Deutung der Autoren: Die Autoren schließen, dass die aktuelle Evidenz keine kausalen Zusammenhänge zwischen Aluminium-Adjuvanzien und Autismus stützt; die Befunde zu ASD aus Fallserien und ökologischen Studien seien nur hypothesengenerierend.
     > High quality evidence from randomised controlled trials and large cohorts consistently showed no association between aluminium adjuvanted vaccines and serious or long term health outcomes, such as asthma, autism spectrum disorders, or other chronic conditions.
     https://doi.org/10.1136/bmj-2025-088921
-  - DAGEGEN: Systematisches Review 2017 (sonstiges, direkt, Abstract + Volltext (Ergebnisse, Limitationen, Schlussfolgerung)) – Laut dieser Übersicht hängen Impfungen nicht mit dem Autismus-Risiko zusammen.
-    Deutung der Autoren: Die Autoren sehen die Evidenz zu Impfungen als Zusammenhang ohne Risiko. Gleichzeitig betonen sie, dass Forschung zu Umweltfaktoren noch in den Anfängen steckt und methodische Schwächen hat.
+  - DAGEGEN: Systematisches Review 2017 (sonstiges, direkt, Abstract + Volltext (Ergebnisse, Limitationen, Schlussfolgerung)) – Nach dem Überblick über viele Studien gibt es keinen Hinweis, dass Impfungen das Autismusrisiko erhöhen.
+    Deutung der Autoren: Die Autoren schreiben, die Evidenz deute darauf hin, dass Impfung nicht mit dem ASS-Risiko zusammenhängt. Sie betonen aber, dass Studien zu Umweltfaktoren noch in den Anfängen stehen und erhebliche methodische Grenzen haben.
     > Current evidence suggests that several environmental factors including vaccination, maternal smoking, thimerosal exposure, and most likely assisted reproductive technologies are unrelated to risk of ASD.
     https://doi.org/10.1186/s13229-017-0121-4
-  - DAGEGEN: Meta-Analyse 2014 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Große Auswertungen von Kohorten- und Fall-Kontroll-Studien finden keinen Zusammenhang zwischen Impfungen und Autismus.
-    Deutung der Autoren: Die Autoren schließen, dass Impfungen nicht mit der Entwicklung von Autismus oder Autismus-Spektrum-Störungen zusammenhängen und auch Impfstoffbestandteile wie Thiomersal oder Quecksilber sowie MMR nicht damit zusammenhängen.
-    > Findings of this meta-analysis suggest that vaccinations are not associated with the development of autism or autism spectrum disorder.
+  - DAGEGEN: Meta-Analyse 2014 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Geimpfte Kinder bekamen nicht häufiger Autismus als ungeimpfte Kinder.
+    Deutung der Autoren: Die Autoren schließen, dass Impfungen nicht mit der Entwicklung von Autismus oder Autismus-Spektrum-Störungen zusammenhängen, ebenso wenig die Impfstoffbestandteile Thiomersal/Quecksilber oder MMR.
+    > The cohort data revealed no relationship between vaccination and autism (OR: 0.99; 95% CI: 0.92 to 1.06) or ASD (OR: 0.91; 95% CI: 0.68 to 1.20), nor was there a relationship between autism and MMR (OR: 0.84; 95% CI: 0.70 to 1.01), or thimerosal (OR: 1.00; 95% CI: 0.77 to 1.31), or mercury (Hg) (OR:
     https://doi.org/10.1016/j.vaccine.2014.04.085
-  - UNKLAR: Meta-Analyse 2025 – Musiktherapie scheint Autisten etwas zu helfen, mit Blick auf Sprache, Verhalten und Lebensqualität. Mit Impfungen hat die Studie nichts zu tun. (Geht nicht um Impfungen oder Ursachen von Autismus. Kleine Studien, heterogene Methoden, nur Kurzzeiteffekte.)
-  - UNKLAR: Meta-Analyse 2025 – Antibiotika in früher Kindheit hängen schwach mit Autismus zusammen, aber dieser Zusammenhang verschwindet, wenn man Geschwister vergleicht. Es geht nicht um Impfungen. (Untersucht Antibiotika, nicht Impfungen. Zeigt Zusammenhang, keine Ursache. Sehr geringe Sicherhei
-  - UNKLAR: Meta-Analyse 2021 – COVID-19-Impfstoffe schützen Erwachsene in Studien gut vor COVID-19. Die Studie untersucht keinen Autismus. (Misst Wirksamkeit gegen COVID-19, nicht Autismus. Indirekte Vergleiche, Daten teils aus Pressemitteilungen.)
-  - UNKLAR: Meta-Analyse 2020 – Die Studie untersucht Metalle wie Aluminium, Cadmium und Quecksilber, nicht Impfungen, und findet uneinheitliche Zusammenhänge mit Autismus. (Es geht um Metallbelastung, nicht um Impfstoffe. Es zeigt nur Zusammenhänge, keine Ursachen. Die Richtung der Zusammenhänge wa
-  - UNKLAR: Meta-Analyse 2020 – Die Übersicht umfasst 138 Studien zu MMR-Impfstoffen bei Kindern; im Auszug wird kein Autismus-Ergebnis genannt. (Der Auszug ist abgeschnitten und enthält keine Angaben zu Autismus. Die Bewertung zu Nebenwirkungen fehlt in diesem Auszug.)
-  - UNKLAR: Meta-Analyse 2015 – Menschen mit Autismus hatten in dieser Übersichtsarbeit teils andere Zink- und Kupferwerte als Menschen ohne Autismus, aber es geht nicht um Impfungen. (Untersucht Zink und Kupfer, nicht Impfungen; die Studie zeigt nur einen Zusammenhang, keine Ursache. Die Messmethod
-  - UNKLAR: Systematisches Review 2014 – Viele Studien zu Umweltschadstoffen fanden einen Zusammenhang mit Autismus, die Ergebnisse sind aber uneinheitlich. (Es geht um Umweltgiftstoffe wie Pestizide und Schwermetalle, nicht um Impfungen. Viele Studien sind Fallkontroll- oder ökologische Studien, di
-- 🔎 Schlüsselstudie „Measles, Mumps, Rubella Vaccination and Autism“: aussortiert: nicht unter den 12 aussagekräftigsten Treffern
+  - DAGEGEN: Kohortenstudie 2026 (beobachtend, indirekt, nur Zusammenfassung (Abstract)) – In einer sehr großen US-Studie erkrankten Kinder mit MMR-Impfung nicht häufiger an Autismus als Kinder ohne sie.
+    Deutung der Autoren: Die Autoren deuten die nahezu neutralen Ergebnisse als Hinweis, dass verzerrende Einflüsse diese Befunde nicht erklären. Sie folgern, dass MMR-Impfung vor 24 Monaten nicht mit Autismus zusammenhängt.
+    > In the primary 11.5-24 month landmark cohort, the first MMR vaccination was not associated with increased autism risk (aHR 0.97; 99% confidence interval 0.91-1.03).
+    https://doi.org/10.1097/inf.0000000000005349
+  - DAGEGEN: Kohortenstudie 2019 (beobachtend, indirekt, nur Zusammenfassung (Abstract)) – In Dänemark hatten geimpfte und ungeimpfte Kinder ein etwa gleich großes Autismusrisiko.
+    Deutung der Autoren: Die Autoren schließen, dass MMR-Impfung das Autismusrisiko nicht erhöht, auch nicht bei empfänglichen Untergruppen oder in bestimmten Zeiträumen nach der Impfung.
+    > Comparing MMR-vaccinated with MMR-unvaccinated children yielded a fully adjusted autism hazard ratio of 0.93 (95% CI, 0.85 to 1.02).
+    https://doi.org/10.7326/m18-2101
+  - UNKLAR: Meta-Analyse 2020 – Die Übersicht hat viele Studien zu Wirksamkeit und Schäden der Masern-, Mumps-, Röteln- und Windpocken-Impfung ausgewertet. (Der Textauszug endet vor den Ergebnissen zu Schäden; Autismus wird im Abstract nicht erwähnt. Es handelt sich um eine Korrelations- bzw. Übersi
+  - UNKLAR: Meta-Analyse 2021 – Die mRNA-Impfstoffe schützten in dieser Auswertung am besten vor symptomatischer COVID-19-Erkrankung. (Es geht um COVID-19 und nicht um Autismus. Der Vergleich ist indirekt, da die Impfstoffe nicht direkt gegeneinander getestet wurden.)
+  - UNKLAR: Meta-Analyse 2022 – Nur etwa die Hälfte der Schwangeren war bereit, sich gegen COVID-19 impfen zu lassen. (Es geht um Impfbereitschaft und nicht um Nebenwirkungen oder Autismus. Die Ergebnisse sind sehr heterogen (I2 ≥98%) und zeigen Publikationsbias.)
+  - UNKLAR: Systematisches Review 2026 – Eltern autistischer Kinder zögern häufiger mit Impfungen, oft wegen des widerlegten MMR-Autismus-Mythos. (Untersucht Impfeinstellungen und Impfverhalten, nicht die Entstehung von Autismus durch Impfungen; die Studie liefert keinen Hinweis auf eine Ursache.)
+  - UNKLAR: Systematisches Review 2022 – Die Studie untersucht, wie Falschinformationen über Corona-Impfungen in sozialen Medien verbreitet werden; Autismus spielt darin kaum eine Rolle. (Es geht um Berichte über Fehlinformationen, nicht um die Wirkung von Impfungen auf Autismus; nur COVID-19-Impfst
+  - UNKLAR: RCT 2014 – Die Studie zeigt, dass Eltern nach einer Widerlegung des MMR-Autismus-Mythos seltener glauben, Impfungen verursachen Autismus, aber manche weniger impfen wollen. (Es wurden Überzeugungen und Impfabsicht gemessen, nicht Autismus selbst; Selbstauskunft in einer einmaligen Online
 
 ## Zucker macht Kinder hyperaktiv
-- 1 Studien sprechen dafür, 1 dagegen, 10 sind unklar oder passen nicht genau. · Volltext gelesen: 4 von 12 · Dauer 72 s
-- Lesehilfe: Alle Studien dafür sind Beobachtungsstudien. Sie zeigen einen Zusammenhang, aber keinen Beweis für Ursache und Wirkung.
-- Lesehilfe: Bei 0 von 2 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAFÜR: Meta-Analyse 2020 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Kinder, die mehr Zucker und Limonade trinken, haben im Schnitt etwas häufiger ADHS-Symptome.
-    Deutung der Autoren: Die Autoren sprechen von einem positiven Zusammenhang, aber die Heterogenität ist hoch. Sie fordern besser kontrollierte Studien, um den Effekt von Zucker auf ADHS zu bestätigen.
-    > The association between sugar and soft drink consumption and the risk of ADHD symptoms were provided based on the random-effects model (pooled effect size: 1.22, 95%CI: 1.04-1.42, P = 0.01) (I² = 81.9%, P heterogeneity< 0.0001).
-    https://doi.org/10.1016/j.ctim.2020.102512
-  - DAGEGEN: Meta-Analyse 1995 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Wenn Kinder Zucker bekommen, ändert sich ihr Verhalten in verblindeten Versuchen nicht messbar.
-    Deutung der Autoren: Die Autoren schließen, dass Zucker Verhalten und kognitive Leistung von Kindern nicht beeinflusst. Die starke Überzeugung von Eltern führen sie auf Erwartungseffekte zurück. Einen kleinen Effekt oder Effekte bei Untergruppen können sie aber nicht ausschließen.
+- 0 Studien sprechen dafür, 1 dagegen, 11 sind unklar oder passen nicht genau. · Volltext gelesen: 2 von 12 · Dauer 28 s
+- Lesehilfe: Bei 0 von 1 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAGEGEN: Meta-Analyse 1995 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Zusammengefasst zeigte Zucker bei Kindern in den untersuchten Studien keinen Einfluss auf Verhalten oder Denkleistung.
+    Deutung der Autoren: Die Autoren schließen, Zucker beeinflusse Verhalten und kognitive Leistung von Kindern nicht; die starke Überzeugung der Eltern beruhe vermutlich auf Erwartung und gedanklicher Verknüpfung. Ein kleiner Effekt oder Effekte bei Untergruppen könnten aber nicht ausgeschlossen werden.
     > The meta-analytic synthesis of the studies to date found that sugar does not affect the behavior or cognitive performance of children.
     https://doi.org/10.1001/jama.1995.03530200053037
-  - UNKLAR: Meta-Analyse 2026 – Kinder und Jugendliche, die mehr zuckerhaltige Getränke trinken, haben etwas häufiger ADHS-Symptome, aber die Studien belegen keine Ursache. (Nur Beobachtungsstudien, meist Querschnittsstudien; Prädiktionsintervall schließt den Nulleffekt ein (0,79-1,90); starke Heter
-  - UNKLAR: Meta-Analyse 2023 – Mehr zugesetzter Zucker geht in vielen Beobachtungsstudien mit schlechterer Denkleistung einher, aber nicht mit Hyperaktivität. (Es geht um kognitive Funktion, nicht um Hyperaktivität; die meisten eingeschlossenen Studien sind Kurzzeit-Experimente bei Erwachsenen; Beo
-  - UNKLAR: Meta-Analyse 2019 – Kinder mit eher ungesunder Ernährung haben etwas häufiger ADHS, Kinder mit gesunder Ernährung etwas seltener. (Untersucht werden ganze Ernährungsmuster, nicht Zucker allein; nur Zusammenhang, keine Ursache; Autoren nennen die Evidenz schwach und fehlende randomisierte
-  - UNKLAR: Systematisches Review 2023 – Die Übersicht zu ADHS sagt, dass bekannte Risikofaktoren meist nur mit ADHS zusammenhängen und nicht sicher ursächlich sind. Zucker wird dabei nicht betrachtet. (Zucker wird nicht untersucht. Die Studie bezieht sich auf ADHS allgemein und nicht auf Ernährung 
-  - UNKLAR: Systematisches Review 2024 – Ungesunde Ernährung mit viel Zucker hängt laut dieser Übersicht mit einem höheren Risiko für psychische Probleme bei Kindern zusammen. Ursache und Wirkung sind damit nicht bewiesen. (Es handelt sich um Zusammenhänge aus Beobachtungsstudien, keine Ursachen. Zu
-  - UNKLAR: Systematisches Review 2012 – Bei Erwachsenen mit freier Ernährung führte weniger Zucker zu etwas weniger Körpergewicht. Bei Kindern zeigte sich keine klare Veränderung des Gewichts. Hyperaktivität wurde nicht untersucht. (Untersucht wurde Körpergewicht, nicht Hyperaktivität. Die Ergebnis
-  - UNKLAR: Systematisches Review 2014 – Manche Ernährungsumstellungen, etwa Eliminationsdiäten und Fischöl, könnten ADHS-Symptome lindern, aber die Belege sind schwach. Zucker wird nicht untersucht. (Zucker wird nicht gesondert untersucht. Die Autoren sagen, die Studien hätten Schwächen und es brau
-  - UNKLAR: RCT 2023 – Eine Eliminationsdiät half Kindern mit ADHS nicht besser als eine gesunde Ernährung. Zucker wurde dabei nicht gezielt untersucht. (Zucker wurde nicht gezielt getestet, sondern eine Eliminationsdiät verglichen. Die Eltern waren nicht verblindet. Die Beobachtungszeit war kurz (5
-  - UNKLAR: RCT 2023 – Diese Studie plant nur einen Vergleich zweier ADHS-Medikamente bei diabeteskranken Kindern. Sie hat noch keine Ergebnisse und sagt nichts über Zucker aus. (Nur Studienprotokoll ohne Ergebnisse. Untersucht werden Medikamente, nicht Zucker. Die Teilnehmerzahl wird im Text nicht 
-  - UNKLAR: Meta-Analyse 2024 – Kinder oder Erwachsene mit Typ-1-Diabetes und ADHS haben schlechtere Blutzuckerwerte als Diabetiker ohne ADHS. (Die Richtung ist umgekehrt (ADHS beeinflusst Blutzucker, nicht Zucker die ADHS); Population mit Typ-1-Diabetes; sehr hohe Heterogenität (I2 = 90,1 %); keine
+  - UNKLAR: Meta-Analyse 2026 – Kinder mit mehr zuckerhaltigen Getränken hatten etwas häufiger ADHS-Symptome, aber nur als Zusammenhang, nicht als Beweis für Ursache. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Nur Zusammenhang, keine Ursache; ausschließlich Beobachtungsstud
+  - UNKLAR: Meta-Analyse 2020 – Eine ältere Auswertung fand, dass Kinder mit mehr Zucker und Zuckergetränken etwas häufiger ADHS-Symptome zeigten, mit großen Unterschieden zwischen den Studien. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Nur Zusammenhang, keine Ursache; sieb
+  - UNKLAR: Meta-Analyse 2021 – Es geht um Verhaltenstraining für soziale Probleme bei Kindern; Zucker wird nicht untersucht. (Thema ist Verhaltenstherapie, nicht Zucker. Die Ergebnisangabe im Text ist abgeschnitten; die Hauptaussage zu den Effekten konnte nicht vollständig geprüft werden. Die meist
+  - UNKLAR: Meta-Analyse 2019 – Kinder mit ungesunder Ernährung haben etwas häufiger ADHS, aber die Studien zeigen nur einen Zusammenhang und keine Ursache. (Nur Zusammenhang, keine Ursache; Ernährungsmuster statt Zucker allein; ADHS statt Hyperaktivität allein; überwiegend Beobachtungsstudien, kein
+  - UNKLAR: Systematisches Review 2024 – Kinder mit zuckerreicher Ernährung hatten häufiger psychische Probleme, das zeigt aber nur einen Zusammenhang und keine Ursache. (Beobachtungsstudien zeigen Zusammenhang, nicht Ursache; Zucker ist nur ein Teil einer ungesunden Ernährung; Hyperaktivität wird n
+  - UNKLAR: RCT 2004 – Kinder mit ADHS besserten sich etwas mehr, wenn sie Zink bekamen; der Zucker in der Vergleichsgruppe war nur ein Placebo. (Zucker war hier nur Placebo und wurde nicht auf Hyperaktivität geprüft. Kleine Gruppe, kurze Dauer, fehlende Zinkspiegel-Messung und eine Ergebnisse nur k
+  - UNKLAR: RCT 2020 – Eine Zuckerlösung linderte bei kleinen Kindern den Schmerz bei einem Eingriff nicht eindeutig, verglichen mit Wasser. (Untersucht Schmerzempfinden bei einer Katheter-Untersuchung, nicht Hyperaktivität oder ADHS; sehr kleine Gruppe (40 Teilnehmer); ein einzelner Eingriff; Ergeb
+  - UNKLAR: RCT 2010 – Ein Medikament verringerte bei autistischen Kindern hyperaktives Verhalten, aber nichts davon betrifft Zucker. (Medikamente statt Zucker; Kinder mit Autismus; kleine Gruppe; acht Wochen Dauer; die Autoren fordern eine größere Bestätigung.)
+  - UNKLAR: RCT 2014 – Ein Ballaststoff-Zusatz änderte das Gewicht übergewichtiger Kinder nicht, und die Studie untersucht Hyperaktivität nicht. (Untersucht Körpergewicht, nicht Hyperaktivität; Oligofructose ist kein Zucker; nur übergewichtige Kinder; 79 von 97 Kindern ausgewertet; zwölf Wochen Daue
+  - UNKLAR: RCT 2015 – Der Zuckerersatz Erythrit verursachte bei kleinen Kindern Magen-Darm-Probleme, aber Verhalten oder Hyperaktivität wurden nicht untersucht. (Untersucht wurde Erythrit, nicht Zucker, und nur Magen-Darm-Verträglichkeit, nicht Hyperaktivität.)
+  - UNKLAR: RCT 2000 – Ein Medikament gegen Appetitlosigkeit machte einige kranke Kinder unruhiger, Zucker wurde aber nicht geprüft. (Kein Zucker, sondern ein Medikament; kleine Gruppe von 12 Kindern mit Mukoviszidose; Hyperaktivität nur als Nebenwirkung.)
 - 🔎 Schlüsselstudie „Effects of diets high in sucrose or aspartame“: aussortiert: nicht unter den 12 aussagekräftigsten Treffern
 
 ## Kreatin schadet den Nieren gesunder Menschen
-- 0 Studien sprechen dafür, 5 dagegen, 7 sind unklar oder passen nicht genau. · Volltext gelesen: 4 von 12 · Dauer 66 s
-- Lesehilfe: Bei 1 von 5 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAGEGEN: Meta-Analyse 2025 (sonstiges, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Kreatin erhöht das Kreatinin im Blut leicht, aber die Nierenfilterleistung bleibt unverändert; die Autoren deuten das nicht als Nierenschaden.
-    Deutung der Autoren: Der Kreatininanstieg sei eine vorübergehende, wahrscheinlich stoffwechselbedingte Veränderung und keine Nierenschädigung; die GFR zeige erhaltene Nierenfunktion.
+- 0 Studien sprechen dafür, 6 dagegen, 6 sind unklar oder passen nicht genau. · Volltext gelesen: 4 von 12 · Dauer 62 s
+- Lesehilfe: Bei 2 von 6 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAGEGEN: Meta-Analyse 2026 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Kreatin lässt den Kreatininwert steigen, aber die Nierenfunktionswerte Harnstoff und eGFR verändern sich nicht merklich.
+    Deutung der Autoren: Der Kreatininanstieg hängt laut Autoren nicht mit relevanten Veränderungen von Harnstoff und eGFR zusammen; Langzeitstudien über ein Jahr hinaus fehlen noch.
+    > Cre supplementation seems to relate to an increase on serum Crn, but this is not related to significant alterations on urea concentrations and eGFR.
+    https://doi.org/10.1053/j.jrn.2026.04.010
+  - DAGEGEN: Meta-Analyse 2025 (sonstiges, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Kreatin lässt das Kreatinin leicht steigen, die Filtrationsleistung der Nieren bleibt aber unverändert.
+    Deutung der Autoren: Der Kreatininanstieg ist laut Autoren wahrscheinlich auf den Stoffwechsel zurückzuführen und nicht auf eine Nierenschädigung; die Nierenfunktion bleibt erhalten.
     > No significant changes were observed in GFR, suggesting preserved kidney function.
     https://doi.org/10.1186/s12882-025-04558-6
-  - DAGEGEN: Meta-Analyse 2019 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Kreatin verursachte in dieser Übersicht keine Nierenschäden, bei den untersuchten Dosen und Zeiträumen.
+  - DAGEGEN: Meta-Analyse 2019 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – In der Übersichtsanalyse von 2019 führte Kreatin bei den untersuchten Dosen und Dauern nicht zu einer Nierenschädigung.
     Deutung der Autoren: Die Autoren schließen, dass Kreatin in den untersuchten Mengen und Zeiträumen keine Nierenschädigung verursacht.
     > The findings indicate that creatine supplementation does not induce renal damage in the studied amounts and durations.
     https://doi.org/10.1053/j.jrn.2019.05.004
-  - DAGEGEN: RCT 2020 (experimentell, direkt, nur Zusammenfassung (Abstract)) – In dieser Studie mit 36 jungen gesunden Männern schadete Kreatin über 35 Tage nicht den Nieren.
-    Deutung der Autoren: Die Autoren halten die Ergebnisse für sicher. Den Anstieg von Kreatinin und den Abfall der eGFR erklären sie mit einem erhöhten Kreatin-Stoffwechsel, da Kreatinin ein Abbauprodukt von Kreatin ist, nicht mit Nierenschaden.
+  - DAGEGEN: Meta-Analyse 2026 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Kreatin ließ den Kreatininwert steigen und die kreatininbasierte Nierenfiltrationsrate sinken, aber die Messung mit Cr-EDTA zeigte keine Veränderung, und die Autoren deuten dies nicht als Nierenschaden.
+    Deutung der Autoren: Die Autoren führen die Kreatininerhöhung auf einen veränderten Kreatinin-Stoffwechsel zurück und sehen darin keine Nierenschädigung. Sie schließen, dass Kreatin die Nierengesundheit nicht schädigt, auch bei Langzeitanwendung.
+    > Creatine supplementation was associated with a significant increase in serum creatinine levels (MD, 0.14 mg/dL; 95% CI 0.05-0.22; P = .002; I2 = 93.9%) and a reduction in GFR assessed by creatinine-based methods (MD, -10.75 mL/min; 95% CI -17.48 to -4.02; P = .002; I2 = 0%).
+    https://doi.org/10.1007/s11255-026-05287-x
+  - DAGEGEN: RCT 2020 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Kreatin in Dosen von 3 bis 5 g am Tag über 35 Tage hat die Nierenfunktion gesunder junger Männer nicht verschlechtert.
+    Deutung der Autoren: Die Autoren deuten den leichten Kreatininanstieg als Folge des erhöhten Kreatin-Stoffwechsels, da Kreatinin ein Abbauprodukt von Kreatin ist, und schließen, dass Kreatin in diesen Dosen für kurze Zeit sicher ist und die Nieren gesunder junger Menschen nicht schädigt.
     > These findings indicate that the use of CS at doses of 3 g and 5 g/day for a short period (35 days) is safe and did not impair the kidneys or renal function in young healthy subjects.
     https://doi.org/10.1093/toxres/tfaa028
-  - DAGEGEN: RCT 2020 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Bei 18 trainierenden Männern verschlechterte Kreatin über 30 Tage die Nierenfunktion nicht.
-    Deutung der Autoren: Die Autoren schließen, dass Kreatinmonohydrat trotz Gewichtszunahme für die Gesundheit sicher ist und keine schädlichen Effekte auf Organe zeigt.
-    > No modification of red blood cells parameters, white blood cells profile, blood lipid profile, metabolic and urine markers, hepatic and renal function were observed in the supplemented group.
-    https://doi.org/10.23736/s0022-4707.20.10437-7
-  - DAGEGEN: RCT 2026 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Ein Ashwagandha-Präparat verbesserte bei gesunden Menschen die Ausdauer und zeigte keine Nierenprobleme.
-    Deutung der Autoren: Die Autoren deuten die Werte für Leber, Niere und Stoffwechsel als unauffällig im Normalbereich und sprechen von guter Verträglichkeit und Sicherheit.
-    > Hematological, hepatic, renal, metabolic, and vital sign parameters remained within normal clinical ranges following intake of LDA.
-    https://doi.org/10.1002/ptr.70178
-  - UNKLAR: Meta-Analyse 2026 – Kreatin erhöht das Kreatinin und senkt den kreatininbasierten Nierenfunktionswert, die Autoren deuten das aber als Stoffwechseleffekt, nicht als Schaden. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Hohe Heterogenität (I2 = 93,9 %) beim Kreatin
-  - UNKLAR: Meta-Analyse 2026 – Kreatin erhöht das Kreatinin, aber Harnstoff und Filterleistung ändern sich nicht; die Autoren halten Langzeitsicherheit noch für unzureichend geprüft. (Ein Zusammenhang, keine Ursache belegt; Studien meist kurz; Langzeitsicherheit über ein Jahr ungeklärt.)
-  - UNKLAR: Meta-Analyse 2026 – Kreatin lässt das Kreatinin steigen, aber die wenigen direkt gemessenen Nierenwerte zeigen kaum Aussagekraft; ein Schaden wird nicht belegt, Sicherheit aber auch nicht. (Die meisten Berichte konnten nicht abgerufen werden (32 von 46); die Filtration wurde überwiegend 
-  - UNKLAR: Meta-Analyse 2026 – Ketonpräparate helfen bei der Erholung nach dem Training kaum; sie sagen aber nichts über Kreatin oder die Nieren aus. (Es geht um Ketone, nicht um Kreatin, und um Erholung, nicht um Nierenfunktion; nur 7 Studien flossen in die Metaanalyse ein.)
-  - UNKLAR: RCT 2024 – Kreatin war Teil eines Mehrstoff-Präparats, das bei älteren, übergewichtigen Männern den Muskelaufbau verbesserte; die Nierenfunktion spielte kaum eine Rolle. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Kreatin nur als Bestandteil eines Mehrstoffpräpar
-  - UNKLAR: RCT 2023 – Ein anderes Medikament war bei gesunden Menschen gut verträglich; Kreatin wurde nicht untersucht. (Mirogabalin, nicht Kreatin; kleine Studie mit 54 Teilnehmern, einzelnes Zentrum, nur bis 45 Jahre; Nierenfunktion nur indirekt über Ausscheidung.)
-  - UNKLAR: RCT 2013 – Bei Fibromyalgie-Patienten half Kreatin der Muskelkraft; über die Nieren sagt das Abstract nichts Ergebnishaftes aus. (Untersucht kranke Patienten statt gesunder Menschen. Nierenfunktion war Teil der Erhebung, aber im Abstract kein Ergebnis genannt. Teilnehmerzahl nicht angege
+  - DAGEGEN: RCT 2011 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Kreatin veränderte bei Typ-2-Diabetikern über 12 Wochen die Nierenfunktion nicht.
+    Deutung der Autoren: Die Autoren schließen, dass Kreatin die Nierenfunktion bei Typ-2-Diabetikern nicht beeinträchtigt und ein therapeutisches Potenzial bei dieser Gruppe hat.
+    > CR supplementation does not affect kidney function in type 2 diabetic patients, opening a window of opportunities to explore its promising therapeutic role in this population.
+    https://doi.org/10.1007/s00421-010-1676-3
+  - UNKLAR: Meta-Analyse 2026 – Die vorhandenen Daten passen zu keinem Nierenschaden, sind aber zu schwach, um Sicherheit zu belegen. (Viele Studien waren nicht abrufbar; die Sicherheit der Befunde ist gering bis sehr gering; die einzige direkte Filtrationsstudie war klein und hatte hohe Ausfallrate
+  - UNKLAR: Meta-Analyse 2022 – Kreatin verbesserte in mehreren Studien das Gedächtnis gesunder Menschen leicht, vor allem bei Älteren. (Untersucht Gedächtnisleistung, nicht Nierenfunktion; keine Aussage zu Nierenschäden; hohe Heterogenität und mittleres Verzerrungsrisiko; Untergruppenergebnis bei Ä
+  - UNKLAR: Systematisches Review 2024 – Kreatin half älteren oder chronisch kranken Erwachsenen bei Muskelkraft und körperlicher Funktion, Nierenwirkung wurde nicht untersucht. (Population sind ältere bzw. chronisch kranke Menschen, nicht gesunde; Nierenschäden sind kein Ergebnis; Evidenz niedrig o
+  - UNKLAR: RCT 2016 – Bei kranken Kindern schadete Kreatin den Nieren nicht, und es gab keine Nebenwirkungen. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Kranke Kinder mit Dermatomyositis statt gesunder Erwachsener; kleine Studie; nur 12 Wochen; Nierenfunktion war nur ein S
+  - UNKLAR: RCT 2013 – Kreatin verbesserte bei Fibromyalgie-Patienten die Muskelkraft, und es wurden keine Nebenwirkungen gemeldet. (Untersucht wurden Patienten mit Fibromyalgie, nicht gesunde Menschen; die Nierenfunktion wird im Abstract nicht mit Ergebnissen beschrieben.)
+  - UNKLAR: Systematisches Review 2026 – Ein Übersichtsartikel fand steigendes Kreatinin, aber keine Hinweise auf Nierenschaden durch Cr-EDTA oder Urinmarker, und die Langzeitsicherheit bleibt unklar. (Keine der 45 Übersichtsarbeiten erreichte hohe Qualität nach AMSTAR-2, und fast die Hälfte war kri
 
 ## Regelmäßige Bewegung senkt das Risiko für Depressionen
-- 10 Studien sprechen dafür, 1 dagegen, 1 sind unklar oder passen nicht genau. · Volltext gelesen: 8 von 12 · Dauer 53 s
-- Lesehilfe: Alle Studien dagegen sind Beobachtungsstudien. Sie zeigen einen Zusammenhang, aber keinen Beweis für Ursache und Wirkung.
-- Lesehilfe: Die Studien dagegen prüfen die Aussage nur indirekt (z. B. andere Gruppe oder andere Wirkung).
-- Lesehilfe: Bei 7 von 11 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAFÜR: Meta-Analyse 2026 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Wenn Menschen Sport treiben, werden ihre depressiven Symptome in Studien mit Zufallszuteilung deutlich geringer.
-    Deutung der Autoren: Die Autoren schließen, dass Bewegungsinterventionen depressive Symptome in allen Bevölkerungsgruppen lindern können und sich für gezielte Empfehlungen eignen.
-    > Exercise reduced depression (standardised mean difference (SMD)=-0.61, 95% CI -0.69 to -0.54) and anxiety (SMD=-0.47, 95% CI -0.59 to -0.36) symptoms, with aerobic exercise demonstrating the most substantial impact on both depression and anxiety symptoms.
-    https://doi.org/10.1136/bjsports-2025-110301
-  - DAFÜR: Meta-Analyse 2022 (beobachtend, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Menschen mit mehr Bewegung bekamen seltener neue Depressionen, besonders schon bei wenig Bewegung im Vergleich zu gar keiner.
-    Deutung der Autoren: Die Autoren deuten den Zusammenhang als kausal nur unter Annahme ("Assuming causality"), betonen aber, dass auch schon geringe Aktivität nützlich sein kann; sie nennen selbst Limitationen wie Selbstauskünfte und wenig Daten bei hoher Aktivität.
-    > Relative to adults not reporting any activity, those accumulating half the recommended volume of physical activity (4.4 mMET-h/wk) had 18% (95% CI, 13%-23%) lower risk of depression.
+- 6 Studien sprechen dafür, 0 dagegen, 6 sind unklar oder passen nicht genau. · Volltext gelesen: 2 von 12 · Dauer 82 s
+- Lesehilfe: Bei 1 von 6 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAFÜR: Meta-Analyse 2022 (beobachtend, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Erwachsene mit mehr Bewegung erkranken seltener an Depressionen, besonders beim Schritt von keiner zu wenig Bewegung.
+    Deutung der Autoren: Die Autoren finden einen Zusammenhang und schreiben, dass sich bei Annahme von Kausalität 1 von 9 Depressionsfällen verhindern ließe.
+    > An inverse curvilinear dose-response association between physical activity and depression was observed, with steeper association gradients at lower activity volumes; heterogeneity was large and significant (I2 = 74%; P < .001).
     https://doi.org/10.1001/jamapsychiatry.2022.0609
-  - DAFÜR: Meta-Analyse 2018 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Aktive Menschen entwickelten seltener neue Depressionen als wenig aktive Menschen.
-    Deutung der Autoren: Die Autoren schließen, dass Bewegung vor dem Auftreten von Depressionen schützen kann; sie fanden signifikante Publikationsverzerrung, deren Korrektur das Ergebnis aber nicht veränderte.
+  - DAFÜR: Meta-Analyse 2018 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Wer sich mehr bewegt, bekommt seltener neu eine Depression, und zwar über viele Studien und Altersgruppen hinweg.
+    Deutung der Autoren: Die Autoren schließen, die verfügbare Evidenz unterstütze die Annahme, dass körperliche Aktivität vor dem Auftreten von Depressionen schützen kann, unabhängig von Alter und Region.
     > Compared with people with low levels of physical activity, those with high levels had lower odds of developing depression (adjusted odds ratio=0.83, 95% CI=0.79, 0.88; I2=0.00).
     https://doi.org/10.1176/appi.ajp.2018.17111194
-  - DAFÜR: Meta-Analyse 2025 (beobachtend, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Menschen, die sich mehr bewegen, haben in dieser Auswertung seltener Depressionen; der Zusammenhang ist aber nur beobachtet, nicht bewiesen.
-    Deutung der Autoren: Die Autoren deuten dies als Zusammenhang, der mit objektiv gemessener Aktivität stärker ausfällt als in Selbstberichtsstudien. Sie betonen, dass künftige Forschung kausale Aussagen vorsichtig interpretieren soll.
+  - DAFÜR: Meta-Analyse 2025 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Wer sich mehr bewegt, hat in den Studien ein etwas geringeres Depressionsrisiko; der Effekt ist klein und beruht auf Beobachtung.
+    Deutung der Autoren: Die Autoren sehen einen dosisabhängigen Zusammenhang zwischen MVPA, Schritten und Depression; der Zusammenhang mit Sitzen hängt dagegen von der Aktivität ab.
     > The comparison between the least and most active participant groups yielded pooled ORs of 0.96 (95% CI 0.93-0.98) for light activity (LPA), 0.91 (95% CI 0.86-0.96) for moderate-to-vigorous activity (MVPA), 0.93 (95% CI 0.90-0.96) for total physical activity (TPA), and 0.87 (95% CI 0.81-0.94) for ste
     https://doi.org/10.3389/fpsyg.2025.1542340
-  - DAFÜR: Meta-Analyse 2026 (sonstiges, indirekt, Abstract + Volltext (Ergebnisse, Schlussfolgerung, Diskussion, Limitationen)) – Älteren Menschen, die Sitzzeit durch intensivere Bewegung ersetzen, geht es in dieser Auswertung seltener schlecht, leichte Bewegung hat dagegen kaum Wirkung.
-    Deutung der Autoren: Die Autoren deuten dies als Zusammenhang: Ersetzen von Sitzzeit durch MVPA geht mit weniger Depression einher, nicht aber durch leichte Aktivität. Sie sehen die Sicherheit der Evidenz als niedrig bis moderat an.
-    > Substituting SB and SLP with MVPA is significantly associated with a reduction in depression, whereas no significant association is observed when replaced by LPA.
-    https://doi.org/10.3389/fpsyg.2025.1682987
-  - DAFÜR: Meta-Analyse 2025 (experimentell, indirekt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Bewegung hat bei älteren Menschen mit Krebs die Depressionswerte deutlich gesenkt.
-    Deutung der Autoren: Die Autoren sehen Bewegung als wirksame Ergänzung zur Behandlung psychischer Folgen von Krebs, mit stärkerem Effekt bei Achtsamkeitsübungen wie Yoga und Qigong.
-    > Meta-analyses observed an association of exercise with a significant reduction in levels of depression (SMD = -0.53; 95% CI, -0.79 to -0.28) and anxiety (SMD = -0.39; 95% CI, -0.66 to -0.12) and improvements in overall HRQOL (SMD = 0.63; 95% CI, 0.10 to 1.17).
-    https://doi.org/10.1001/jamanetworkopen.2024.57859
-  - DAFÜR: Meta-Analyse 2024 (experimentell, indirekt, Abstract + Volltext (Schlussfolgerung, Ergebnisse, Diskussion, Limitationen)) – Sport hat Menschen mit Depression im Vergleich zu anderen Behandlungen spürbar geholfen.
-    Deutung der Autoren: Die Autoren sehen Bewegung als wirksame Behandlung bei Depression, meinen aber, dass die Leitlinien sie stärker empfehlen sollten. Die Sicherheit der Ergebnisse ist wegen Verzerrungsrisiken gering.
-    > Exercise is an effective treatment for depression, with walking or jogging, yoga, and strength training more effective than other exercises, particularly when intense.
-    https://doi.org/10.1136/bmj-2023-075847
-  - DAFÜR: Meta-Analyse 2024 (experimentell, indirekt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Gehen hat bei Erwachsenen Depressions- und Angstsymptome im Vergleich zu Nichtstun verringert.
-    Deutung der Autoren: Die Autoren sehen Gehen als wirksame und einfache Maßnahme gegen Depressions- und Angstsymptome, auch bei Menschen ohne Depression. Sie fanden keinen Dosis-Wirkungs-Zusammenhang.
-    > The pooled results for adults indicated that walking could significantly reduce depressive symptoms (RCTs: n=44; SMD -0.591, 95% CI -0.778 to -0.403; I2=84.8%; τ2=0.3008; P<.001) and anxiety symptoms (RCTs: n=26; SMD -0.446, 95% CI -0.628 to -0.265; I2=81.1%; τ2=0.1530; P<.001) when compared with th
-    https://doi.org/10.2196/48355
-  - DAFÜR: Meta-Analyse 2025 (beobachtend, indirekt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Wer mehr Zeit mit Bewegung statt mit Sitzen verbringt, hat laut dieser Analyse ein etwas geringeres Depressionsrisiko.
-    Deutung der Autoren: Die Autoren sehen einen vorteilhaften Effekt beim Ersetzen von Sitzzeit durch Bewegung, betonen aber, dass es sich um Beobachtungsstudien handelt und Kausalität nicht belegt ist; zudem gibt es Publikationsbias und uneinheitliche Subgruppenergebnisse.
+  - DAFÜR: Meta-Analyse 2025 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Wenn Menschen Sitzzeit durch Bewegung ersetzen, zeigen sie weniger Depressionssymptome.
+    Deutung der Autoren: Die Autoren schließen, dass Umschichtung von Sitzen zu Bewegung vorteilhaft und Umschichtung zu Sitzen schädlich für das Depressionsrisiko ist.
     > Reallocating SB to LPA and MVPA was significantly associated with reductions in depression risk (b = -0.04, 95% CI = -0.06 to -0.03, p < 0.001; b = -0.11, 95% CI = -0.19 to -0.03, p = 0.004).
     https://doi.org/10.3389/fpsyg.2025.1505061
-  - DAFÜR: Meta-Analyse 2024 (beobachtend, indirekt, nur Zusammenfassung (Abstract)) – Aktivere Jugendliche erkranken etwas seltener an Depressionen als weniger aktive.
-    Deutung der Autoren: Die Autoren deuten dies als reduziertes Risiko und fordern Politik zur Förderung von Aktivität bei Jugendlichen zur Depressionsprävention; sie sprechen von Assoziation.
-    > Primary analysis revealed that adolescents who engaged in higher levels of PA showed a 3 % significantly decreased risk of developing depression compared to those with lower levels (OR = 0.97, 95%CI = 0.94-0.99, P = 0.01; I2 = 41.7 %).
-    https://doi.org/10.1016/j.jad.2024.11.065
-  - DAGEGEN: Meta-Analyse 2025 (beobachtend, indirekt, nur Zusammenfassung (Abstract)) – Wer beruflich viel körperlich arbeitet, hat laut dieser Analyse ein höheres Depressionsrisiko als wer wenig körperlich arbeitet.
-    Deutung der Autoren: Die Autoren schließen, dass berufliche Bewegung nicht pauschal Vorteile bringt und die Annahme, jede Bewegung nütze der psychischen Gesundheit, infrage stellt.
-    > The pooled RR that compared highest versus lowest OPA levels was 1.25 (95% CI: 1.12, 1.40), indicating increased depression risk with higher OPA.
-    https://doi.org/10.1016/j.jad.2025.119983
-  - UNKLAR: Meta-Analyse 2023 – Sport half Menschen mit Depression im Versuch deutlich besser als keine Bewegung, mit großem Effekt. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Untersucht Menschen mit bereits bestehenden Depressionen oder depressiven Symptomen, nicht das Vor
+  - DAFÜR: Meta-Analyse 2025 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Bei Kindern und Jugendlichen verbessert Bewegung depressive Symptome deutlich, gemessen an vielen Studien.
+    Deutung der Autoren: Die Autoren schließen, dass Bewegung depressive und ängstliche Symptome bei Kindern und Jugendlichen reduziert.
+    > The pooled analysis found moderate effect sizes favoring exercise for symptoms of depression (standardized mean difference [SMD] = -0.45, 95% CI = -0.59 to -0.31, I2 = 71.37%, p < .01, 180 RCTs, n = 34,490 participants) and anxiety (SMD = -0.39, 95% CI = -0.61 to -0.17, I2 = 68.1%, p < .01, n = 55 R
+    https://doi.org/10.1016/j.jaac.2025.04.007
+  - DAFÜR: Meta-Analyse 2017 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Bei Müttern nach der Geburt hilft Bewegung etwas gegen depressive Symptome.
+    Deutung der Autoren: Die Autoren sehen einen kleinen Effekt bei Frauen nach der Geburt und schließen, dass leichtes bis moderates Ausdauertraining leichte bis mittelschwere depressive Symptome verbessert.
+    > Across all 16 trials (1,327 women), the pooled standardized mean difference was -0.34 (95% CI -0.50 to -0.19, I=37%), suggesting a small effect of exercise among all postpartum women on depressive symptoms.
+    https://doi.org/10.1097/aog.0000000000002053
+  - UNKLAR: Meta-Analyse 2023 – Sport hilft Menschen, die schon eine Depression haben, ihre Symptome zu verringern, misst aber nicht, ob Sport das Entstehen einer Depression verhindert. (Untersucht wird die Behandlung bestehender Depressionen, nicht das Vorbeugen. Die Autoren nennen geringe Stichpro
+  - UNKLAR: Meta-Analyse 2018 – Krafttraining verringert depressive Beschwerden mittelstark, es geht aber nicht darum, ob es neue Depressionen verhindert. (Nur Krafttraining wurde untersucht, nicht Bewegung allgemein. Es wird die Linderung von Symptomen gemessen, nicht das Auftreten neuer Depression
+  - UNKLAR: Meta-Analyse 2017 – Sport half jungen Menschen mit bereits bestehender Depression deutlich, ihre Symptome zu verringern, die Belege sind aber schwach. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Untersucht wird die Behandlung bestehender Depressionen, nicht die V
+  - UNKLAR: Meta-Analyse 2020 – Sport verbesserte bei Jugendlichen mit Depression die Stimmung moderat, die Belege sind aber methodisch schwach. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Es geht um die Behandlung bestehender Depressionen bei Jugendlichen, nicht um Vorbeugu
+  - UNKLAR: Meta-Analyse 2023 – Sport verringerte bei Kindern und Jugendlichen die depressiven Symptome kurz nach der Intervention leicht, danach gab es keinen messbaren Unterschied mehr. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Der Effekt ist klein, die Nachbeobachtung z
+  - UNKLAR: Meta-Analyse 2012 – Bei Krebsüberlebenden verringerte Bewegung depressive Symptome leicht, in kontrollierten Studien. (Nur Krebsüberlebende, also eine Untergruppe; Symptome statt Erkrankungsrisiko; nur 15 Studien; Studien von 2012 und Ergebnis mit untergeordneter Primärendpunkt-Aussage.)
 
 ## Musik von Mozart macht Babys schlauer
-- 0 Studien sprechen dafür, 1 dagegen, 11 sind unklar oder passen nicht genau. · Volltext gelesen: 1 von 12 · Dauer 56 s
+- 0 Studien sprechen dafür, 4 dagegen, 8 sind unklar oder passen nicht genau. · Volltext gelesen: 0 von 12 · Dauer 25 s
 - Lesehilfe: Die Studien dagegen prüfen die Aussage nur indirekt (z. B. andere Gruppe oder andere Wirkung).
-- Lesehilfe: Bei 0 von 1 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAGEGEN: RCT 2003 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Das räumliche Denken wurde auch durch andere Dinge besser, nicht nur durch Mozart, also ist Mozart nicht etwas Besonderes.
-    Deutung der Autoren: Die Verbesserung des räumlichen Denkens tritt nicht nur nach Mozart auf, daher ist der Mozart-Effekt nicht spezifisch.
+- Lesehilfe: Bei 0 von 4 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAGEGEN: Meta-Analyse 2023 (sonstiges, indirekt, nur Zusammenfassung (Abstract)) – Mozart-Musik hatte in acht Studien bei Epilepsie und anderen Krankheiten keinen nachweisbaren Nutzen.
+    Deutung der Autoren: Die Autoren sehen die Befunde als wahrscheinlich aufgebläht und halten den spezifischen Mozart-Effekt für einen Mythos, der auf schwachen Studien beruht.
+    > In three independent analyses, we observed non-significant trivial-to-small summary effects for listening to Mozart KV448 or other musical stimuli on epilepsy or other medical conditions (g range: 0.09-0.43).
+    https://doi.org/10.1038/s41598-023-30206-w
+  - DAGEGEN: RCT 2003 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Die Verbesserung des räumlichen Denkens trat auch nach anderen Musikstücken und Bedingungen auf, nicht nur nach Mozart.
+    Deutung der Autoren: Die Autoren sehen den Mozart-Effekt nicht als spezifisch für Mozart an, da auch andere Bedingungen die Leistung steigerten, und ihre Hypothesen zu den Erwartungen bestätigten sich nicht.
     > Further, enhanced spatial reasoning occurred following a variety of conditions, not just after listening to Mozart.
     https://doi.org/10.2466/pms.2003.97.3f.1163
-  - UNKLAR: Meta-Analyse 2023 – Klassische Musik half Erwachsenen und Allgemeinbevölkerung bei kognitiven Aufgaben ein wenig, gemessen an Aufgabenleistung. (Untersucht wurden kurzfristige Aufgabenleistungen bei der allgemeinen Bevölkerung, nicht Babys und nicht die Intelligenz insgesamt. Es geht um 
-  - UNKLAR: Meta-Analyse 2019 – In der Intelligenzforschung nehmen Effekte über die Jahre eher ab als zu, und frühe Studien überschätzen sie oft. (Die Studie untersucht keine Musik und keinen Mozart-Effekt. Sie betrifft Publikationsmuster in der Intelligenzforschung allgemein.)
-  - UNKLAR: Meta-Analyse 2014 – Bei Epilepsiepatienten verringerten sich Krampfentladungen im Hirn-Messwert, wenn sie Mozart hörten. (Untersucht wurden kranke Patienten mit Epilepsie und den Messwert IEDs, nicht Intelligenz oder Babys. Die Studienlage ist laut Autoren noch unzureichend, und es gibt 
-  - UNKLAR: Systematisches Review 2017 – Mozart-Musik könnte bei Kindern mit Epilepsie Anfälle verringern, ein Beweis dafür fehlt aber noch. Intelligenz wurde nicht untersucht. (Es geht um Anfälle bei epilepsiekranken Kindern, nicht um Intelligenz oder gesunde Babys. Die Autoren betonen, dass keine 
-  - UNKLAR: Systematisches Review 2012 – Musiktherapie bei Demenz hilft kurzfristig bei Stimmung und Verhalten, Langzeitwirkungen sind aber nicht belegt. Babys und Intelligenz spielen keine Rolle. (Es geht um Menschen mit Demenz und Musiktherapie allgemein, nicht um Mozart, Babys oder Intelligenz.)
-  - UNKLAR: Systematisches Review 2002 – Musik kann Klinikpatienten im Alltag ängstlich machen weniger, bei schmerzhaften Eingriffen aber nicht. Es geht nicht um Babys oder Intelligenz. (Es geht um erwachsene Klinikpatienten und Angst, nicht um Mozart, Babys oder Intelligenz. Viele der einbezogenen 
-  - UNKLAR: RCT 2012 – Musik half Menschen mit Epilepsie, weniger Anfälle zu haben. Mit Intelligenz oder Babys hat die Studie nichts zu tun. (Untersucht wurden Erwachsene mit Epilepsie in einer Pflegeeinrichtung, nicht Babys. Es ging um Anfälle, nicht um Intelligenz. Die Gruppen unterschieden sich v
-  - UNKLAR: RCT 2011 – Musikhören half älteren Menschen, weniger depressiv zu sein. Es geht um Depression im Alter, nicht um Babys oder Intelligenz. (Die Teilnehmer waren ältere Erwachsene in Singapur, keine Babys. Sie wählten ihre Musik selbst, und die Studie zeigt nur eine Verbindung, keine Ursach
-  - UNKLAR: RCT 2009 – Patienten nach einer Herzoperation hatten mit Musik mehr Oxytocin im Blut. Das sagt nichts über Babys oder Intelligenz aus. (Untersucht wurden Herzpatienten am ersten Tag nach der Operation, keine Babys. Die Messung betraf Entspannung und Hormone, nicht Intelligenz. Die Studie
-  - UNKLAR: RCT 2010 – Musik und Lesen halfen manchen älteren Demenzkranken etwas bei Stimmung und Selbstwert, aber nicht bei Intelligenz von Babys. (Studie an älteren Menschen mit Demenz, nicht an Babys; es ging nicht um Intelligenz; Musik war nicht Mozart-spezifisch; Ergebnisse nur für Untergruppe
-  - UNKLAR: RCT 2002 – Erwachsene schnitten nach dem Hören von Mozart kurz bei einer räumlichen Aufgabe besser ab, aber nicht bei Sprachaufgaben. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Erwachsene statt Babys; kurzfristiger Effekt bei einer räumlichen Testaufgabe, keine 
+  - DAGEGEN: RCT 2000 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Zehn Minuten Mozart oder Bach verbesserten die Mathematikleistung von Studierenden nicht.
+    Deutung der Autoren: Die Autoren warnen davor, kurzfristige Unterschiede bei kognitiven Aufgaben als Intelligenzsteigerung zu deuten.
+    > Analysis indicated no significant effect on the immediate mathematics test when participants listened to 10 min. of either Mozart or Bach.
+    https://doi.org/10.2466/pms.2000.90.3c.1171
+  - DAGEGEN: Sonstige Studie 1995 (sonstiges, indirekt, nur Zusammenfassung (Abstract)) – Mozart-Musik verbesserte das räumliche Denken von Studenten nicht stärker als Entspannung oder Stille.
+    Deutung der Autoren: Die Autoren sagen, ihre Ergebnisse belegen den "Mozart-Effekt" nicht und bestätigen frühere Befunde nicht.
+    > Present results do not demonstrate the "Mozart effect."
+    https://doi.org/10.2466/pms.1995.81.3f.1379
+  - UNKLAR: Meta-Analyse 2023 – Klassische Musik half Erwachsenen bei kognitiven Aufgaben nur ein kleines Stück, wie die Auswertung vieler Studien zeigt. (Untersucht wurde die allgemeine Bevölkerung, nicht Babys; gemessen wurde die kurzfristige Aufgabenleistung, nicht eine dauerhafte Steigerung der 
+  - UNKLAR: Meta-Analyse 2014 – Bei vielen Epilepsiepatienten gingen die Krampfentladungen im Gehirn während oder nach Mozart-Musik zurück. (Untersucht wurden Epilepsiepatienten, nicht gesunde Babys; Intelligenz wurde nicht gemessen. Die Autoren fordern mehr randomisierte Studien, die Zahl der Patie
+  - UNKLAR: Systematisches Review 2017 – Mozart-Musik scheint Anfälle bei Kindern mit Epilepsie eventuell zu verringern, ein kausaler Beweis fehlt aber. (Untersucht Anfälle bei kranken Kindern, nicht Intelligenz; nur quasi-experimentelle Studien; die Autoren betonen fehlende Kausalität.)
+  - UNKLAR: RCT 2002 – Bei Nichtmusikern verbesserte Mozart-Musik kurz nach dem Hören die räumlichen Aufgaben, bei Musikern nicht. (Nur kurzfristiger Effekt auf eine Aufgabenart bei Erwachsenen; kleine Gruppen; keine Babys und keine langfristige Intelligenzwirkung.)
+  - UNKLAR: Sonstige Studie 2016 – Hören klassischer Musik ging mit einem positiven Zusammenhang zwischen räumlichem Denken und Achtsamkeit einher. (Nur ein Zusammenhang (Korrelation), keine Ursache-Wirkung; untersucht werden keine Babys, sondern Erwachsene.)
+  - UNKLAR: Sonstige Studie 1998 – Ein Patient mit Alzheimer schnitt nach dem Hören von Mozart bei einer Raumaufgabe besser ab als vorher. (Einzelfallstudie an erwachsenen Alzheimer-Patienten, keine Babys; nur kurzfristiger Effekt bei einer Aufgabe.)
+  - UNKLAR: Sonstige Studie 1997 – Vorschulkinder, die Klavierunterricht bekamen, wurden in einer Raumaufgabe besser, Kinder mit Computerunterricht oder ohne Unterricht nicht. (Untersucht wurde aktives Klavierspielen-Lernen, nicht das Zuhören zu Mozart; Babys wurden nicht untersucht; Effekt nur bei 
+  - UNKLAR: Sonstige Studie 1997 – Bei sieben Studierenden zeigte Mozart-Hören bestimmte Hirnströme, und bei drei von ihnen wirkte sich das auf die Raumaufgaben aus. (Sehr kleine Stichprobe (7 Personen, davon nur 3 mit Effekt), nur Studierende, kurzfristiger Effekt; keine Babys.)
 
 ## Vitamin C verhindert Erkältungen
-- 2 Studien sprechen dafür, 3 dagegen, 7 sind unklar oder passen nicht genau. · Volltext gelesen: 3 von 12 · Dauer 68 s
+- 2 Studien sprechen dafür, 3 dagegen, 7 sind unklar oder passen nicht genau. · Volltext gelesen: 4 von 12 · Dauer 73 s
 - Lesehilfe: Bei 0 von 5 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAFÜR: RCT 2022 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Junge Soldaten mit hoher Vitamin-C-Dosis bekamen etwas seltener eine Erkältung als die Placebogruppe.
-    Deutung der Autoren: Die Autoren deuten dies als Evidenz, dass Vitamin C in der Armee Erkältungen reduziert, und empfehlen Supplementierung in der Grundausbildung.
+  - DAFÜR: RCT 2022 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Soldaten, die täglich viel Vitamin C bekamen, bekamen seltener eine Erkältung als die Placebo-Gruppe.
+    Deutung der Autoren: Die Autoren sehen in Vitamin C einen Nutzen zur Verringerung von Erkältungen bei Soldaten und empfehlen eine Ergänzung in der Grundausbildung. Die Subgruppen-Effekte deuten sie nur als stärker in einzelnen Gruppen.
     > The vitamin C group had a 0.80-fold lower risk of getting a common cold than did the placebo group.
     https://doi.org/10.1136/bmjmilitary-2019-001384
-  - DAFÜR: RCT 2006 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Ältere Menschen mit hoher Vitamin-C-Dosis bekamen seltener mehrfach eine Erkältung, Dauer und Schwere blieben gleich.
-    Deutung der Autoren: Die Autoren schließen, dass Vitamin-C-Supplementierung die Häufigkeit von Erkältungen signifikant senkt, aber Dauer und Schwere nicht beeinflusst; sie warnen wegen Protokolländerungen und Ausfällen vor Überinterpretation.
-    > After adjustment for several factors, the relative risks (95% confidence interval (CI)) of suffering from a common cold three or more times during the survey period was 0.34 (0.12-0.97) for the high-dose group.
+  - DAFÜR: RCT 2006 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Vitamin C in hoher Dosis verringerte bei älteren Menschen die Zahl der Erkältungen, aber nicht deren Dauer oder Schwere.
+    Deutung der Autoren: Die Autoren sehen eine signifikante Verringerung der Häufigkeit von Erkältungen, aber keinen Effekt auf Dauer oder Schwere. Sie warnen wegen Protokolländerung und Studienabbrüchen zur Vorsicht.
+    > A randomized, controlled 5-year trial suggests that vitamin C supplementation significantly reduces the frequency of the common cold but had no apparent effect on the duration or severity of the common cold.
     https://doi.org/10.1038/sj.ejcn.1602261
-  - DAGEGEN: Meta-Analyse 2018 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Vitamin C verhindert laut dieser Auswertung keine Erkältungen.
-    Deutung der Autoren: Die Autoren schließen eindeutig, dass Vitamin-C-Konsum die Häufigkeit der Erkältung nicht verhindert.
-    > We concluded the consumption of vitamin C does not prevent the incidence of common cold.
-    https://doi.org/10.5867/medwave.2018.04.7236
-  - DAGEGEN: Meta-Analyse 2013 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Vitamin C in der Vorbeugung senkte das Erkältungsrisiko in der Allgemeinbevölkerung kaum; nur bei extrem belasteten Sportlern und Soldaten war der Effekt deutlich.
-    Deutung der Autoren: Die Autoren berichten fast keinen Effekt auf die Erkältungshäufigkeit in der Gesamtgruppe; einen größeren Effekt sehen sie nur in der Untergruppe unter extremer körperlicher Belastung, dazu einen moderaten Effekt auf die Dauer.
+  - DAGEGEN: Meta-Analyse 2013 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Vitamin C senkte im Gesamtergebnis das Erkältungsrisiko kaum, nur die Dauer wurde etwas kürzer.
+    Deutung der Autoren: Die Autoren berichten eine konsistente, aber kleine Verkürzung der Erkältungsdauer; die Vorbeugung der Erkältung insgesamt zeigt keinen klaren Nutzen. Eine Untergruppe von Marathonläufern, Skifahrern und Soldaten zeigte eine Halbierung des Risikos (RR 0,50), was als Untergruppenergebnis gewertet werden muss.
     > The pooled RR was 0.96 (95% CI 0.92 to 1.00).
     https://doi.org/10.1002/14651858.cd000980.pub4
-  - DAGEGEN: Meta-Analyse 2021 (sonstiges, indirekt, nur Zusammenfassung (Abstract)) – Vitamin C hilft laut dieser Übersicht nicht, Grippe zu verhindern. Die Studie betrifft Grippe, nicht Erkältungen.
-    Deutung der Autoren: Die Autoren stufen Vitamin C bei der Grippevorbeugung als nicht wirksam ein, gestützt auf hochwertige Evidenz.
-    > High-quality evidence showed that garlic or vaccine had advantages in preventing influenza, and that vitamin C is not effective.
-    https://doi.org/10.1016/j.joim.2021.09.001
-  - UNKLAR: Meta-Analyse 2023 – Vitamin C macht Erkältungen im Schnitt etwas weniger schwer, besonders die schweren Symptome. Ob es Erkältungen verhindert, untersucht die Studie nicht. (Die Studie misst Schwere und Dauer von Erkältungen, nicht deren Auftreten. Die Verringerung der Schwere wird als N
-  - UNKLAR: Meta-Analyse 2022 – Bei schwer kranken COVID-19-Patienten im Krankenhaus starben unter Vitamin C etwas seltener Menschen. Zur Vorbeugung von Erkältungen sagt die Studie nichts. (Untersucht wird die Behandlung schwer erkrankter Patienten mit COVID-19, nicht die Vorbeugung von Erkältungen.
-  - UNKLAR: Meta-Analyse 2018 – Vitamin C per Infusion half kritisch kranken Patienten bei Organversagen-Parametern, aber Erkältungen wurden nicht untersucht. (Untersucht intravenöses Vitamin C bei Intensivpatienten, nicht Erkältungen; nur 5 Studien; Ergebnisse mit Vorsicht zu lesen.)
-  - UNKLAR: Meta-Analyse 2012 – Vitamin D senkte in dieser Übersichtsarbeit die Zahl der Atemwegsinfekte, aber es ging nicht um Vitamin C. (Untersucht wurde Vitamin D statt Vitamin C und Atemwegsinfekte allgemein statt Erkältungen. Bei Erwachsenen war der Effekt im Random-Modell nicht signifikant. D
-  - UNKLAR: Meta-Analyse 2013 – Probiotika könnten Erkältungen geringfügig vorbeugen, das ist aber nicht sicher nachgewiesen. (Untersucht wurden Probiotika statt Vitamin C. Die Autoren sehen nur einen marginalen Effekt, und der Nutzen-Schaden-Vergleich sei zu beachten.)
-  - UNKLAR: Systematisches Review 2020 – Andere Vitamine und Mineralstoffe als Vitamin C verhinderten in dieser Übersicht Erkältungen wahrscheinlich nicht; Zink verkürzte die Erkältung. (Vitamin C war ausdrücklich nicht Gegenstand der Übersicht, deshalb sagt sie nichts über Vitamin C aus. Die Autore
-  - UNKLAR: Systematisches Review 2013 – Vitamin C half bei Asthma-Anfällen durch Erkältungen, aber das ist nicht dasselbe wie Erkältungen verhindern. (Nur drei kleine Studien mit insgesamt 79 Teilnehmern, verschiedene Methoden; Asthmatiker als Untergruppe; Erkältungsverhütung nicht untersucht.)
+  - DAGEGEN: Meta-Analyse 2018 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Vitamin C verhindert Erkältungen nicht, laut einer Zusammenfassung vieler Studien.
+    Deutung der Autoren: Die Autoren schließen, dass der Konsum von Vitamin C die Häufigkeit von Erkältungen nicht verhindert.
+    > We concluded the consumption of vitamin C does not prevent the incidence of common cold.
+    https://doi.org/10.5867/medwave.2018.04.7236
+  - DAGEGEN: Kohortenstudie 2002 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Wer mehr Vitamin C mit der Nahrung aufnahm, bekam nicht seltener eine Erkältung.
+    Deutung der Autoren: Die Autoren stellen fest, dass Vitamin-C- und Zinkaufnahme nicht mit Erkältungen zusammenhängt. Eine schützende Wirkung finden sie also nicht.
+    > Intake of vitamin C and zinc was not related to the occurrence of common cold.
+    https://doi.org/10.1097/00001648-200201000-00007
+  - UNKLAR: RCT 1976 – Vitamin C senkte bei Frauen nur leicht die Zahl von Brusterkältungen, bei einfachen Erkältungen gab es keinen Effekt. (Nur Frauen untersucht; der Effekt betrifft nur Brusterkältungen und ist klein. Die Ergebnisse stützen die Behauptung nur teilweise.)
+  - UNKLAR: Meta-Analyse 2012 – Vitamin D schien Atemwegsinfekte etwas seltener zu machen, aber nicht Vitamin C und nicht gezielt Erkältungen. (Geht um einen anderen Wirkstoff (Vitamin D) und um Atemwegsinfekte allgemein, nicht um Erkältungen oder Vitamin C. Nur fünf Studien, hohe Heterogenität, Erg
+  - UNKLAR: Meta-Analyse 2013 – Probiotika halfen gegen Erkältungen allenfalls ein wenig, und das nicht eindeutig. (Geht um Probiotika, nicht um Vitamin C. Ergebnis für die Einnahme über drei Monate zeigte keinen Effekt. Gesamtergebnis nicht signifikant.)
+  - UNKLAR: Meta-Analyse 2019 – Eine Meta-Analyse über Vitamin C bei Kindern ist wegen einer gemischten Studie vermutlich fehlerhaft und deshalb wenig aussagekräftig. (Es handelt sich um eine Kritik an einer anderen Meta-Analyse, nicht um eine eigene Wirkungsprüfung. Es geht nicht um Vorbeugung von 
+  - UNKLAR: Meta-Analyse 2023 – Vitamin C macht Erkältungen etwas milder, verhindert sie aber nicht laut dieser Studie. (Gemessen wurden Schwere und Dauer der Erkältung, nicht das Auftreten. Die Verringerung betrifft vor allem schwere Symptome. Es handelt sich um einen Zusammenhang aus Studien mit 1
+  - UNKLAR: Systematisches Review 2013 – Vitamin C half bei Asthma, das durch Erkältungen ausgelöst wird, aber die Studien prüfen nicht, ob Erkältungen verhindert werden. (Nur drei kleine Studien mit 79 Teilnehmern, sehr unterschiedliche Methoden, eine davon ohne Placebo. Es geht um Asthma, nicht um
+  - UNKLAR: Systematisches Review 2020 – Dieses Review untersucht Vitamin C nicht direkt, sondern vor allem Zink, Vitamin D sowie Vitamin A und E. (Vitamin C ist vom Befund ausgenommen; das Review sagt zur Behauptung nichts Direktes aus. Es untersucht Zink, Vitamin D, A und E.)
 
 ## Kaffee nach 14 Uhr verschlechtert den Schlaf
-- 5 Studien sprechen dafür, 1 dagegen, 6 sind unklar oder passen nicht genau. · Volltext gelesen: 1 von 12 · Dauer 85 s
-- Lesehilfe: Die Studien dagegen prüfen die Aussage nur indirekt (z. B. andere Gruppe oder andere Wirkung).
-- Lesehilfe: Bei 0 von 6 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAFÜR: Systematisches Review 2017 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Koffein verlängert meist die Einschlafzeit, verkürzt die Schlafzeit und verschlechtert die gefühlte Schlafqualität.
-    Deutung der Autoren: Die Autoren sehen Koffein überwiegend als Schlafstörer, mit Dosis- und Zeitabhängigkeit. Sie betonen aber, dass längere Studien nötig sind, um kausale Zusammenhänge zu belegen.
+- 4 Studien sprechen dafür, 3 dagegen, 5 sind unklar oder passen nicht genau. · Volltext gelesen: 5 von 12 · Dauer 51 s
+- Lesehilfe: Bei 3 von 7 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAFÜR: Systematisches Review 2017 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Koffein verschlechterte in vielen Studien den Schlaf, indem es das Einschlafen verzögerte und die Schlafmenge und -qualität senkte.
+    Deutung der Autoren: Die Autoren sehen Dosis- und Zeitabhängigkeiten belegt, halten aber längere Studien für nötig, um kausale Zusammenhänge zu klären.
     > Caffeine typically prolonged sleep latency, reduced total sleep time and sleep efficiency, and worsened perceived sleep quality.
     https://doi.org/10.1016/j.smrv.2016.01.006
-  - DAFÜR: RCT 2012 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Eine Tasse koffeinhaltiger Kaffee am Abend machte den Schlaf schlechter als entkoffeinierter Kaffee.
-    Deutung der Autoren: Die Autoren schließen, dass bereits eine einzelne Tasse koffeinhaltiger Kaffee vor dem Schlafengehen im Alltag eine Verschlechterung der Schlafqualität verursacht.
+  - DAFÜR: RCT 2012 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Eine Tasse normaler Kaffee am Abend hat den Schlaf von Menschen, die sich als koffeinempfindlich einstuften, im Alltag spürbar schlechter gemacht.
+    Deutung der Autoren: Die Autoren folgern, dass schon eine einzelne Tasse Kaffee vor dem Schlafengehen im Alltag die Schlafqualität verschlechtert, allerdings bei koffeinempfindlichen Personen.
     > Even a single cup of caffeinated coffee consumed before bedtime in real‐life conditions causes a deterioration in the quality of sleep in caffeine‐sensitive subjects.
     https://doi.org/10.1111/j.1747-0080.2012.01601.x
-  - DAFÜR: Narratives Review 2024 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Kaffee am Abend kann den Schlaf stören, besonders bei koffeinempfindlichen Menschen.
-    Deutung der Autoren: Die Autoren empfehlen, Koffein am Nachmittag und Abend zu reduzieren und vor dem Schlafen zu meiden, und nennen Empfindlichkeit und Zeitpunkt als Einflussfaktoren.
-    > Although coffee can help with alertness in the morning, it may disturb sleep in the evening, particularly for individuals who are sensitive to caffeine.
-    https://doi.org/10.1016/bs.pbr.2024.06.014
-  - DAFÜR: Sonstige Studie 2024 (sonstiges, indirekt, nur Zusammenfassung (Abstract)) – Koffein während einer Nacht ohne Schlaf verringerte danach die Schlafdauer und veränderte die Schlafqualität.
-    Deutung der Autoren: Die Autoren sehen Koffein als Faktor, der den Erholungsschlaf nach Schlafentzug beeinflusst, und empfehlen dies bei Schichtarbeit zu beachten.
+  - DAFÜR: RCT 2025 (experimentell, indirekt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen)) – Eine hohe Koffeindosis (400 mg) hat den Schlaf im Labor-nahen Versuch messbar verschlechtert, und der Effekt war umso stärker, je näher am Schlafen sie getrunken wurde.
+    Deutung der Autoren: Die Autoren schließen, dass 400 mg innerhalb von 12 Stunden vor dem Schlafen den Schlaf beeinträchtigen können, wobei der Effekt mit kürzerem Abstand zur Schlafenszeit zunimmt.
+    > The 400 mg dose of caffeine significantly affected objective sleep compared with the placebo.
+    https://doi.org/10.1093/sleep/zsae230
+  - DAFÜR: Sonstige Studie 2024 (sonstiges, indirekt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Kaffee am späten Nachmittag oder Abend verkürzte bei Menschen nach Schlafentzug die Schlafzeit und den Tiefschlaf und machte den Schlaf unruhiger.
+    Deutung der Autoren: Die Autoren deuten dies als Verschlechterung von Kontinuität, Stabilität und Struktur des Erholungsschlafs durch Koffein und empfehlen, Kaffee mindestens 8,8 Stunden vor dem Schlafen zu trinken.
     > Caffeine intake decreased this recovery TST (-30.2 ± 8.2 min p = 0.02) and the N3 sleep stage duration (-35.6 ± 23.2 min, p < 0.01).
     https://doi.org/10.3390/nu16203442
-  - DAFÜR: Sonstige Studie 2021 (sonstiges, indirekt, nur Zusammenfassung (Abstract)) – Bei jungen Männern mit täglichem Koffein dauerte es länger, bis die REM-Schlafphase kam, und sie fühlten sich beim Aufwachen müder; die Gesamtschlafdauer blieb gleich.
-    Deutung der Autoren: Regelmäßiger Koffeinkonsum am Tag beeinflusst die REM-Schlaf-Regulation und verschlechtert das Aufwachen, was ein Grund für erneuten Koffeinkonsum nach dem Schlaf sein könnte.
-    > While total sleep time and sleep architecture did not significantly differ between the three conditions, REM sleep latency was longer after daily caffeine intake compared with both placebo and withdrawal.
-    https://doi.org/10.1177/07487304211013995
-  - DAGEGEN: Sonstige Studie 2021 (sonstiges, indirekt, nur Zusammenfassung (Abstract)) – Bei jungen Männern, die täglich Koffein trinken, war der Schlaf in der Nacht im Hauptergebnis nicht schlechter als ohne Koffein.
-    Deutung der Autoren: Tägliches Koffein am Morgen und Nachmittag beeinträchtigt die nächtliche Schlafstruktur und Schlafqualität bei regelmäßigen Konsumenten nicht deutlich; eine veränderte Schlaf-EEG-Leistung im Sigma-Bereich könnte frühe Entzugszeichen sein.
-    > Unexpectedly, neither polysomnography-derived total sleep time, sleep latency, sleep architecture nor subjective sleep quality differed among placebo, caffeine, and withdrawal conditions.
-    https://doi.org/10.1038/s41598-021-84088-x
-  - UNKLAR: RCT 2025 – Eine normale Kaffeemenge (100 mg) schadet dem Schlaf bis vier Stunden vor dem Schlafen nicht. Eine hohe Menge (400 mg) verschlechtert ihn dagegen, und zwar umso stärker, je später sie getrunken wird. (Getestet wurden nur 100 mg und 400 mg als Einzeldosis. Die Ergebnisse gelten
-  - UNKLAR: Meta-Analyse 2025 – Wenig Schlaf verschlechtert die sportliche Leistung und das Gefühl der Anstrengung. (Untersucht wird vollständiger Schlafentzug, nicht Kaffeekonsum. Die Ergebnisse betreffen Leistung, nicht den Schlaf selbst. Die Ergebnisse gelten nur für Untergruppen.)
-  - UNKLAR: Meta-Analyse 2025 – Kaffee am Abend verringerte bei Athleten leicht die Schlafeffizienz, der Effekt war aber nicht stabil. (Nur Athleten, nur wenige Studien, überwiegend Männer. Der Befund bezieht sich auf Training vor dem Schlafen, nicht auf Kaffee allgemein. Der Effekt war in Sensitivi
-  - UNKLAR: Meta-Analyse 2022 – Schlaf veränderte die emotionale Reaktion auf Bilder nicht eindeutig. (Untersucht emotionale Reaktivität, nicht Schlafqualität. Kein Bezug zu Kaffee. Die Ergebnisse sind methodisch uneinheitlich.)
-  - UNKLAR: RCT 2020 – Bei Jugendlichen verschlechterte eine übliche Koffeinmenge vier Stunden vor dem Schlafen im Durchschnitt weder die Schlafqualität noch den Tiefschlaf deutlich. Einzelne Jugendliche reagierten aber stark. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Unte
-  - UNKLAR: Narratives Review 2023 – Ein Übersichtsartikel zu Schlaf bei jungen Sportlern, der kaum Daten zu Koffein am Nachmittag oder Abend enthält. (Narrativer Review ohne eigene Daten; Koffein nur am Rande (Jetlag-Empfehlung); keine Prüfung der Uhrzeit nach 14 Uhr.)
+  - DAGEGEN: RCT 2020 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Bei Jugendlichen verschlechterte eine Koffeingabe am Abend die Schlafqualität im Durchschnitt nicht deutlich, aber einige reagierten mit weniger Tiefschlaf.
+    Deutung der Autoren: Die Autoren sehen vor allem eine subjektive Wachheit; der Tiefschlaf ging nur bei einzelnen Jugendlichen mit hohem Tiefschlafbedarf zurück, mit großer individueller Schwankung.
+    > However, we did not observe a strong caffeine-induced reduction in subjective sleep quality or SWS, but rather a high inter-individual variability in caffeine-induced SWS changes.
+    https://doi.org/10.1016/j.bcp.2020.114283
+  - DAGEGEN: Sonstige Studie 2014 (sonstiges, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Mehr Kaffee während Prüfungen ging nicht mit einer messbar schlechteren Schlafqualität einher; Stress war der stärkere Faktor.
+    Deutung der Autoren: Die Autoren sehen Prüfungsstress als Hauptursache der Schlafverschlechterung; Koffein spiele nur eine geringe Rolle und sei kein signifikanter Prädiktor.
+    > Alcohol and caffeine consumption changed under exam stress, too, but were not found to significantly predict sleep quality.
+    https://doi.org/10.1371/journal.pone.0109490
+  - DAGEGEN: Sonstige Studie 2018 (sonstiges, indirekt, nur Zusammenfassung (Abstract)) – Studierende, die abends Koffein tranken, hatten in dieser Befragung keinen messbaren Zusammenhang zwischen Koffein und schlechterem Schlaf.
+    Deutung der Autoren: Die Autoren vermuten einen Selbstregulationsmechanismus: Wer weiß, dass Koffein den Schlaf stört, trinkt es abends nicht. Koffeinempfindlichkeit und Stoffwechsel könnten die Ergebnisse verzerren.
+    > We did not find a relationship between caffeine and sleep quality in people who drank caffeine in the evening (β = -0.053, p = .160).
+    https://doi.org/10.1111/jsr.12670
+  - UNKLAR: Meta-Analyse 2025 – Abendlicher Kaffee oder Koffein machte den Schlaf von Sportlern etwas schlechter, aber der Effekt war nicht stabil und die Ergebnisse waren uneinheitlich. (Nur Sportler, nur wenige Studien, überwiegend Männer; der Effekt war in Sensitivitätsanalysen nicht robust; Koff
+  - UNKLAR: Sonstige Studie 2021 – Wenn Jugendliche an einem Tag Koffein tranken, schliefen sie in der Nacht danach etwa 17 Minuten später ein; die Dauer und Qualität des Schlafs änderte sich nicht. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Beobachtungsstudie, nur Zusammen
+  - UNKLAR: Sonstige Studie 2022 – Entspannungsübungen vor einem Mittagsschlaf brachten mehr Tiefschlaf als Musik hören, aber das hat mit Kaffee nichts zu tun. (Untersucht wird Entspannung, nicht Kaffee; gesunde junge Erwachsene; Mittagsschlaf statt Nachtschlaf; kleine Gruppe.)
+  - UNKLAR: Sonstige Studie 2021 – Tägliches Koffein tagsüber verzögerte bei jungen Männern den Beginn des REM-Schlafs, die Gesamtschlafzeit änderte sich nicht, und das Aufwachen fühlte sich subjektiv schlechter an. (Nur junge, gesunde Männer; kein Koffein nach 14 Uhr getestet, sondern tägliche Tage
+  - UNKLAR: Sonstige Studie 2011 – Diese Studie untersucht Gehirnwellen im Schlaf, aber nicht Kaffee oder Koffein und sagt daher nichts zur Frage, ob Kaffee nach 14 Uhr den Schlaf verschlechtert. (Keine Koffeinintervention; Thema ist die Grundlagen-Physiologie von Schlafspindeln, nicht der Einfluss 
 - 🔎 Schlüsselstudie „Caffeine effects on sleep taken 0, 3, or 6 hours before goin“: aussortiert: kein auswertbarer Abstract
 
 ## Intervallfasten führt zu mehr Gewichtsverlust als normale Diät
-- 2 Studien sprechen dafür, 5 dagegen, 5 sind unklar oder passen nicht genau. · Volltext gelesen: 2 von 12 · Dauer 29 s
-- Lesehilfe: Bei 1 von 7 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAFÜR: Meta-Analyse 2022 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen)) – Intervallfasten führte bei übergewichtigen Menschen zu etwas mehr Gewichtsverlust als dauerhafte Kalorienreduktion, der BMI-Unterschied war jedoch null.
-    Deutung der Autoren: Intervallfasten kann in manchen Aspekten zur Gewichtsabnahme besser sein als kontinuierliche Kalorienreduktion; der Effekt sei nur in Teilen signifikant.
+- 2 Studien sprechen dafür, 4 dagegen, 6 sind unklar oder passen nicht genau. · Volltext gelesen: 5 von 12 · Dauer 58 s
+- Lesehilfe: Bei 2 von 6 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAFÜR: Meta-Analyse 2022 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen)) – Intervallfasten führte in dieser Übersichtsarbeit zu etwas mehr Gewichtsverlust als eine dauerhafte Kalorienreduktion, der Effekt war aber klein.
+    Deutung der Autoren: Die Autoren schreiben, IF könnte in mancher Hinsicht für den Gewichtsverlust besser sein als CCR, und betonen, dass IF den Gewichtsverlust signifikant verstärkt, während der BMI keinen Unterschied zeigt.
     > There was a significant difference between IF and CCR for weight (SMD = −0.21, 95% CI (−0.40, −0.02) p = 0.028; Figure 4).
     https://doi.org/10.3390/nu14091781
-  - DAFÜR: RCT 2022 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Frühes Zeitfenster-Essen führte bei Menschen mit Adipositas zu mehr Gewichtsverlust als normales Essen über 12 Stunden, beide Gruppen aßen aber kalorienreduziert.
-    Deutung der Autoren: Die Autoren sehen eTRE als wirksamer für Gewichtsverlust und Blutdruck als ein Essfenster von 12 Stunden oder mehr, betonen aber, dass der Effekt etwa einer zusätzlichen Reduktion von 214 kcal/d entspricht.
+  - DAFÜR: RCT 2022 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Ein frühes Essensfenster von 8 Stunden half Menschen mit Adipositas beim Abnehmen besser als ein längeres Essensfenster, wenn beide zusätzlich Kalorien reduzierten.
+    Deutung der Autoren: Die Autoren deuten den Vorteil als wirksam für Gewichtsverlust und Blutdruck, sehen ihn aber bei Körperfett nicht bestätigt.
     > The eTRE+ER intervention was more effective for losing weight (-2.3 kg; 95% CI, -3.7 to -0.9 kg; P = .002) but did not affect body fat (-1.4 kg; 95% CI, -2.9 to 0.2 kg; P = .09) or the ratio of fat loss to weight loss (-4.2%; 95% CI, -14.9 to 6.5%; P = .43).
     https://doi.org/10.1001/jamainternmed.2022.3050
-  - DAGEGEN: Meta-Analyse 2024 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Intervallfasten ist bei gleicher Kalorienzahl nicht besser als normale Kalorienreduktion, sondern gleichwertig.
-    Deutung der Autoren: Intervallfasten kann eine wirksame Alternative zur Kalorienrestriktion sein, ist aber nicht überlegen.
-    > IF may be an effective alternative to CR but is not superior to CR in enhancing human health.
-    https://doi.org/10.1016/j.numecd.2024.103805
-  - DAGEGEN: Meta-Analyse 2018 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Intervallfasten und dauerhafte Kalorienreduktion führten zu ähnlich großem Gewichtsverlust.
-    Deutung der Autoren: Beide Methoden erreichen einen vergleichbaren Effekt auf Gewichtsabnahme und Stoffwechsel.
-    > The intermittent approach determined a comparable weight-loss (WMD: - 0.61 kg; 95% CI - 1.70 to 0.47; p = 0.87) or percent weight loss (WMD: - 0.38%, - 1.16 to 0.40; p = 0.34) when compared to the continuous approach.
+  - DAGEGEN: Meta-Analyse 2018 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Fastenmethoden mit Intervallen und dauerhafte Kalorienreduktion nahmen etwa gleich viel ab.
+    Deutung der Autoren: Beide Methoden erzielen laut Autoren einen vergleichbaren Effekt auf Gewichtsverlust; Langzeitstudien seien nötig.
+    > Both intermittent and continuous energy restriction achieved a comparable effect in promoting weight-loss and metabolic improvements.
     https://doi.org/10.1186/s12967-018-1748-4
-  - DAGEGEN: RCT 2025 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Essen in einem 8-Stunden-Zeitfenster führte nicht zu mehr Gewichtsverlust als eine Kalorienreduktion.
-    Deutung der Autoren: Die Autoren schließen, dass Zeitfenster-Essen im Vergleich zu Kalorienreduktion oder freiem Essen keine signifikanten Verbesserungen von Gewicht oder Stoffwechsel brachte.
-    > In a 12-week intervention, TRE did not lead to significant improvements in weight, average body composition, or glycemic or metabolic measures compared with CR or UE.
-    https://doi.org/10.1002/oby.24252
-  - DAGEGEN: RCT 2026 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Zeitfenster-Essen führte bei Menschen mit Typ-1-Diabetes nicht zu mehr Gewichtsverlust als Kalorienreduktion.
-    Deutung der Autoren: Die Autoren sehen Zeitfenster-Essen als sicher zur HbA1c-Senkung, aber nicht als wirksamer für Gewichtsverlust als Kalorienreduktion oder Kontrolle.
-    > By month 6, body weight did not change significantly in the TRE group (-2.19% [95% CI -5.70, -1.31]) or CR group (-0.47% [95% CI -4.72, 3.78]) relative to a control group, or between TRE and CR groups (-1.73% [95% CI -5.37, 1.92]).
-    https://doi.org/10.2337/dc26-1093
-  - DAGEGEN: RCT 2023 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Intervallfasten nahm über 12 Monate ähnlich viel Gewicht ab wie eine Kalorienreduktion, also nicht mehr.
-    Deutung der Autoren: Die Autoren schließen, dass TRE gegenüber der Kontrolle wirkt, aber nicht wirksamer als CR ist.
+  - DAGEGEN: RCT 2020 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Wer nur innerhalb eines festen Zeitfensters isst, nimmt nicht mehr ab als Menschen, die über den Tag verteilt essen.
+    Deutung der Autoren: Die Autoren schließen, dass zeitlich begrenztes Essen ohne weitere Maßnahmen nicht wirksamer ist als über den Tag verteiltes Essen.
+    > Time-restricted eating, in the absence of other interventions, is not more effective in weight loss than eating throughout the day.
+    https://doi.org/10.1001/jamainternmed.2020.4153
+  - DAGEGEN: RCT 2023 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Fasten in einem Zeitfenster hat nach einem Jahr mehr Gewicht verloren als keine Diät, aber nicht mehr als eine normale Kalorienreduktion.
+    Deutung der Autoren: Zeitbeschränktes Essen wirkt gegenüber Kontrolle, ist aber nicht wirksamer als Kalorienreduktion. Die Autoren bewerten dies als Hauptergebnis.
     > Time-restricted eating is more effective in producing weight loss when compared with control but not more effective than CR in a racially diverse population.
     https://doi.org/10.7326/m23-0052
-  - UNKLAR: Meta-Analyse 2026 – Die Studie wollte prüfen, ob Intervallfasten bei übergewichtigen Erwachsenen besser ist als normale Ernährungsberatung, der Text nennt aber kein Ergebnis zum Gewichtsverlust. (Im vorliegenden Abstract fehlen die Ergebnisse zum Gewichtsverlust; Vergleichsgruppe ist reg
-  - UNKLAR: Meta-Analyse 2025 – Essen in einem festen Zeitfenster nimmt bei übergewichtigen Frauen ab, ist aber nicht besser als eine normale kalorienreduzierte Diät. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Nur Frauen; Vergleich mit Kontrollgruppen ohne Diät zeigte Gewic
-  - UNKLAR: Systematisches Review 2025 – Intervallfasten brachte kurzfristig Gewichtsverlust, die Kalorienreduktion hatte aber langfristig bessere Stoffwechselwirkungen. (Traditionelles Review, keine systematische Metaanalyse; Fokus auf Menschen mit Typ-2-Diabetes; Ergebnisse teils nur kurzfristig; 
-  - UNKLAR: RCT 2023 – Intervallfasten nahm bei Menschen mit Typ-2-Diabetes über 6 Monate Gewicht ab, eine normale Kalorienreduktion hatte dagegen keinen klaren Effekt gegenüber der Kontrolle. (Nur Erwachsene mit Typ-2-Diabetes und Adipositas (Untergruppe); 75 Teilnehmer; 6 Monate; direkter Vergleic
-  - UNKLAR: Meta-Analyse 2025 – Intervallfasten mit Training führte zu mehr Gewichtsverlust als Training allein, aber die Studie vergleicht nicht mit einer normalen Diät. (Vergleich ist Training allein, nicht normale Diät; Schwerpunkt ist Leistung; Untersuchung von Erwachsenen von 18 bis 65 Jahren ü
+  - DAGEGEN: Meta-Analyse 2024 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Wenn Intervallfasten und Kalorienreduktion gleich viele Kalorien enthalten, ist Intervallfasten nicht besser als Kalorienreduktion.
+    Deutung der Autoren: Die Autoren schließen, dass IF eine wirksame Alternative zur Kalorienreduktion ist, aber nicht überlegen, wenn es um die Verbesserung der Gesundheit geht.
+    > IF may be an effective alternative to CR but is not superior to CR in enhancing human health.
+    https://doi.org/10.1016/j.numecd.2024.103805
+  - UNKLAR: Meta-Analyse 2025 – Intervallfasten (TRE) hat bei übergewichtigen Frauen Gewicht gesenkt, war aber nicht besser als eine normale kalorienreduzierte Diät. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Nur Frauen; Untergruppenergebnis: Vergleich mit Kalorienrestrikti
+  - UNKLAR: Meta-Analyse 2026 – Diese Übersichtsarbeit sammelt Studien zu Intervallfasten bei Übergewicht, zeigt im Abstract aber noch kein eindeutiges Ergebnis zum Gewichtsverlust. (Das Abstract bricht vor den Ergebnissen ab, daher ist das Hauptergebnis nicht ablesbar; Vergleich mit normaler Beratu
+  - UNKLAR: Meta-Analyse 2025 – Wer Intervallfasten oder Kalorienreduktion mit Sport kombiniert, nahm mehr ab als Menschen, die nur Sport machten. Es wurde aber kein Vergleich mit einer normalen Diät gemacht. (Der Vergleich ist Training allein, nicht normale Diät. Gleichzeitig nahm die fettfreie Mas
+  - UNKLAR: Systematisches Review 2025 – Intervallfasten hat laut dieser Übersichtsarbeit kurzfristig Vorteile beim Gewicht, bei Blutzucker und HbA1c, während die Dauerdiät langfristig besser abschneidet. (Traditionelles Review ohne klar beschriebene Methodik; nur Typ-2-Diabetiker; Autoren nennen be
+  - UNKLAR: RCT 2025 – Zeitfenster-Fasten und Kalorienreduktion führten zu mehr Gewichtsverlust als die Standardbetreuung, aber die Methoden unterschieden sich nicht im Gewichtsvergleich untereinander. (Untersuchte Entzündungsmarker, nicht direkt den Vergleich Fasten gegen normale Diät; Teilstichpro
+  - UNKLAR: RCT 2021 – Ein längeres Fastenfenster führte bei Abschließern zu etwas mehr Gewichtsverlust als ein kürzeres, aber nicht in der Gesamtauswertung. (Nur 8 Wochen; kleine Gruppe; Studie nicht für den Unterschied zwischen den Gruppen ausgelegt; Vergleich nicht gegen normale Diät; Auswertung 
 
 ## Dehnen vor dem Sport verhindert Verletzungen
-- 0 Studien sprechen dafür, 3 dagegen, 9 sind unklar oder passen nicht genau. · Volltext gelesen: 3 von 12 · Dauer 63 s
-- Lesehilfe: Bei 0 von 3 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAGEGEN: Meta-Analyse 2014 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Dehnen verhinderte in dieser großen Übersichtsarbeit keine Sportverletzungen, andere Übungen schon.
-    Deutung der Autoren: Die Autoren sehen konsistent günstige Schätzungen für alle Präventionsmaßnahmen außer Dehnen.
-    > Despite a few outlying studies, consistently favourable estimates were obtained for all injury prevention measures except for stretching.
+- 0 Studien sprechen dafür, 7 dagegen, 5 sind unklar oder passen nicht genau. · Volltext gelesen: 0 von 12 · Dauer 73 s
+- Lesehilfe: Bei 0 von 7 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAGEGEN: Meta-Analyse 2014 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Dehnen hat in dieser Auswertung keinen nachweisbaren Effekt auf die Verletzungsrate im Sport.
+    Deutung der Autoren: Die Autoren sehen bei Dehnen keinen Nutzen zur Verletzungsprävention; bei Kraft-, Propriozeptions- und kombinierten Programmen sehen sie eine Senkung des Verletzungsrisikos.
+    > Stratified exposure analyses proved no beneficial effect for stretching (RR 0.963 (0.846-1.095)), whereas studies with multiple exposures (RR 0.655 (0.520-0.826)), proprioception training (RR 0.550 (0.347-0.869)), and strength training (RR 0.315 (0.207-0.480)) showed a tendency towards increasing ef
     https://doi.org/10.1136/bjsports-2013-092538
-  - DAGEGEN: Systematisches Review 2020 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Wer vor Belastung statisch dehnte, verletzte sich in den Studien nicht seltener oder weniger als die Vergleichsgruppe ohne Dehnen; einen Schutzeffekt gab es nicht.
-    Deutung der Autoren: Die Autoren schließen, dass statisches Dehnen keinen günstigen Effekt hat. Die gesamte Evidenzbasis für Verletzungsprävention beim Militär bewerten sie als niedrig.
-    > Meta-analysis and Grading of Recommendations, Assessment, Development and Evaluations (GRADE) assessment could be performed for static stretching compared to no stretching (3532 participants), showing low quality of evidence indicating no favorable effect of stretching.
-    https://doi.org/10.1002/pmrj.12360
-  - DAGEGEN: Systematisches Review 2008 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Statisches Dehnen beim Aufwärmen senkt die Gesamtzahl der Verletzungen laut mehreren Studien nicht, nur bei Muskelverletzungen gibt es vorläufige Hinweise.
-    Deutung der Autoren: Die Autoren schließen aus den Studien, dass routinemäßiges statisches Dehnen die Gesamtverletzungsrate nicht senkt, und sehen nur vorläufige Hinweise auf eine Reduktion von Muskel-Sehnen-Verletzungen.
+  - DAGEGEN: Systematisches Review 2002 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Dehnen vor dem Sport verringert das Verletzungsrisiko kaum messbar.
+    Deutung der Autoren: Die Autoren schließen, dass Dehnen vor dem Sport keinen praktisch nützlichen Schutz vor Verletzungen bietet, betonen aber, dass die Allgemeingültigkeit dieses Befunds noch geprüft werden muss.
+    > Stretching before exercising does not seem to confer a practically useful reduction in the risk of injury, but the generality of this finding needs testing.
+    https://doi.org/10.1136/bmj.325.7362.468
+  - DAGEGEN: Systematisches Review 2008 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Statisches Dehnen beim Aufwärmen senkt die Gesamtzahl der Verletzungen laut Übersicht nicht.
+    Deutung der Autoren: Die Autoren sehen moderate bis starke Evidenz, dass routinemäßiges statisches Dehnen die Gesamtverletzungsrate nicht senkt. Es gibt nur vorläufige Hinweise, dass es Sehnen- und Bandverletzungen (muskulotendinöse Verletzungen) verringern könnte.
     > There is moderate to strong evidence that routine application of static stretching does not reduce overall injury rates.
     https://doi.org/10.1080/15438620802310784
-  - UNKLAR: Meta-Analyse 2023 – Dehnen erhöht die Beweglichkeit, aber eine Verringerung von Verletzungen durch Dehnen wird nicht gezeigt; die Verletzungsreduktion gelang mit exzentrischem Training. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Im Abstract wird für Dehnen kein 
-  - UNKLAR: Systematisches Review 2016 – Statisches und PNF-Dehnen hatte keinen klaren Effekt auf Verletzungen, und zum dynamischen Dehnen fehlen Daten. (Die Autoren nennen Studienlimitationen; die Empfehlung zu Muskelverletzungen stützt sich auf schwächere Hinweise als das Hauptergebnis, und Dehnen
-  - UNKLAR: Meta-Analyse 2024 – Die Studie untersucht Rehabilitation nach Knöchelbrüchen und hat nichts mit Dehnen vor Sport zu tun. (Thema ist Rehabilitation nach Fraktur, nicht Verletzungsprävention beim Sport; Dehnen wird nicht untersucht. Im Textauszug fehlt das Hauptergebnis.)
-  - UNKLAR: Meta-Analyse 2020 – Sport- und Gleichgewichtsprogramme senkten bei älteren Menschen die Zahl der Stürze. (Untersucht wird Training bei älteren Menschen und Sturzprävention, nicht Dehnen vor Sport und nicht Sportverletzungen. Die Studienqualität ist gemischt, vier Studien hatten ein hohes
-  - UNKLAR: Meta-Analyse 2023 – Bei akuten Muskelzerrungen helfen Kräftigungs- und Belastungsübungen; über Dehnen allein lässt sich laut dieser Studie nichts Sicheres sagen. (Untersucht wurde Behandlung akuter Verletzungen, nicht Verletzungsprävention vor dem Sport; Dehnen wurde nicht gesondert bewe
-  - UNKLAR: Meta-Analyse 2011 – Dehnen vor dem Training verringerte Muskelkater kaum, und das Ergebnis ist unsicher. (Outcome ist Muskelkater (DOMS), nicht Verletzung; meist kleine Studien mit hohem Verzerrungsrisiko.)
-  - UNKLAR: Systematisches Review 2026 – Aufwärmprogramme mit Kraft-, Balance- und Sprungübungen wurden mit weniger Verletzungen in Verbindung gebracht; zum reinen Dehnen gibt es kaum eigene Verletzungsdaten. (Dehnen wird nur als Bestandteil von Programmen untersucht, nicht isoliert. Die Evidenz ist
-  - UNKLAR: Systematisches Review 2015 – Zum Aufwärmen der oberen Körperhälfte gibt es keine Studien darüber, ob es Verletzungen verhindert. (Es geht um das Aufwärmen der oberen Körperhälfte und nicht um Dehnen allgemein; die Übersicht enthält keine Verletzungsdaten.)
-  - UNKLAR: Systematisches Review 2023 – Mehrteilige Schulterprogramme, die auch Dehnübungen enthalten, verringerten das Verletzungsrisiko; reines Dehnen wurde nicht getestet. (Dehnen ist nur ein Teil eines Mehrkomponentenprogramms. Die Evidenz ist überwiegend niedrig bis moderat, es geht nur um Sch
+  - DAGEGEN: Systematisches Review 2004 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Dehnen hing in dieser Übersichtsarbeit nicht erkennbar mit weniger Sportverletzungen zusammen.
+    Deutung der Autoren: Die Autoren finden nicht genug Belege, um Dehnen vor oder nach dem Sport zur Verletzungsvorbeugung zu empfehlen oder abzulehnen; sie fordern weitere randomisierte Studien.
+    > Stretching was not significantly associated with a reduction in total injuries (OR = 0.93, CI 0.78-1.11) and similar findings were seen in the subgroup analyses.
+    https://doi.org/10.1249/01.mss.0000117134.83018.f7
+  - DAGEGEN: Systematisches Review 2020 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Beim Militär hat statisches Dehnen im Vergleich zu keinem Dehnen das Verletzungsrisiko nicht spürbar gesenkt.
+    Deutung der Autoren: Die Evidenz zu Dehnen zeigt keinen günstigen Effekt; die Qualität der Evidenz ist gering.
+    > Meta-analysis and Grading of Recommendations, Assessment, Development and Evaluations (GRADE) assessment could be performed for static stretching compared to no stretching (3532 participants), showing low quality of evidence indicating no favorable effect of stretching.
+    https://doi.org/10.1002/pmrj.12360
+  - DAGEGEN: RCT 2015 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Statisches Dehnen nach dem Aufwärmen hat Fußballer in dieser Studie nicht vor Verletzungen geschützt.
+    Deutung der Autoren: Statisches Dehnen bietet nach dem dynamischen Aufwärmen keinen zusätzlichen Nutzen zur Verletzungsprävention bei dieser Population.
+    > There was no statistically significant difference in injuries between the 2 groups (P = .33).
+    https://doi.org/10.1123/jsr.2013-0114
+  - DAGEGEN: RCT 2000 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Dehnen vor dem Training hat in dieser großen Studie das Verletzungsrisiko nicht spürbar gesenkt.
+    Deutung der Autoren: Ein typisches Dehnprotokoll im Aufwärmen führt laut Autoren nicht zu klinisch bedeutsamer Verringerung des Verletzungsrisikos; Fitness scheint ein wichtiger Risikofaktor zu sein.
+    > There was no significant effect of preexercise stretching on all-injuries risk (hazard ratio [HR] = 0.95, 95% CI 0.77-1.18), soft-tissue injury risk (HR = 0.83, 95% CI 0.63-1.09), or bone injury risk (HR = 1.22, 95% CI 0.86-1.76).
+    https://doi.org/10.1097/00005768-200002000-00004
+  - UNKLAR: Systematisches Review 2012 – Die Studien zum Dehnen gegen Verletzungen sind von schlechter Qualität, deshalb lässt sich nichts Sicheres sagen. (Systematisches Review ohne eigene Datenauswertung; die Studien sind methodisch schwach und es gibt keine RCTs; Fokus nur auf Oberschenkelverletz
+  - UNKLAR: Meta-Analyse 2011 – Dehnen vor dem Sport verringert Muskelkater kaum, und Verletzungen wurden hier nicht untersucht. (Das Ergebnis betrifft Muskelkater (DOMS), nicht Verletzungen. Die meisten Studien waren klein (10 bis 30 Teilnehmer) und hatten ein moderates bis hohes Verzerrungsrisiko;
+  - UNKLAR: Meta-Analyse 2023 – Ob Dehnen bei akuten Oberschenkelverletzungen hilft, ist mit den vorhandenen Studien nicht zu beantworten. (Untersucht wurde Behandlung akuter Verletzungen, nicht Vorbeugung; Dehnen wurde nicht gepoolt ausgewertet.)
+  - UNKLAR: Meta-Analyse 2021 – Kräftigungs- und Koordinationsprogramme haben Muskelverletzungen an der Rückseite des Oberschenkels bei Fußballern verringert, Dehnen war nicht Teil der Programme. (Keine der eingeschlossenen Interventionen war Dehnen; Studienqualität im Mittel 23,6 von 34 Punkten; nu
+  - UNKLAR: Meta-Analyse 2020 – Älteren Menschen mit Bewegungsprogrammen stürzen seltener, aber es geht um Stürze und nicht um Sportverletzungen durch Dehnen. (Geht um allgemeines Bewegungstraining bei Älteren und Stürze, nicht um Dehnen vor Sport oder Sportverletzungen; gemischte Risikoqualität der
 
 ## Handystrahlung verursacht Hirntumore
-- 0 Studien sprechen dafür, 2 dagegen, 10 sind unklar oder passen nicht genau. · Volltext gelesen: 3 von 12 · Dauer 52 s
+- 0 Studien sprechen dafür, 2 dagegen, 10 sind unklar oder passen nicht genau. · Volltext gelesen: 2 von 12 · Dauer 30 s
 - Lesehilfe: Bei 0 von 2 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAGEGEN: Meta-Analyse 2012 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Die Auswertung vieler Studien fand kein erhöhtes Hirntumorrisiko durch Handynutzung.
-    Deutung der Autoren: Die Autoren ziehen aus dem Hill-Kriterien-Vergleich den Schluss, dass ein kausaler Zusammenhang zwischen Handynutzung und Krebs im Kopfbereich nicht gestützt wird.
+  - DAGEGEN: Meta-Analyse 2012 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Die Übersicht fand keinen signifikanten Anstieg von Hirntumoren oder anderen Kopftumoren durch Handynutzung und sah keine Hinweise auf einen Ursache-Wirkungs-Zusammenhang.
+    Deutung der Autoren: Die Autoren schreiben, dass die Hill-Kriterien keine kausale Beziehung zwischen Handynutzung und Krebs in den stark absorbierenden Kopfregionen stützen. Für Nutzung über 10 Jahre seien die Daten unzureichend.
     > Meta-analyses of the epidemiology studies showed no statistically significant increase in risk (defined as P < 0.05) for adult brain cancer or other head tumors from wireless phone use.
     https://doi.org/10.1002/bem.20716
-  - DAGEGEN: Systematisches Review 2024 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Große Übersichtsarbeit: Handynutzung war nicht mit mehr Gliomen, Meningeomen oder Akustikusneurinomen verbunden.
-    Deutung der Autoren: Die Auswertung der Beobachtungsstudien zeigt keine erhöhte Risikoassoziation; die Autoren bewerten die Evidenz mit GRADE, die Schlussfolgerung ist im vorliegenden Auszug nicht vollständig enthalten.
+  - DAGEGEN: Systematisches Review 2024 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Handynutzung ging in diesem großen Review nicht mit mehr Gliomen (Hirntumoren) einher.
+    Deutung der Autoren: Die Autoren berichten im Abstract keine Ursache-Wirkung-Deutung; sie bewerten die Evidenz nach GRADE, die Ergebnisse zu Gliomen und Meningeomen zeigen keinen Zusammenhang.
     > RF-EMF exposure from mobile phones (ever or regular use vs no or non-regular use) was not associated with an increased risk of glioma [meta-estimate of the relative risk (mRR) = 1.01, 95 % CI = 0.89-1.13), meningioma (mRR = 0.92, 95 % CI = 0.82-1.02), acoustic neuroma (mRR = 1.03, 95 % CI = 0.8
     https://doi.org/10.1016/j.envint.2024.108983
-  - UNKLAR: Meta-Analyse 2017 – Wer mindestens 10 Jahre lang Handy benutzt, hat ein etwas höheres Gliomrisiko; bei allen Nutzern zusammen zeigt sich aber kein Zusammenhang. (Nur Zusammenhang, keine Ursache. Nur Untergruppe der Langzeitnutzer zeigt Effekt, Gesamtergebnis nicht. Die Autoren nennen sch
-  - UNKLAR: Meta-Analyse 2016 – Die Auswertung zeigt bei der Nutzungsdauer nur einen Trend zu höherem Risiko, keinen eindeutigen Beweis; im Labor schädigte Strahlung Gliomzellen nicht deutlich. (Nur Trend, keine klare Effektgröße im Abstract genannt. Laborbefunde an Zelllinien sind nicht auf Mensche
-  - UNKLAR: Meta-Analyse 2024 – Die Studie fand bei manchen genaueren Nutzungsmaßen erhöhte Risikowerte für Gliome und andere Tumoren, bei Kohortenstudien aber keine eindeutigen Ergebnisse. (Beobachtungsstudien mit Fall-Kontroll-Design zeigen nur Zusammenhänge, keine Ursache; Erinnerungsfehler der T
-  - UNKLAR: Meta-Analyse 2020 – Die Studie fand insgesamt keinen Zusammenhang zwischen regelmäßigem Handygebrauch und Tumoren, aber widersprüchliche Ergebnisse je nach Forschergruppe und ein erhöhtes Risiko bei sehr langer Gesprächszeit. (Nur Zusammenhänge aus Fall-Kontroll-Studien, keine Ursache; s
-  - UNKLAR: Meta-Analyse 2017 – Menschen, die über 10 Jahre Handy nutzen, haben ein etwas höheres Risiko für Hirntumore; das gilt auch für die Seite, auf der sie telefonieren. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Nur Zusammenhang, keine nachgewiesene Ursache. Die Auto
-  - UNKLAR: Systematisches Review 2021 – Diese Veröffentlichung beschreibt nur den Plan für eine Untersuchung und enthält noch keine Ergebnisse. (Protokoll ohne Daten; kann die Behauptung weder stützen noch widerlegen.)
-  - UNKLAR: Systematisches Review 2017 – Insgesamt erhöhte Handynutzung das Hirntumorrisiko kaum, aber bei sehr langer Nutzung (10 Jahre oder mehr) zeigte sich ein erhöhtes Risiko. (Das Gesamtergebnis ist null; der Anstieg betrifft nur Langzeitnutzer (Untergruppe). Autoren nennen Abhängigkeit von de
-  - UNKLAR: Meta-Analyse 2022 – Die Studie fand, dass Handynutzer etwas häufiger Unfälle und Kopfschmerzen haben; bei Tumoren insgesamt war der Anstieg sehr gering, Hirntumore wurden nicht gesondert betrachtet. (Keine Hirntumore spezifisch untersucht, sondern Neoplasien allgemein; Assoziationen aus 
-  - UNKLAR: Systematisches Review 2025 – In Tierversuchen wurde Handystrahlung meist nicht mit Krebs in Verbindung gebracht, das Ergebnis für Hirntumoren ist im Text aber nicht vollständig zu sehen. (Tierstudien statt Menschen; das Hirntumor-Ergebnis fehlt im abgeschnittenen Abstract; Lymphom-Befund
-  - UNKLAR: Meta-Analyse 2009 – Insgesamt fand sich kein erhöhtes Tumorrisiko durch Handys, aber einzelne Untergruppen deuteten auf ein mögliches Risiko hin. (Untersucht wurden Tumoren allgemein, nicht gezielt Hirntumore. Die Autoren nennen die Verzerrung durch fehlende Verblindung und mögliche Schu
+  - UNKLAR: Meta-Analyse 2016 – Es gibt einen Trend zu höherem Hirntumorrisiko bei längerer und intensiverer Handynutzung, aber keine klare, gesicherte Aussage. (Nur Trend, kein gesicherter Effekt; Zusammenhang statt Ursache; Beobachtungszeit zu kurz; Untergruppen (Asien, Kinder) uneinheitlich.)
+  - UNKLAR: Meta-Analyse 2017 – Bei Handynutzung insgesamt fand sich kein Zusammenhang mit Gliomen, bei Nutzung über mindestens 10 Jahre dagegen ein erhöhtes Risiko. (Der Befund stammt aus einer Untergruppe (Langzeitnutzung). Die Autoren sehen die Evidenz als qualitativ schlecht und begrenzt an. Es 
+  - UNKLAR: Meta-Analyse 2024 – Bei normaler regelmäßiger Handynutzung fand sich kein erhöhtes Hirntumorrisiko, nur in einzelnen Untergruppen gab es erhöhte Werte. (Erhöhte Werte nur in Untergruppen und nur als Zusammenhang, keine Ursache nachgewiesen; Fall-Kontroll-Studien anfällig für Erinnerungsf
+  - UNKLAR: Meta-Analyse 2017 – Menschen, die mehr als 10 Jahre das Handy nutzen oder es meist auf einer Kopfseite halten, hatten etwas häufiger Hirntumore. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Nur Zusammenhang, keine Ursache belegt; Fall-Kontroll-Studien mit mögliche
+  - UNKLAR: Meta-Analyse 2016 – Insgesamt zeigte sich kein Zusammenhang, nur bei sehr langer Handynutzung (über 5 Jahre) gab es ein erhöhtes Gliom-Risiko. (Hauptergebnis neutral; der Effekt beruht auf einer Untergruppe mit langer Nutzung, nur 11 Studien aus 2001-2008, Zusammenhang statt Ursache.)
+  - UNKLAR: Meta-Analyse 2008 – Insgesamt kein erhöhtes Hirntumorrisiko durch Handys; nur bei über 10 Jahren Nutzung gibt es Hinweise auf mehr Risiko, die noch bestätigt werden müssen. (Nur Fall-Kontroll-Studien, Zusammenhang statt Ursache; das erhöhte Risiko beruht auf Langzeitnutzern (5 Studien) u
+  - UNKLAR: Meta-Analyse 2020 – Insgesamt zeigte sich kein Zusammenhang zwischen Handynutzung und Tumoren; einzelne Untergruppen ergaben gegensätzliche Ergebnisse. (Hauptergebnis (gepoolt) ist kein Effekt; die Behauptung stützt sich nur auf Untergruppen, eine davon mit schützender Richtung. Nur Zusa
+  - UNKLAR: Meta-Analyse 2022 – Handynutzung ging mit einem leicht erhöhten Krebsrisiko einher, dieses ist aber gering und nicht speziell auf Hirntumore bezogen. (Nur Zusammenhang, keine Ursache. Die Krebsassoziation ist gering und umfasst nicht gezielt Hirntumore. Schwerpunkt ist unsachgemäße Nutzu
+  - UNKLAR: Systematisches Review 2026 – In Tierstudien fanden sich bei den meisten Organen kaum Hinweise auf Krebs durch Handystrahlung; das Ergebnis zu Hirntumoren fehlt im Auszug. (Tiere statt Menschen. Es handelt sich um eine Korrektur (Corrigendum) mit abgeschnittenem Text, die Befunde zu Hirnt
+  - UNKLAR: Meta-Analyse 2009 – Insgesamt fand sich kein Zusammenhang zwischen Handynutzung und Tumoren. Bei langer Nutzung ab 10 Jahren gab es dagegen ein leicht erhöhtes Risiko. (Die Tumorarten sind nicht auf das Gehirn beschränkt, sondern umfassen gutartige und bösartige Tumore. Die Studien sind 
 
 ## Homöopathie wirkt besser als Placebo
-- 2 Studien sprechen dafür, 1 dagegen, 9 sind unklar oder passen nicht genau. · Volltext gelesen: 2 von 12 · Dauer 31 s
-- Lesehilfe: Bei 1 von 3 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAFÜR: Systematisches Review 2023 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Schlussfolgerung, Diskussion, Limitationen)) – Mehrere Übersichtsarbeiten finden, dass Homöopathie im Vergleich zu Placebo wirkt, wobei die Ergebnisse bei den besten Studien etwas schwächer ausfallen.
-    Deutung der Autoren: Die Autoren schließen, dass die Evidenz für einen positiven Effekt über Placebo hinaus besteht (Qualität hoch bei I-HOM, moderat bei ALL-HOM und NI-HOM) und dass es keine Unterstützung für die Nullhypothese gibt.
+- 2 Studien sprechen dafür, 3 dagegen, 7 sind unklar oder passen nicht genau. · Volltext gelesen: 3 von 12 · Dauer 59 s
+- Lesehilfe: Bei 1 von 5 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAFÜR: Systematisches Review 2023 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Schlussfolgerung, Diskussion, Limitationen)) – Mehrere Übersichtsarbeiten zeigen insgesamt, dass Homöopathie in den Studien besser wirkt als Placebo.
+    Deutung der Autoren: Die Autoren schließen, dass die Evidenz für positive Effekte der Homöopathie über Placebo hinaus moderat bis hoch ist und die Nullhypothese keine Unterstützung findet; sie betonen aber auch Einschränkungen wie Studienqualität und Abweichungen bei Sensitivitätsanalysen.
     > Effect estimates for all trials in each MA showed a significant positive effect of homoeopathy compared to placebo (5 of 5 MAs, no data in 1 MA).
     https://doi.org/10.1186/s13643-023-02313-2
-  - DAFÜR: Meta-Analyse 1997 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Homöopathie half nach Operationen etwas schneller, dass der Darm wieder arbeitet, als Placebo, aber nur bei niedrigen Potenzen.
-    Deutung der Autoren: Die Autoren sehen Hinweise, dass Homöopathie die Darmlähmung verkürzen kann, halten aber wegen mehrerer Einschränkungen kein endgültiges Urteil für möglich und fordern eine randomisierte Studie.
+  - DAFÜR: Meta-Analyse 1997 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – In dieser älteren Auswertung war Homöopathie nach Operationen gegenüber Placebo beim Wiederkommen der Darmtätigkeit im Schnitt etwas schneller, allerdings nur für niedrige Potenzen.
+    Deutung der Autoren: Die Autoren sehen Hinweise, dass Homöopathie die Dauer eines postoperativen Ileus verkürzen kann, halten aber mehrere Einschränkungen für ein endgültiges Urteil für ungenügend und fordern eine randomisierte kontrollierte Studie.
     > Meta-analyses indicated a statistically significant (p < 0.05) weighted mean difference (WMD) in favor of homeopathy (compared with placebo) on the time to first flatus.
     https://doi.org/10.1097/00004836-199712000-00016
-  - DAGEGEN: Meta-Analyse 2021 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Bei Kindern mit Atemwegsinfekten half Homöopathie in den methodisch besten Studien nicht, in schwächeren Studien schon.
-    Deutung der Autoren: Die Autoren schließen, dass die Wirksamkeit homöopathischer Mittel bei Atemwegsinfekten von Kindern in qualitativ hochwertigen Studien nicht belegt ist.
+  - DAGEGEN: Meta-Analyse 2021 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Bei Kindern mit Atemwegsinfekten half Homöopathie in den methodisch besten Studien nicht; positive Ergebnisse stammten aus schwächeren Studien.
+    Deutung der Autoren: Alle Studien mit niedrigem Verzerrungsrisiko zeigten keinen Nutzen; positive Effekte gab es nur in Studien mit unsicherem oder hohem Verzerrungsrisiko. Die Wirksamkeit wird in hochwertigeren Studien nicht gestützt.
     > All studies with low risk of bias showed no benefit from homeopathy; trials at uncertain and high risk of bias reported beneficial effects.
     https://doi.org/10.1016/j.acap.2020.07.016
-  - UNKLAR: Meta-Analyse 2026 – Bei Bluthochdruck senkte Homöopathie den Blutdruck in der Hauptanalyse etwas stärker als Placebo, aber dieses Ergebnis wurde bei strengeren Auswertungen schwächer und unsicher. (Hohe Heterogenität (I2 über 80 Prozent), hohes Verzerrungsrisiko in mehreren Studien, nur 
-  - UNKLAR: Meta-Analyse 2021 – Arnica nach Operationen war bei Placebo-Vergleichen nur etwas besser als Placebo, und dieser kleine Vorteil war statistisch nicht sicher. (Das Konfidenzintervall schließt null knapp ein (p = 0.059); der Effekt ist klein; nur ein einzelnes Mittel in einem Operationskon
-  - UNKLAR: Meta-Analyse 2018 – Die Studie zeigt, dass manche Medikamente beim Absetzen von Beruhigungsmitteln helfen könnten, aber nur mit schwachen Belegen. Homöopathie spielt keine Rolle. (Keine Homöopathie untersucht; hohes Verzerrungsrisiko in fast allen Studien; sehr geringe Qualität der Beleg
-  - UNKLAR: Meta-Analyse 2017 – Für Homöopathie bei ADHS-Kindern gibt es keinen belastbaren Nachweis, dass sie besser wirkt als andere Behandlungen oder Placebo. (Nur ADHS bei Kindern und Jugendlichen; Homöopathie war nur ein kleiner Teil der Studien; keine direkte Placebo-Gegenüberstellung für Homö
-  - UNKLAR: Meta-Analyse 2014 – Ein pflanzliches Präparat gegen Arthrose wirkte in wenigen Studien besser als Placebo, Homöopathie wurde aber nicht untersucht. (Homöopathie explizit ausgeschlossen; nur pflanzliche Mittel; kleine Teilgruppen; Ergebnisse für einzelnes Präparat.)
-  - UNKLAR: Meta-Analyse 2004 – Schmerzgel mit entzündungshemmenden Wirkstoffen wirkte bei chronischen Gelenk- und Muskelschmerzen besser als Scheinmedikament. (Untersucht wird keine Homöopathie, sondern topische NSAR. Die Aussage lässt sich nicht direkt auf Homöopathie übertragen.)
-  - UNKLAR: Systematisches Review 2022 – Ein Übersichtsreview hat 11 Studies mit Kindern mit Atemwegsinfekten gesammelt, aber im Abstract steht kein klares Gesamtergebnis zum Vergleich mit Placebo. (Das Abstract ist abgeschnitten, das Hauptergebnis ist im vorliegenden Text nicht enthalten. Die Autor
-  - UNKLAR: Systematisches Review 2020 – Die Autoren finden in Studien zu Harnwegserkrankungen keine ausreichende Qualität, um eine Wirkung der Homöopathie gegenüber Placebo sicher zu belegen. (Nur urologische Erkrankungen (vor allem gutartige Prostatavergrößerung und Nierensteine). Die randomisiert
-  - UNKLAR: Systematisches Review 2017 – Bei allergischer Rhinitis gibt es Hinweise auf kleine Vorteile gegenüber Placebo, die aber auf schwacher Studienlage beruhen und nicht sicher sind. (Nur allergische Rhinitis. Die meisten Studien hatten hohes Verzerrungsrisiko. Die Ergebnisse stammen aus Unter
+  - DAGEGEN: Systematisches Review 2002 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Homöopathie war in den ausgewerteten Übersichten bei keiner Erkrankung überzeugend besser als Placebo.
+    Deutung der Autoren: Die beste verfügbare klinische Evidenz rechtfertigt keine positiven Empfehlungen für den Einsatz von Homöopathie in der klinischen Praxis.
+    > In particular, there was no condition which responds convincingly better to homeopathic treatment than to placebo or other control interventions.
+    https://doi.org/10.1046/j.1365-2125.2002.01699.x
+  - DAGEGEN: Systematisches Review 1998 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Acht Studien zu Arnika fanden keinen Beleg, dass Arnika besser wirkt als Placebo.
+    Deutung der Autoren: Die Autoren sagen, die Studien sprechen insgesamt nicht dafür, dass homöopathisches Arnika wirksamer als Placebo ist, und die meisten Studien hatten schwere methodische Mängel.
+    > On balance, they do not suggest that homeopathic arnica is more efficacious than placebo.
+    https://doi.org/10.1001/archsurg.133.11.1187
+  - UNKLAR: Meta-Analyse 2026 – Homöopathie senkte den Blutdruck in der Hauptanalyse stärker als Placebo, bei den zuverlässigsten Studien war der Unterschied aber nicht eindeutig. (Die Ergebnisse hängen stark von der Auswahl der Studien ab. Die Evidenz ist laut GRADE niedrig. Die Studien betreffen n
+  - UNKLAR: Systematisches Review 2011 – Bei einigen Erkrankungen zeigte Homöopathie gegenüber Placebo einen Vorteil, bei Angst und Stress jedoch nicht, und die Ergebnisse sind insgesamt gemischt. (Der Vorteil betrifft nur Untergruppen (Fibromyalgie, chronisches Erschöpfungssyndrom). Bei Angst und S
+  - UNKLAR: Systematisches Review 2017 – Galphimia glauca und ein homöopathisches Nasenspray könnten die Symptome einer Allergie leicht verbessern, doch die Beweislage ist schwach. (Nur drei Studien mit einem einzigen Mittel (Galphimia glauca) gingen in die Meta-Analyse ein. 8 von 11 Studien hatten 
+  - UNKLAR: Meta-Analyse 2021 – Eine Meta-Analyse zu Arnika nach Operationen fand einen kleinen Vorteil gegenüber Placebo, der statistisch knapp nicht signifikant war. (Nur Arnika und nur Operationsfolgen; knapp nicht signifikant; hohe Heterogenität; nicht randomisierte Studien mit großem Effekt; Er
+  - UNKLAR: Meta-Analyse 2017 – Bei ADHS ließ sich für Homöopathie kein belastbarer Nutzen zeigen; sie wird nicht empfohlen. (Studie befasst sich mit ADHS, nicht mit Homöopathie als Hauptthema; Homöopathie wird nur als eine von vielen Gruppen betrachtet, Daten dazu sind nicht gesondert angegeben.)
+  - UNKLAR: Systematisches Review 2022 – Eine Übersicht über 11 Studien mit Kindern zu Atemwegsinfekten nennt vor allem Schwächen der Studien; ein eindeutiges Ergebnis zur Wirksamkeit geht aus dem Auszug nicht hervor. (Das Hauptergebnis ist im Abstract abgeschnitten; Studien mit Kindern, Atemwegsinf
+  - UNKLAR: RCT 2020 – Bei chronischer Nasennebenhöhlenentzündung besserten sich die Beschwerden unter Homöopathie etwas stärker als unter Placebo, der Unterschied war aber nicht signifikant. (Kleine Studie mit 62 Teilnehmern, nur vorläufig; Autoren sehen die Studie als nicht schlüssig an; ein einze
 - 🔎 Schlüsselstudie „Are the clinical effects of homoeopathy placebo effects“: von der Suche nicht gefunden
 
 ## Sonnencreme schützt vor Hautkrebs
-- 3 Studien sprechen dafür, 2 dagegen, 7 sind unklar oder passen nicht genau. · Volltext gelesen: 2 von 12 · Dauer 64 s
-- Lesehilfe: Bei 1 von 5 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAFÜR: RCT 2011 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Menschen, die täglich Sonnencreme nutzten, bekamen in den folgenden zehn Jahren seltener Melanome als die Vergleichsgruppe.
-    Deutung der Autoren: Die Autoren schließen, dass Melanome durch regelmäßige Sonnencreme-Anwendung bei Erwachsenen vermeidbar sein könnten; die Gesamtreduktion verfehlt knapp die statistische Signifikanz (P = .051).
-    > Ten years after trial cessation, 11 new primary melanomas had been identified in the daily sunscreen group, and 22 had been identified in the discretionary group, which represented a reduction of the observed rate in those randomly assigned to daily sunscreen use (hazard ratio [HR], 0.50; 95% CI, 0.
-    https://doi.org/10.1200/jco.2010.28.7078
-  - DAFÜR: Meta-Analyse 2022 (sonstiges, indirekt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen)) – Sonnencreme-Nutzer hatten seltener aktinische Keratosen, also Hautveränderungen, die als Vorstufe von Hautkrebs gelten.
-    Deutung der Autoren: Die Autoren sehen Sonnencreme als unabhängigen Schutzfaktor gegen aktinische Keratosen und verweisen auf eine dosisabhängige Wirkung in anderen Studien. Sie betonen aber das hohe Verzerrungsrisiko der Studien.
+- 2 Studien sprechen dafür, 2 dagegen, 8 sind unklar oder passen nicht genau. · Volltext gelesen: 2 von 12 · Dauer 55 s
+- Lesehilfe: Bei 1 von 4 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAFÜR: Meta-Analyse 2022 (sonstiges, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen)) – Menschen, die Sonnencreme benutzten, bekamen seltener aktinische Keratosen, eine Vorstufe von Hautkrebs.
+    Deutung der Autoren: Sonnenschutz wird als unabhängiger Schutzfaktor gegen Aktinische Keratosen genannt; die Autoren betonen aber hohe Verzerrungsrisiken und die Rolle von Beobachtungsstudien.
     > Moreover, sunscreen use (OR = 0.51, 95% CI: 0.34-0.77; P < 0.01) and history of atopy reduced the risk of AK.
     https://doi.org/10.4103/ijd.ijd_859_21
-  - DAFÜR: RCT 2003 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Wer täglich Sonnencreme nutzte, bekam in den folgenden Jahren weniger Sonnenkeratosen, also Vorstufen von Hautkrebs.
-    Deutung der Autoren: Die Autoren schließen, dass tägliche Sonnencreme die Entstehung von Sonnenkeratosen verzögert, und betonen, dass Sonnenkeratosen zu den stärksten Risikofaktoren für Hautkrebs zählen.
-    > Daily application of sunscreen retarded the rate of SK acquisition among adults in a subtropical environment, while a beta carotene supplementation of 30 mg/d had no influence on the occurrence of SKs.
-    https://doi.org/10.1001/archderm.139.4.451
-  - DAGEGEN: Meta-Analyse 2025 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Wer Sonnencreme benutzt, hat laut dieser Auswertung kein messbar geringeres Melanomrisiko als andere.
-    Deutung der Autoren: Die Autoren schließen daraus, dass ein Schutzeffekt von Sonnencreme gegen Melanom nicht nachgewiesen werden konnte. Sie betonen aber, dass die Ergebnisse wegen starker Heterogenität und Publikationsbias-Hinweisen vorsichtig zu interpretieren sind.
+  - DAFÜR: RCT 2011 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Wer täglich Sonnencreme nutzte, bekam in zehn Jahren seltener Melanome als die Vergleichsgruppe.
+    Deutung der Autoren: Die Autoren schließen, Melanome seien durch regelmäßige Sonnencreme-Anwendung möglicherweise vermeidbar.
+    > Ten years after trial cessation, 11 new primary melanomas had been identified in the daily sunscreen group, and 22 had been identified in the discretionary group, which represented a reduction of the observed rate in those randomly assigned to daily sunscreen use (hazard ratio [HR], 0.50; 95% CI, 0.
+    https://doi.org/10.1200/jco.2010.28.7078
+  - DAGEGEN: Meta-Analyse 2025 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Eine neuere Auswertung fand keinen Hinweis, dass Sonnencreme das Melanomrisiko senkt.
+    Deutung der Autoren: Ein Schutzeffekt von Sonnencreme gegen Melanom konnte nicht nachgewiesen werden; die Autoren mahnen zur Vorsicht wegen Heterogenität und Publikationsbias-Hinweisen.
     > No association was found between melanoma risk and sunscreen use.
     https://doi.org/10.21873/anticanres.17724
-  - DAGEGEN: Meta-Analyse 2018 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – Insgesamt zeigte sich kein messbarer Schutz vor Hautkrebs durch Sonnencreme, nur kein erhöhtes Risiko.
-    Deutung der Autoren: Die aktuelle Evidenz zeigt kein erhöhtes Risiko durch Sonnencreme, bestätigt aber den erwarteten Schutz vor Hautkrebs in der Allgemeinbevölkerung nicht.
+  - DAGEGEN: Meta-Analyse 2018 (beobachtend, direkt, nur Zusammenfassung (Abstract)) – In einer großen Übersichtsarbeit zeigte Sonnencreme keinen messbaren Schutz vor Hautkrebs.
+    Deutung der Autoren: Die Autoren sehen keine erhöhte Hautkrebsgefahr durch Sonnencreme, bestätigen aber auch nicht den erwarteten Schutz in der Allgemeinbevölkerung.
     > The overall meta-analysis did not show a significant association between skin cancer and sunscreen use (odds ratio (OR) = 1.08; 95% CI: 0.91-1.28, I2 = 89.4%).
     https://doi.org/10.1684/ejd.2018.3251
-  - UNKLAR: Meta-Analyse 2019 – Die einzige randomisierte Studie fand einen Schutz vor Melanom, die Beobachtungsstudien gemischte Ergebnisse. (Nur eine RCT, deren Konfidenzintervall die 1 einschließt (HR 0,49; 95%-KI 0,24-1,01); Beobachtungsstudien stark verzerrt und uneinheitlich; nur Melanom, nich
-  - UNKLAR: Meta-Analyse 2026 – Die Studie ist noch nicht abgeschlossen; bisher zeigen Einzelstudien eher positive Effekte von Schutzmaßnahmen auf das Verhalten, aber nicht auf Hautkrebs selbst. (Nur Protokoll bzw. laufende Auswertung ohne Endergebnis. Gemessen werden hauptsächlich Schutzverhalten (
-  - UNKLAR: Systematisches Review 2019 – Sonnencreme beeinflusst den Vitamin-D-Spiegel im Alltag kaum, das Review prüft aber nicht den Hautkrebsschutz. (Untersucht Vitamin D, nicht Hautkrebs; Laborstudien mit künstlichem UV-Licht; Feldstudien mit SPF etwa 16, keine Studien mit hohem LSF.)
-  - UNKLAR: Systematisches Review 2013 – Bei Kindern gibt es keinen Beleg, dass Sonnencreme vor Muttermalen schützt; viele Studien fanden sogar eher mehr Muttermale bei Eincremen. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Untersucht werden Muttermale (Nävi) bei Kindern, ni
-  - UNKLAR: RCT 2025 – Wer täglich Sonnencreme nutzt, hat im Jahresverlauf weniger Vitamin D im Blut als Menschen, die sie nur bei Bedarf nutzen. (Zielgröße ist Vitamin D, kein Hautkrebs. Offene Studie ohne Verblindung der Teilnehmer; Ergebnis betrifft Erwachsene in Australien.)
-  - UNKLAR: RCT 2010 – Ein vorbeugendes Pflegepaket, zu dem auch Sonnencreme gehörte, verringerte Hautnebenwirkungen durch Krebsmedikamente, aber nicht Hautkrebs selbst. (Sonnencreme war nur ein Bestandteil eines Gesamtpakets; gemessen wurden Nebenwirkungen einer Krebstherapie, kein Hautkrebs.)
-  - UNKLAR: RCT 2002 – Die Menschen cremten sich im Schnitt zu wenig ein, sodass der angegebene Schutz nicht erreicht wurde. (Die Studie misst Anwendungsgewohnheiten, nicht Hautkrebs; sie zeigt nur, dass der Schutz in der Praxis wohl geringer ausfällt.)
+  - UNKLAR: Meta-Analyse 2026 – Eine noch laufende Auswertung zu Schutzmaßnahmen bei Outdoor-Arbeitern; ein endgültiges Ergebnis gibt es noch nicht. (Noch keine Ergebnisse; Gruppe Outdoor-Arbeiter; Sonnenschutz allgemein, nicht nur Sonnencreme; Ergebnisse uneinheitlich.)
+  - UNKLAR: Meta-Analyse 2019 – Ob Sonnencreme vor schwarzem Hautkrebs (Melanom) schützt, ist laut dieser Auswertung nicht eindeutig geklärt; die Ergebnisse widersprechen sich. (Meist Beobachtungsstudien, nur eine RCT mit Schutzeffekt (HR 0,49, KI 0,24-1,01, nicht signifikant); starke Heterogenität;
+  - UNKLAR: Meta-Analyse 2022 – Blutdruckmittel Hydrochlorothiazid hängt mit mehr Hautkrebs zusammen; mit Sonnencreme hat die Studie nichts zu tun. (Untersucht Medikamente, nicht Sonnencreme; nur Zusammenhang, keine Ursache; Thiazide sind eine andere Ursache.)
+  - UNKLAR: Meta-Analyse 2022 – Diese Studie untersucht, wie viele Leute digitale Hautkrebs-Präventionsprogramme vorzeitig abbrechen, nicht ob Sonnenschutz wirkt. (Thema ist Studienabbruch bei digitalen Programmen, nicht Sonnencreme; Ergebnis nicht signifikant.)
+  - UNKLAR: Systematisches Review 2019 – Es gibt wenig Hinweise, dass Sonnencreme den Vitamin-D-Spiegel im Alltag senkt, aber das Review prüft Hautkrebs nicht direkt. (Das Review betrifft Vitamin D und nicht Hautkrebs. Die Autoren nennen fehlende Studien mit hohem Lichtschutzfaktor als Lücke.)
+  - UNKLAR: RCT 2002 – Die Leute trugen weniger als die Hälfte der nötigen Menge Sonnencreme auf, und die Studie misst keinen Hautkrebs. (Die Studie untersucht nur die Anwendung der Sonnencreme, nicht Hautkrebs. Ein Schutzeffekt wird nicht geprüft.)
+  - UNKLAR: RCT 1995 – Sonnencreme senkte den Vitamin-D-Spiegel nicht stärker als ein Placebo, und die Studie prüft keinen Hautkrebs. (Die Studie betrifft Vitamin D und nicht Hautkrebs. Teilnehmer hatten alle mindestens eine Hautschädigung (solare Keratose), und es gab nur einen Sommer.)
+  - UNKLAR: Kohortenstudie 2009 – Bei Organtransplantierten senkte regelmäßiges Eincremen die Zahl neuer Hautveränderungen und Plattenepithelkarzinome, Basalzellkarzinome weniger deutlich. (Nur immungeschwächte Organtransplantierte, also eine Untergruppe; einzelnes Zentrum; kleine Gruppe; Studie nic
 
 ## Meditation reduziert Angst
-- 6 Studien sprechen dafür, 0 dagegen, 6 sind unklar oder passen nicht genau. · Volltext gelesen: 6 von 12 · Dauer 60 s
-- Lesehilfe: Bei 3 von 6 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAFÜR: Meta-Analyse 2023 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Meditation per Handy-App senkte bei Studierenden die Angst im Vergleich zu Kontrollgruppen, aber nur leicht.
-    Deutung der Autoren: Die Autoren deuten dies als wirksame Verringerung von Angst durch mobile Meditation bei Studierenden; die Kontrollgruppenart beeinflusste das Ergebnis.
-    > Results of the primary outcome showed that the MMM groups were more effective than the control groups in decreasing stress (SMD -0.41, 95% CI -0.59 to -0.23; P<.001) and alleviating anxiety (SMD -0.29, 95% CI -0.50 to -0.09; P=.004).
-    https://doi.org/10.2196/39128
-  - DAFÜR: Meta-Analyse 2024 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Online-Achtsamkeitsmeditation hat bei Studierenden die Angst verringert.
-    Deutung der Autoren: Die Autoren schlussfolgern, dass internetbasierte Achtsamkeitsmeditation Depression und Angst bei Studierenden verbessern kann.
-    > Internet-based mindfulness meditation can help improve depression and anxiety of college students.
-    https://doi.org/10.12677/ap.2024.145361
-  - DAFÜR: Meta-Analyse 2019 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Achtsamkeitstraining am Arbeitsplatz hat in den Studien die Angst deutlich verringert.
-    Deutung der Autoren: Die Autoren deuten die Ergebnisse als vorteilhafte Effekte des Trainings auf Angst, Stress und Wohlbefinden, weisen aber auf Mängel in Studiendesign und Berichterstattung hin.
-    > Results indicate beneficial effects following training for mindfulness (g = 0.45, p < .001) and stress (g = 0.56, p < .001), anxiety (g = 0.62, p < .001) and psychological distress (g = 0.69, p < .001), and for well-being (g = 0.46, p = .002) and sleep (g = 0.26, p = .003).
-    https://doi.org/10.1037/ocp0000146
-  - DAFÜR: Meta-Analyse 2014 (experimentell, direkt, Abstract + Volltext (Limitationen, Ergebnisse, Diskussion)) – Achtsamkeitsprogramme verringerten Angst über 8 Wochen und 3 bis 6 Monate, der Effekt war klein.
-    Deutung der Autoren: Die Autoren ziehen den Schluss, dass Meditationsprogramme negative Dimensionen psychologischen Stresses um kleine bis moderate Beträge verringern können.
+- 5 Studien sprechen dafür, 0 dagegen, 7 sind unklar oder passen nicht genau. · Volltext gelesen: 5 von 12 · Dauer 60 s
+- Lesehilfe: Bei 2 von 5 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAFÜR: Meta-Analyse 2014 (experimentell, direkt, Abstract + Volltext (Limitationen, Ergebnisse, Diskussion)) – Achtsamkeitsprogramme verringerten Angst bei Erwachsenen mit klinischen Problemen etwas, gegenüber aktiven Kontrollen.
+    Deutung der Autoren: Die Autoren sehen kleine bis moderate Reduktionen negativer Dimensionen psychischen Stresses, darunter Angst; die Effekte sind klein.
     > Mindfulness meditation programs had moderate evidence of improved anxiety (effect size, 0.38 [95% CI, 0.12-0.64] at 8 weeks and 0.22 [0.02-0.43] at 3-6 months), depression (0.30 [0.00-0.59] at 8 weeks and 0.23 [0.05-0.42] at 3-6 months), and pain (0.33 [0.03- 0.62]) and low evidence of improved stre
     https://doi.org/10.1001/jamainternmed.2013.13018
-  - DAFÜR: Meta-Analyse 2025 (experimentell, indirekt, Abstract + Volltext (Ergebnisse, Schlussfolgerung, Diskussion, Limitationen)) – Achtsame Bewegungsprogramme wie Yoga oder Tai Chi senkten bei Studierenden die Angst im Vergleich zu Kontrollgruppen.
-    Deutung der Autoren: Die Autoren schließen, dass Achtsamkeitsbewegung Angst und Depression bei Studierenden reduziert; Evidenzqualität wird als moderat eingestuft.
-    > The meta-analysis indicated that mindful movement interventions significantly reduced anxiety (standardized mean difference (SMD) = -0.42, 95% confidence interval (CI) [-0.52 to -0.31], p < 0.0001, I 2 = 70%) and depression (Standardized Mean Difference (SMD) = -0.61, 95% CI [-1.01 to -0.20], p < 0.
-    https://doi.org/10.7717/peerj.19640
-  - DAFÜR: Meta-Analyse 2024 (experimentell, indirekt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Entspannungsübungen haben bei stillenden Eltern die Angst leicht gesenkt.
-    Deutung der Autoren: Die Autoren sehen eine leichte Reduktion von Stress und Angst bei mäßiger Sicherheit der Evidenz und empfehlen Entspannung für Stillende.
-    > Results of this systematic review and meta-analysis suggest that provision of relaxation was associated with an increase in human milk quantity and infant weight gain and a slight reduction in stress and anxiety.
-    https://doi.org/10.1001/jamapediatrics.2024.0814
-  - UNKLAR: Meta-Analyse 2019 – Bei Studierenden half Meditation, Yoga oder Achtsamkeit gegen Angst, aber der Effekt war gegen aktive Vergleichsgruppen klein und die Studien waren von schlechter Qualität. (Gemischte Intervention (Meditation, Yoga, Achtsamkeit), Studierende als Gruppe, schlechte Stud
-  - UNKLAR: Meta-Analyse 2025 – Eine Meta-Analyse fand nur einen kleinen Rückgang der psychischen Belastung durch Neurofeedback-Meditation, nicht spezifisch bei Angst. (Geht um Neurofeedback-Geräte, nicht um Meditation allein; Outcome ist psychische Belastung statt Angst; sehr kleiner Effekt; Autore
-  - UNKLAR: Meta-Analyse 2024 – Körper-Geist-Übungen haben bei Frauen in den Wechseljahren die Angst verringert. (Untergruppe (Frauen in Peri- und Postmenopause). Hauptsächlich Bewegungsübungen, nur eine Studie zu Achtsamkeit (MBSR). Hohe Heterogenität (I² = 84%). Die Studien sind randomisiert, aber
-  - UNKLAR: Meta-Analyse 2016 – Achtsamkeitsmeditation verringerte bei chronischen Schmerzpatienten leicht die Schmerzen; zur Angst macht die Studie keine Aussage. (Geprüft werden Schmerz, Depression und Lebensqualität, nicht Angst. Die Evidenz ist von niedriger Qualität, es gibt Heterogenität und m
-  - UNKLAR: Meta-Analyse 2022 – Achtsamkeitsprogramme senkten bei Krebspatienten die Angst deutlich, und die Wirkung blieb nach drei Monaten erhalten. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Nur Krebspatienten, Achtsamkeitsprogramme statt Meditation allgemein, überwiegen
-  - UNKLAR: Meta-Analyse 2018 – Kurze Achtsamkeitsübungen helfen gegen negative Gefühle nur wenig, und nach Korrektur für nicht veröffentlichte Studien kaum noch. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Kurze Trainings (bis 2 Wochen), Angst nur als Teil der negativen Aff
+  - DAFÜR: Meta-Analyse 2018 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Achtsamkeitsmeditation verringerte Angst kurz nach der Behandlung deutlich, langfristig ließ sich der Effekt aber nicht sicher belegen.
+    Deutung der Autoren: Die Autoren sehen einen mittleren bis großen unmittelbaren Effekt, der bei den Nachuntersuchungen nicht zuverlässig nachweisbar ist.
+    > Mindfulness meditation for treating anxiety is shown to be efficacious with a medium to large immediate effect (g = 0.60), but the effect is not reliably shown at follow-up assessments.
+    https://doi.org/10.3724/sp.j.1041.2018.00283
+  - DAFÜR: Meta-Analyse 2019 (sonstiges, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Bei Studierenden ging Angst nach Meditations- oder Verhaltenstherapieprogrammen im Mittel spürbar zurück.
+    Deutung der Autoren: Die Autoren sehen bei Studierenden einen moderaten positiven Effekt auf Angst und fordern mehr Forschung in frühem Alter.
+    > This obtained an average effect size of -0.41 for stress, -0.37 for anxiety, and -0.30 for depression.
+    https://doi.org/10.3390/ijerph16224394
+  - DAFÜR: Meta-Analyse 2023 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Meditation per App hat bei Studierenden die Angst im Vergleich zu Kontrollgruppen messbar verringert.
+    Deutung der Autoren: Die Autoren sehen bei Stress und Angst einen Vorteil der mobilen Achtsamkeitsmeditation gegenüber Kontrollgruppen; bei Depression zeigte sich kein Unterschied.
+    > Results of the primary outcome showed that the MMM groups were more effective than the control groups in decreasing stress (SMD -0.41, 95% CI -0.59 to -0.23; P<.001) and alleviating anxiety (SMD -0.29, 95% CI -0.50 to -0.09; P=.004).
+    https://doi.org/10.2196/39128
+  - DAFÜR: Meta-Analyse 2020 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Achtsamkeitsmeditation senkte bei Pflegestudierenden die Angst deutlich, verglichen mit Kontrollgruppen.
+    Deutung der Autoren: Die Autoren schließen, dass Meditation Angst und Stress bei Pflegestudierenden wirksam senken kann.
+    > Meta-analysis showed that, comparing with the control group, MM could significantly improve anxiety (SMD = −0.45, 95% CI −0.73 to −0.17, P = 0.001) and stress (SMD = −0.69, 95% CI −0.97 to −0.40, P < 0.001).
+    https://doi.org/10.2478/fon-2020-0001
+  - UNKLAR: Meta-Analyse 2019 – Bei Studierenden verringerte Meditation die Angst moderat, doch gegen aktive Vergleichsgruppen blieb davon wenig übrig. (Studien meist von schlechter Qualität mit hohem Verzerrungsrisiko; Untergruppe Studierende; Effekt gegen aktive Kontrolle kaum vorhanden; Nicht-Med
+  - UNKLAR: Meta-Analyse 2017 – Bei Menschen mit posttraumatischer Belastungsstörung war die Verbesserung der Angst nicht statistisch gesichert. (Angst war nur Nebenergebnis; Population sind PTSD-Patienten; wenige Studien, niedrige bis mittlere Evidenzqualität, kurze Nachbeobachtung.)
+  - UNKLAR: Meta-Analyse 2018 – Meditation half bei Kopfschmerzen, gemessen an Schmerzstärke und Häufigkeit, nicht direkt bei Angst. (Ergebnisse betreffen Kopfschmerzen, nicht Angst; Sensitivitätsanalyse deutet auf mögliche Überschätzung; Evidenz laut Autoren begrenzt.)
+  - UNKLAR: Meta-Analyse 2018 – Kurze Achtsamkeitstrainings verringerten negative Gefühle wie Angst nur geringfügig, und bei Berücksichtigung von Publikationsbias blieb kaum ein Effekt. (Angst ist nur ein Teil der negativen Affektivität; nach Korrektur für Publikationsbias g = .04; viele Teilnehmer 
+  - UNKLAR: Meta-Analyse 2025 – Achtsamkeit hat die Wahrnehmung des eigenen Körpers laut Selbstauskunft leicht bis mittel verbessert. (Angst wurde nicht als Ergebnis untersucht; Befunde zu Belastung sind nur Zusammenhänge mit wenigen Studien. Überwiegend Selbstberichte, keine direkte Messung von Ang
+  - UNKLAR: Meta-Analyse 2014 – Achtsamkeit half bei Lebensstil- und Krankheitsthemen teilweise und kurzfristig, am stärksten bei Ernährung und Gewicht. (Nur teilweise Evidenz; Angst wird im gegebenen Text nicht gesondert als Hauptergebnis berichtet. Kurzfristige Effekte, viele verschiedene Outcomes
+  - UNKLAR: Meta-Analyse 2004 – MBSR verbesserte allgemein das Wohlbefinden mit einem mittleren Effekt, Angst wurde nicht gesondert als Ergebnis ausgewertet. (Angst nicht als eigenes Ergebnis; eingeschlossen waren auch unkontrollierte Studien; nur 20 Berichte; allgemeines Wohlbefinden statt Angst.)
 
 ## Omega-3-Kapseln senken das Herzinfarktrisiko
-- 8 Studien sprechen dafür, 1 dagegen, 3 sind unklar oder passen nicht genau. · Volltext gelesen: 3 von 12 · Dauer 72 s
-- Lesehilfe: Bei 3 von 9 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
-  - DAFÜR: Meta-Analyse 2021 (experimentell, direkt, nur Zusammenfassung (Abstract)) – In einer großen Auswertung von 38 Studien traten bei Omega-3-Einnahme weniger nicht tödliche Herzinfarkte auf als ohne.
-    Deutung der Autoren: Die Autoren deuten die Ergebnisse so, dass Omega-3-Fettsäuren die kardiovaskulären Ergebnisse verbessern, wobei die Risikosenkung mit reinem EPA stärker ausfällt als mit EPA+DHA.
-    > In 149,051 participants, omega-3 FA was associated with reducing cardiovascular mortality (RR, 0.93 [0.88-0.98]; p = 0.01), non-fatal myocardial infarction (MI) (RR, 0.87 [0.81-0.93]; p = 0.0001), coronary heart disease events (CHD) (RR, 0.91 [0.87-0.96]; p = 0.0002), major adverse cardiovascular ev
-    https://doi.org/10.1016/j.eclinm.2021.100997
-  - DAFÜR: Meta-Analyse 2024 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Insgesamt hatten Menschen, die Omega-3 nahmen, seltener Herzinfarkte als Menschen in den Kontrollgruppen.
-    Deutung der Autoren: Die Autoren schließen, dass Omega-3-Ergänzung das Risiko kardiovaskulärer Ereignisse und Revaskularisationen senkt, unabhängig von einer Statintherapie, und dass EPA allein den größeren Nutzen bringt.
-    > Overall, compared with controls, omega-3 supplementation reduced the risk of revascularization [0.90, 95% confidence interval (CI) 0.84-0.98; P = 0.001; P-heterogeneity = 0.0002; I2 = 68%], MI (0.89, 95% CI 0.81-0.98; P = 0.02; P-heterogeneity = 0.06; I2 = 41%), and cardiovascular death (0.92, 95% C
-    https://doi.org/10.1093/eurjpc/zwae184
-  - DAFÜR: Meta-Analyse 2024 (experimentell, direkt, nur Zusammenfassung (Abstract)) – In dieser Übersichtsarbeit ging die Rate von Herzinfarkten unter Omega-3 um etwa 10 Prozent zurück.
-    Deutung der Autoren: Die Autoren sehen moderate Evidenz für einen Nutzen, der vor allem bei Menschen ohne Herz-Kreislauf-Erkrankung und mit EPA-Ethylester auftritt. Bei Vorhofflimmern sehen sie ein erhöhtes Risiko; die Evidenz bleibe insgesamt begrenzt.
-    > The incidence of major cardiovascular events (RR 0.95, 95%CI 0.91 to 0.99, P = 0.026), myocardial infarction (RR 0.90, 95%CI 0.83 to 0.98; P = 0.021), and cardiovascular death (RR 0.94, 95%CI 0.88 to 0.99; P = 0.028) was reduced in the omega-3 fatty acid group compared with the control group.
-    https://doi.org/10.1007/s10557-022-07379-z
-  - DAFÜR: Meta-Analyse 2022 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – In dieser Meta-Analyse sank das Herzinfarkt-Risiko unter Omega-3 um etwa 14 Prozent.
-    Deutung der Autoren: Die Autoren schließen, dass Omega-3-Ergänzung das Risiko für MACE, kardiovaskulären Tod und Herzinfarkt senkt, und sehen einen Nutzen auch für Primär- und Sekundärprävention. Die Dosis von 0,8 bis 1,2 g wird als am wirksamsten beschrieben.
-    > Omega-3 FA supplementation reduced the risk of MACE (RR; 0.95; CI: 0.91-0.99; p for heterogeneity 0.27; I 2 = 20%; p = 0.03), cardiovascular death (RR; 0.94; CI: 0.89-0.99; p for heterogeneity 0.21; I 2 = 25%; p = 0.02), and MI (RR; 0.86; CI: 0.79-0.93; p for heterogeneity 0.28; I 2 = 19%; p < 0.01)
-    https://doi.org/10.3389/fnut.2022.809311
-  - DAFÜR: Meta-Analyse 2019 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Omega-3 aus Meeresfischöl senkte in dieser Auswertung vieler Studien das Herzinfarktrisiko leicht.
-    Deutung der Autoren: Die Autoren schließen, dass Omega-3-Supplemente das Risiko für Herzinfarkt, KHK-Tod und CVD-Tod senken, auch nach Ausschluss von REDUCE-IT.
+- 3 Studien sprechen dafür, 7 dagegen, 2 sind unklar oder passen nicht genau. · Volltext gelesen: 6 von 12 · Dauer 50 s
+- Lesehilfe: Bei 5 von 10 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAFÜR: Meta-Analyse 2019 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Marines Omega-3 senkte in dieser Auswertung von 13 Studien das Herzinfarktrisiko leicht, auch wenn man die größte Studie weglässt.
+    Deutung der Autoren: Die Autoren deuten dies als Hinweis, dass marines Omega-3 Herzinfarkte, Herztod und kardiovaskuläre Todesfälle senkt; der Effekt sei bei höheren Dosen eventuell stärker, weitere große Studien seien nötig.
     > Marine omega-3 supplementation lowers risk for myocardial infarction, CHD death, total CHD, CVD death, and total CVD, even after exclusion of REDUCE-IT.
     https://doi.org/10.1161/jaha.119.013543
-  - DAFÜR: Meta-Analyse 2022 (experimentell, direkt, Abstract + Volltext (Schlussfolgerung, Limitationen)) – Eine Übersicht mit eigener großer Auswertung findet, dass Omega-3 tödliche und sonstige Herzinfarkte senkt.
-    Deutung der Autoren: Die Autoren deuten die Ergebnisse als Nachweis für eine Senkung kardiovaskulärer Ereignisse, besonders bei Herzinfarkten. Sie räumen aber ein, dass die Forschungslage kontrovers ist.
-    > We have published the largest meta-analysis to date demonstrating significant effects on several CVD outcomes, especially fatal myocardial infarctions (MIs) and total MIs.
-    https://doi.org/10.3390/nu14235146
-  - DAFÜR: Meta-Analyse 2021 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Omega-3 war in dieser Metaanalyse mit weniger Herzinfarkten verbunden, der Effekt ist aber eher klein und dosisabhängig.
-    Deutung der Autoren: Die Autoren bezeichnen EPA/DHA als wirksame Strategie zur Prävention kardiovaskulärer Erkrankungen und vermuten, dass die Schutzwirkung mit der Dosis zunimmt.
-    > Supplementation was associated with reduced risk of MI (relative risk [RR], 0.87; 95% CI, 0.80 to 0.96), high certainty number needed to treat (NNT) of 272; CHD events (RR, 0.90; 95% CI, 0.84 to 0.97), high certainty NNT of 192; fatal MI (RR, 0.65; 95% CI, 0.46 to 0.91]), moderate certainty NNT = 12
-    https://doi.org/10.1016/j.mayocp.2020.08.034
-  - DAFÜR: Meta-Analyse 2020 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Omega-3 war in dieser Analyse mit weniger Herzinfarkten verbunden, aber nur bei Menschen mit früheren Herz-Kreislauf-Ereignissen und höheren Dosen.
-    Deutung der Autoren: Die Autoren sehen eine pharmakologische Verbesserung der kardiovaskulären Ergebnisse, wobei der größte Nutzen bei Patienten in der Sekundärprävention, bei Dosen über 1 g pro Tag und bei alleiniger EPA-Gabe besteht.
-    > Supplementation of n-3 PUFA was associated with a significant risk reduction of cardiac mortality (OR 0.91 [95 % CI, 0.85-0.98]), MACE (OR 0.90 [95 % CI, 0.82-0.99]), and MI (OR 0.83 [95 % CI, 0.71-0.98]).
-    https://doi.org/10.1016/j.phrs.2020.105060
-  - DAGEGEN: Meta-Analyse 2018 (experimentell, direkt, nur Zusammenfassung (Abstract)) – In dieser Meta-Analyse ergab Omega-3 keinen messbaren Schutz vor nicht-tödlichen Herzinfarkten.
-    Deutung der Autoren: Die Autoren berichten keine signifikanten Assoziationen für Herzinfarkt und KHK-Ereignisse, auch nicht in den Subgruppen; sie sehen keinen klaren Schutzeffekt.
+  - DAFÜR: Meta-Analyse 2022 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Omega-3-Präparate verringerten in dieser Metaanalyse das Herzinfarktrisiko deutlich, die Gesamtsterblichkeit aber nicht.
+    Deutung der Autoren: Die Autoren sehen eine positive Wirkung von Omega-3 auf MACE, kardiovaskulären Tod und Herzinfarkt und halten sie für unabhängig vom Stadium der KHK präventiv wirksam.
+    > Omega-3 FA supplementation reduced the risk of MACE (RR; 0.95; CI: 0.91-0.99; p for heterogeneity 0.27; I 2 = 20%; p = 0.03), cardiovascular death (RR; 0.94; CI: 0.89-0.99; p for heterogeneity 0.21; I 2 = 25%; p = 0.02), and MI (RR; 0.86; CI: 0.79-0.93; p for heterogeneity 0.28; I 2 = 19%; p < 0.01)
+    https://doi.org/10.3389/fnut.2022.809311
+  - DAFÜR: Systematisches Review 2009 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Omega-3-Ergänzung senkte in dieser Metaanalyse Herz-Kreislauf-Todesfälle und nicht tödliche Herzereignisse leicht.
+    Deutung der Autoren: Die Autoren empfehlen Omega-3-Ergänzung in der Sekundärprävention; der Nutzen zeigte sich vor allem bei Hochrisikopatienten für die Sterblichkeit, bei Patienten mit moderatem Risiko (nur Sekundärprävention) für nicht tödliche Ereignisse.
+    > Dietary supplementation with omega-3 fatty acids significantly reduced the risk of cardiovascular deaths (odds ratio [OR]: 0.87, 95% confidence interval [CI]: 0.79-0.95, p = 0.002), sudden cardiac death (OR: 0.87, 95% CI: 0.76-0.99, p = 0.04), all-cause mortality (OR: 0.92, 95% CI: 0.85-0.99, p = 0.
+    https://doi.org/10.1002/clc.20604
+  - DAGEGEN: Meta-Analyse 2012 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Über 20 Studien hinweg senkte Omega-3 das Herzinfarktrisiko nicht eindeutig.
+    Deutung der Autoren: Die Autoren folgern, Omega-3-Supplementation sei nicht mit einem geringeren Risiko für Tod, kardialen Tod, plötzlichen Tod, Herzinfarkt oder Schlaganfall verbunden.
+    > CONCLUSION: Overall, omega-3 PUFA supplementation was not associated with a lower risk of all-cause mortality, cardiac death, sudden death, myocardial infarction, or stroke based on relative and absolute measures of association.
+    https://doi.org/10.1001/2012.jama.11374
+  - DAGEGEN: Meta-Analyse 2012 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Bei Menschen mit früherer Herzerkrankung verhinderte Omega-3 weitere Herzereignisse, einschließlich Herzinfarkt, nicht.
+    Deutung der Autoren: Die Autoren sehen nur unzureichende Evidenz für einen sekundärpräventiven Effekt gegen kardiovaskuläre Ereignisse insgesamt.
+    > Supplementation with omega-3 fatty acids did not reduce the risk of overall cardiovascular events (relative risk, 0.99; 95% CI, 0.89-1.09), all-cause mortality, sudden cardiac death, myocardial infarction, congestive heart failure, or transient ischemic attack and stroke.
+    https://doi.org/10.1001/archinternmed.2012.262
+  - DAGEGEN: Meta-Analyse 2018 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Omega-3-Kapseln verringerten in dieser Sammelauswertung das Risiko für Herzinfarkt und Herztod nicht messbar.
+    Deutung der Autoren: Die Autoren berichten, dass die Omega-3-Gabe weder bei KHK-Ereignissen noch bei großen Gefäßereignissen einen signifikanten Effekt hatte, auch nicht in Untergruppen.
     > Randomization to omega-3 fatty acid supplementation (eicosapentaenoic acid dose range, 226-1800 mg/d) had no significant associations with coronary heart disease death (rate ratio [RR], 0.93; 99% CI, 0.83-1.03; P = .05), nonfatal myocardial infarction (RR, 0.97; 99% CI, 0.87-1.08; P = .43) or any co
     https://doi.org/10.1001/jamacardio.2017.5205
-  - UNKLAR: Meta-Analyse 2025 – Bei Menschen mit früherem Herzinfarkt, die Statine nehmen, verringerten Omega-3-Präparate insgesamt das Risiko für einen erneuten Herzinfarkt nicht eindeutig. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Die signifikante Reduktion zeigte sich n
-  - UNKLAR: Meta-Analyse 2022 – Omega-3 zeigte bei Herzinfarkten einen Trend nach unten, der aber nicht eindeutig belegt ist. (Die Richtung spricht für die Behauptung, der Effekt ist aber nicht signifikant. Die Autoren betonen, dass Omega-3 das Herzinfarktrisiko nicht signifikant beeinflusst.)
-  - UNKLAR: Meta-Analyse 2021 – Niedrige Omega-3-Dosen zeigten keinen Nutzen; für höhere Dosen gibt es nur schwache Hinweise, Herzinfarkt war nicht klar reduziert. (Nur Studien mit mindestens einem Jahr Dauer; Ergebnisse für höhere Dosen beruhen auf wenigen Studien und sind schwach; Herzinfarkt ist 
+  - DAGEGEN: Meta-Analyse 2012 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Über 63.000 Teilnehmer hinweg senkte Omega-3 kardiovaskuläre Ereignisse insgesamt nicht; nur Gefäßtode waren seltener.
+    Deutung der Autoren: Die Autoren sagen, Omega-3 könne vor Gefäßerkrankungen schützen, die Evidenz sei aber nicht eindeutig und der Nutzen sei vermutlich deutlich kleiner als bisher angenommen.
+    > There was no overall effect of ω-3 FA on composite cardiovascular events (relative risk [RR]=0.96; 95% confidence interval [CI], 0.90-1.03; P=0.24) or on total mortality (RR=0.95; 95% CI, 0.86-1.04; P=0.28).
+    https://doi.org/10.1161/circoutcomes.112.966168
+  - DAGEGEN: Meta-Analyse 2022 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen)) – Omega-3 zeigte bei Herzinfarkt keinen statistisch sicheren Schutzeffekt, der Trend ging aber in Richtung Schutz.
+    Deutung der Autoren: Die Autoren schreiben, Omega-3 habe keinen signifikanten Effekt auf Herzinfarkt, Gesamtsterblichkeit und Schlaganfall; nur MACE und kardialer Tod seien signifikant gesenkt.
+    > However, no significant differences was noted between omega-3 fatty acid and the control for the risks of all-cause mortality (RR, 0.97; 95% CI, 0.92-1.03; P = .301), myocardial infarction (RR, 0.90; 95% CI, 0.80-1.01; P = .077), and stroke (RR, 1.02; 95% CI, 0.94-1.11; P = .694).
+    https://doi.org/10.1097/md.0000000000029556
+  - DAGEGEN: Meta-Analyse 2014 (experimentell, indirekt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Bei Menschen mit Gefäßerkrankung der Beine gab es keinen klaren Schutz vor Herz-Kreislauf-Ereignissen durch Omega-3.
+    Deutung der Autoren: Die Autoren sehen keinen Schutzeffekt und schreiben, es gebe unzureichende Evidenz für einen Nutzen; die Studien seien von unklarem oder hohem Bias-Risiko.
+    > There was no evidence of a protective association of omega-3 PUFA supplementation against major adverse cardiac events (pooled risk ratio 0.73, 95% CI 0.22 to 2.41, I2 75%, 2 trials, 288 individuals) or other serious clinical outcomes.
+    https://doi.org/10.1186/1471-2261-14-70
+  - DAGEGEN: Meta-Analyse 2019 (experimentell, indirekt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Bei Menschen, die schon einen Herzinfarkt hatten, brachte Omega-3 nach dieser Übersicht wahrscheinlich keinen Vorteil.
+    Deutung der Autoren: Die Autoren schließen, dass Omega-3 bei Patienten nach einem Herzinfarkt wahrscheinlich keinen Nutzen für wichtige Patientenergebnisse bringt.
+    > Omega 3 fatty acid supplementation probably yields no benefit to patient important outcomes for individuals with previous AMI.
+    https://doi.org/10.1186/s12872-019-1086-3
+  - UNKLAR: Meta-Analyse 2025 – Bei Menschen mit früherem Herzinfarkt und Statinen gab es insgesamt keinen klaren Unterschied bei Herzereignissen; nur reines EPA zeigte in einer Untergruppe einen Vorteil. (Hauptergebnis ist negativ (kein signifikanter Effekt auf Herzinfarkt-Rückfall). Der positive B
+  - UNKLAR: Meta-Analyse 2026 – Bei Dialysepatienten war Fischöl mit weniger Herzinfarkten verbunden, die Datenlage ist aber klein. (Nur Dialysepatienten, also eine Untergruppe; nur sehr wenige RCTs, sonst Beobachtungsstudien mit Confounding-Risiko; unterschiedliche Endpunktdefinitionen; Autoren for
+
+## Honig lindert Husten bei Kindern
+- 3 Studien sprechen dafür, 0 dagegen, 9 sind unklar oder passen nicht genau. · Volltext gelesen: 3 von 12 · Dauer 72 s
+- Lesehilfe: Bei 0 von 3 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAFÜR: Meta-Analyse 2016 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Die Autoren meinen, dass Honig bei Kinderhusten wahrscheinlich Husten lindert, den Schlaf verbessert und keine Nebenwirkungen hat.
+    Deutung der Autoren: Die Autoren sehen wahrscheinlich eine Verringerung von Schweregrad und Häufigkeit des Hustens sowie bessere Schlafqualität und keine Nebenwirkungen.
+    > We concluded the use of honey probably decreases the severity and frequency of cough, improves the quality of parent's and patient's sleep, and does not have side effects.
+    https://doi.org/10.5867/medwave.2016.6454
+  - DAFÜR: Systematisches Review 2019 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Honig half Kindern mit akutem Husten laut sechs Studien besser als gar keine Behandlung und war mindestens so gut wie Hustenmittel aus der Apotheke.
+    Deutung der Autoren: Die Autoren sehen Honig als möglichen sicheren Alternativ-Therapieansatz bei Kindern, halten aber weitere objektive Forschung für nötig.
+    > It was shown that honey was more efficacious than no treatment and at least as efficacious as OTC cough medications.
+    https://doi.org/10.7363/080205
+  - DAFÜR: RCT 2007 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Honig linderte nachts den Husten von Kindern besser als gar keine Behandlung.
+    Deutung der Autoren: Die Autoren schließen, dass Honig für Husten und Schlafprobleme bei Kindern mit Atemwegsinfekt eine bevorzugte Behandlung sein könnte.
+    > In paired comparisons, honey was significantly superior to no treatment for cough frequency and the combined score, but DM was not better than no treatment for any outcome.
+    https://doi.org/10.1001/archpedi.161.12.1140
+  - UNKLAR: Meta-Analyse 2018 – Honig half Kindern mit akutem Husten laut dieser Übersichtsarbeit eher als keine Behandlung und eher als Placebo, war aber nicht besser als Dextromethorphan. (Zitat nicht wörtlich im Text gefunden. Die Autoren schreiben nur von möglicherweise besserer Wirkung; die Stu
+  - UNKLAR: Meta-Analyse 2026 – Honig wirkte in der Hauptauswertung gegen Hustenmittel meist nicht besser, nur der Schlaf der Kinder profitierte; die spätere Zusatzanalyse mit Honigvorteil gilt nur als Hypothese. (Die Hauptauswertung zeigt bei der Hustenhäufigkeit keinen signifikanten Unterschied zu
+  - UNKLAR: Systematisches Review 2023 – Eine Übersichtsarbeit mit 10 Studien an Kindern deutet darauf hin, dass Honig Husten etwas besser lindern könnte als Placebo, die Belege sind aber schwach und widersprüchlich. (Niedrige bis sehr niedrige Evidenzqualität; keine Meta-Analyse möglich; nur zwei S
+  - UNKLAR: Systematisches Review 2009 – Die Übersichtsarbeit fand keine passenden Studien, die Honig bei Kindern mit chronischem Husten geprüft haben, also gibt es dazu keine Beweise. (Keine Studie eingeschlossen; die Frage bleibt offen. Die Autoren warnen zudem, dass Honig bei Kleinkindern unter 1
+  - UNKLAR: RCT 2016 – Honig allein und Honig mit Ananas-Extrakt wirkten bei Reizhusten ähnlich, die Studie fand dabei keine signifikanten Unterschiede. (Kein Nachweis eines Effekts von Honig allein gegenüber einer echten Kontrollgruppe; Honig dient hier als Placebo; kurze Beobachtung von 30 Minuten
+  - UNKLAR: Meta-Analyse 2014 – Die Übersichtsarbeit prüft rezeptfreie Hustenmittel bei Kindern und Erwachsenen, nicht Honig, und findet dafür wenig klare Belege. (Keine Untersuchung von Honig; Ergebnisse betreffen Hustenmittel wie Antitussiva, Expektorantien und Antihistaminika; Studien sind hetero
+  - UNKLAR: Meta-Analyse 2021 – Honig linderte in 14 Studien Symptome von Atemwegsinfekten besser als übliche Behandlung, aber gegen Placebo gab es keinen klaren Vorteil. (Untersucht Atemwegsinfekte allgemein, nicht gezielt Kinder. Der Vergleich mit Placebo (nur zwei Studien) war nicht eindeutig. Da
+  - UNKLAR: Systematisches Review 2021 – Die Leitlinie für Kinderärzte nennt Honig als eine mögliche Behandlung bei akutem Husten, ohne eigene Wirksamkeitsprüfung für Honig. (Keine eigene Studie zur Wirkung von Honig; Empfehlung beruht auf einer Übersicht und einem Algorithmus, nicht auf einer Prüfu
+  - UNKLAR: RCT 2017 – Ein Hustensaft mit Honig und anderen Stoffen half Kindern schneller als ein anderer Hustensaft. (Kein Honig-allein-Vergleich; Mehrkomponentenpräparat; Vergleich mit Carbocystein, nicht mit Placebo; einzelne Klinik-Setting-Studie.)
+
+## Probiotika verhindern Durchfall durch Antibiotika bei Kindern
+- 7 Studien sprechen dafür, 2 dagegen, 3 sind unklar oder passen nicht genau. · Volltext gelesen: 2 von 12 · Dauer 89 s
+- Lesehilfe: Bei 2 von 9 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAFÜR: Meta-Analyse 2019 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – In einer großen Übersichtsarbeit bekamen Kinder mit Probiotika seltener Antibiotika-Durchfall als Kinder ohne sie.
+    Deutung der Autoren: Die Autoren werten dies als präzisen Nutzen der Probiotika, berichten aber, dass die Ergebnisse auf einer Complete-Case-Analyse beruhen und die Evidenz nach GRADE als moderat eingestuft wird.
+    > Complete case (patients who did not complete the studies were not included in the analysis) results from 33 trials reporting on the incidence of diarrhea show a precise benefit from probiotics compared to active, placebo or no treatment control.
+    https://doi.org/10.1002/14651858.cd004827.pub5
+  - DAFÜR: Meta-Analyse 2016 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Eine Expertengruppe empfiehlt bestimmte Probiotika-Stämme zur Vorbeugung, wenn Kinder ein erhöhtes Risiko für Antibiotika-Durchfall haben.
+    Deutung der Autoren: Die Arbeitsgruppe stützt die Empfehlung auf mindestens zwei randomisierte Studien pro Präparat; für andere Stämme oder Kombinationen reiche die Evidenz noch nicht.
+    > If the use of probiotics for preventing AAD is considered because of the existence of risk factors such as class of antibiotic(s), duration of antibiotic treatment, age, need for hospitalization, comorbidities, or previous episodes of AAD diarrhea, the WG recommends using Lactobacillus rhamnosus GG 
+    https://doi.org/10.1097/mpg.0000000000001081
+  - DAFÜR: Meta-Analyse 2026 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Insgesamt hatten Menschen mit Probiotika seltener Antibiotika-Durchfall, und bei Kindern war der Schutz ähnlich groß wie bei Erwachsenen.
+    Deutung der Autoren: Die Autoren halten die Evidenz wegen niedriger Qualität der Übersichtsarbeiten und starker Überlappung der Studien für wenig verlässlich; die Ergebnisse sind mit einem möglichen Nutzen einiger Produkte vereinbar, aber nicht eindeutig übertragbar und lassen keine Aussage zu einzelnen Produkten zu.
+    > In the pooled analysis, probiotics were associated with a lower risk of AAD (RR 0.54, 95% CI 0.48-0.61; OR 0.37, 95% CI 0.31-0.46).
+    https://doi.org/10.3389/fnut.2026.1994645
+  - DAFÜR: Systematisches Review 2023 (sonstiges, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – Laut diesem Überblick wirken Probiotika bei Kindern gegen Antibiotika-Durchfall, wobei hohe Dosen offenbar besser wirken, aber die zugrunde liegenden Studien sind von schwacher Qualität.
+    Deutung der Autoren: Die Autoren sehen die Evidenz als Beleg für eine Wirksamkeit, mahnen aber wegen methodischer und berichtsbezogener Mängel zur Vorsicht und halten weitere Verbesserungen für nötig.
+    > Current evidence shows that probiotics effectively prevent and treat AAD in children, and the effect of probiotics on pediatric AAD may be a potential dose-response effect.
+    https://doi.org/10.3389/fphar.2023.1153070
+  - DAFÜR: RCT 2024 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Bei kleinen Kindern unter drei Jahren trat nach Antibiotika seltener Durchfall auf, wenn sie Saccharomyces boulardii oder Bifidobacterium bekamen.
+    Deutung der Autoren: Die Autoren deuten ihre Ergebnisse als vorbeugende Wirkung der beiden Probiotika bei Kleinkindern unter drei Jahren.
+    > The incidence rate of AAD in both the Saccharomyces boulardii group and the Bifidobacterium group was lower than that in the control group (P<0.017).
+    https://doi.org/10.7499/j.issn.1008-8830.2401129
+  - DAFÜR: Meta-Analyse 2012 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Probiotika verringerten bei Erwachsenen und Kindern unter Antibiotika das Risiko für einen Clostridium-difficile-Durchfall um etwa zwei Drittel.
+    Deutung der Autoren: Die Autoren sehen moderat gute Evidenz für eine starke Reduktion von CDAD ohne relevante Zunahme klinisch bedeutsamer Nebenwirkungen.
+    > Probiotics reduced the incidence of CDAD by 66% (pooled relative risk, 0.34 [95% CI, 0.24 to 0.49]; I(2) = 0%).
+    https://doi.org/10.7326/0003-4819-157-12-201212180-00563
+  - DAFÜR: Meta-Analyse 2017 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Bei ambulanten Patienten bekamen mit Probiotika deutlich weniger Menschen Antibiotika-Durchfall als ohne.
+    Deutung der Autoren: Die Autoren deuten dies als Hinweis, dass Probiotika bei ambulanten Patienten nützlich sein könnten und sicher erscheinen, bewerten die Qualität der Studien aber nur als moderat.
+    > The pooled results found that AAD was present in 8.0% of the probiotic group compared to 17.7% in the control group (RR 0.49, 95% CI 0.36 to 0.66; I² = 58%), and the species-specific results were similar regarding the probiotic strains L. rhamnosus GG and S. boulardii.
+    https://doi.org/10.3390/antibiotics6040021
+  - DAGEGEN: Meta-Analyse 2006 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Wenn man alle Kinder einbezieht, die mit Probiotika behandelt werden sollten, verschwindet der Schutzeffekt gegen Antibiotika-Durchfall.
+    Deutung der Autoren: Die Autoren schließen, dass die möglichen Schutzeffekte der Probiotika der Intention-to-Treat-Analyse nicht standhalten und weitere Studien mit weniger Ausfällen nötig sind, bevor eine Routineanwendung empfohlen wird.
+    > In contrast, results from intention-to-treat analysis were nonsignificant overall (RR 1.01, 95% CI 0.64-1.61).
+    https://doi.org/10.1503/cmaj.051603
+  - DAGEGEN: RCT 2022 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Bei Kindern verhinderte dieses Probiotikum den Antibiotika-Durchfall nicht; nur Durchfall allgemein kam seltener vor.
+    Deutung der Autoren: Die Autoren schreiben, das Probiotikum habe das Risiko von AAD nach der strengsten Definition nicht gesenkt; nur der allgemeine Durchfall war reduziert.
+    > Compared with placebo (n = 155), the probiotic (n = 158) had no effect on risk of AAD (relative risk [RR], 0.81; 95% CI, 0.49-1.33).
+    https://doi.org/10.1001/jamapediatrics.2022.1973
+  - UNKLAR: Meta-Analyse 2023 – Nur ein bestimmter Probiotika-Stamm (L. rhamnosus) zeigte einen Schutz vor Antibiotika-Durchfall bei Kindern, andere Stämme und Kombinationen nicht. (Das Ergebnis gilt nur für die Untergruppe L. rhamnosus; die Gesamtaussage für Probiotika insgesamt ist nicht belegt. D
+  - UNKLAR: Meta-Analyse 2025 – Die Übersicht untersucht, ob Probiotika eine speziell durch Clostridioides difficile verursachte Diarrhö verhindern, nennt aber im Auszug kein Ergebnis dazu. (Geprüft wird CDAD (C.-difficile-Diarrhö), nicht die allgemeine Antibiotika-Diarrhö. Das Hauptergebnis fehlt i
+  - UNKLAR: Meta-Analyse 2017 – Die Studie untersucht, ob Probiotika Durchfall durch Clostridium difficile verhindern, und sieht sie als mögliche Vorbeugung, ohne dass das Endergebnis im Abstract steht. (Betrifft C.-difficile-Durchfall, nicht allgemein Antibiotika-Durchfall; das Hauptergebnis fehlt 
+
+## Melatonin hilft gegen Jetlag
+- 3 Studien sprechen dafür, 3 dagegen, 6 sind unklar oder passen nicht genau. · Volltext gelesen: 2 von 12 · Dauer 28 s
+- Lesehilfe: Bei 2 von 6 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAFÜR: Meta-Analyse 2021 (sonstiges, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Melatonin half in einer Auswertung kleiner Studien, Jetlag-Gefühl nach Flügen zu verringern, aber die Qualität ist schwach.
+    Deutung der Autoren: Die Autoren sehen einen Nutzen von Melatonin bei Jetlag, betonen aber, dass die Studien klein, von schlechter Qualität und überwiegend mit hohem Verzerrungsrisiko behaftet sind; deshalb könne keine Empfehlung gegeben werden.
+    > Meta-analysis (random effects model) indicated melatonin reduced self-reported jetlag following eastbound (n = 5) and westbound (n = 4) flights: standard mean difference -0.76 (95% CI = -1.06 to -0.45, I2 0%, p < 0.00001) and -0.66 (95% CI = -1.07 to -0.26, I2 45%, p = 0.001), respectively.
+    https://doi.org/10.3390/nu13030961
+  - DAFÜR: Systematisches Review 2024 (sonstiges, direkt, Abstract + Volltext (Schlussfolgerung)) – Ein Übersichtsartikel meint, Melatonin verringert Jetlag-Beschwerden, nennt aber keine eigene neue Messung.
+    Deutung der Autoren: Die Autoren deuten Melatonin als wirksam bei der Neuausrichtung des zirkadianen Rhythmus und zur Verringerung der Jetlag-Schwere, empfehlen aber einen personalisierten, integrativen Ansatz und fordern Langzeitstudien.
+    > Among various interventions, melatonin supplementation and personalized light therapy are effective in realigning circadian rhythms and reducing jet lag severity.
+    https://doi.org/10.7759/cureus.71316
+  - DAFÜR: Sonstige Studie 2004 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Melatonin verbesserte bei Jetlag den Schlaf, Koffein half gegen Tagesmüdigkeit.
+    Deutung der Autoren: Die Autoren schreiben Melatonin positive Wirkungen auf den Schlaf bei Jetlag zu, Koffein dagegen auf die Tagesmüdigkeit.
+    > In conclusion, both drugs have positive effects on some jet lag symptoms after an eastbound flight: SRC on daytime sleepiness, and Mlt on sleep.
+    https://doi.org/10.1152/japplphysiol.00940.2002
+  - DAGEGEN: Meta-Analyse 2006 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Diese ältere Auswertung fand keinen Beleg, dass Melatonin das Einschlafen bei Jetlag oder Schlafmangel verbessert, wohl aber, dass es kurzfristig sicher ist.
+    Deutung der Autoren: Die Autoren schließen, dass es keinen Beleg gibt, dass Melatonin bei Jetlag und Schichtarbeitsstörungen wirksam ist; Melatonin gilt bei kurzer Anwendung als sicher.
+    > CONCLUSIONS: There is no evidence that melatonin is effective in treating secondary sleep disorders or sleep disorders accompanying sleep restriction, such as jet lag and shiftwork disorder.
+    https://doi.org/10.1136/bmj.38731.532766.f6
+  - DAGEGEN: RCT 1999 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Melatonin half in dieser Studie nicht besser gegen Jetlag als Placebo.
+    Deutung der Autoren: Die Autoren sehen keinen Gruppenunterschied und halten weitere Studien zur Vorbeugung mit Melatonin für nötig.
+    > However, there were no significant group differences or group-by-time interactions.
+    https://doi.org/10.1176/ajp.156.9.1392
+  - DAGEGEN: Sonstige Studie 2000 (sonstiges, direkt, nur Zusammenfassung (Abstract)) – Melatonin half den Probanden nach dem Flug nicht besser als Placebo.
+    Deutung der Autoren: Die Autoren berichten keinen Vorteil von Melatonin gegenüber Placebo; die Anpassung des Tagesrhythmus war bei beiden Gruppen ähnlich und teilweise.
+    > Subjects taking melatonin showed no significant differences from the placebo group in perceived irritability, concentration, meal satisfaction, ease in getting to sleep and staying asleep, frequency of bowel motion and consistency of the faeces.
+    https://doi.org/10.1080/001401300750003934
+  - UNKLAR: Systematisches Review 2020 – Für Jetlag bei Sportlern gibt es nur schwache Belege, welche Mittel helfen, auch Melatonin. (Nur Athleten-Studien mit niedriger Qualität; Melatonin wird nicht gesondert bewertet; kein Nachweis einer Wirkung.)
+  - UNKLAR: Meta-Analyse 2019 – Melatonin um eine Operation herum verringerte bei älteren Patienten das Delirrisiko. Das betrifft nicht Jetlag. (Anderes Anwendungsgebiet (postoperatives Delir, nicht Jetlag); Ergebnis mit hoher Heterogenität; optimale Dosierung offen.)
+  - UNKLAR: RCT 1999 – Frauen, die Melatonin bekamen, fühlten sich bei einer simulierten Zeitzonenreise weniger gestresst. (Kleine Studie mit gesunden Frauen; Zielgröße ist Stress, nicht Jetlag; simulierte statt echter Reise; Hinweise auf Prolaktin sind schwer zu deuten.)
+  - UNKLAR: RCT 2022 – Ein verwandter Wirkstoff, Tasimelteon, verbesserte den Schlaf nach Langstreckenflügen. (Geprüft wurde Tasimelteon, nicht Melatonin selbst; die Teilnehmerzahl ist im Text nicht genannt.)
+  - UNKLAR: RCT 2001 – Melatonin verhinderte bei einer Gruppe einen Leistungsabfall der Handkraft am Morgen nach dem Flug, Koffein wirkte besser. (Gemessen wurde körperliche Leistung, nicht Jetlag-Symptome; nur eine kleine Gruppe und die Autoren nennen die Ergebnisse vorläufig.)
+  - UNKLAR: RCT 2019 – Nachtmenschen konnten ihren Schlafrhythmus ohne Medikamente um rund zwei Stunden nach vorne verschieben. (Untersucht wurde kein Melatonin als Mittel gegen Jetlag, sondern Verhaltensmaßnahmen bei Nachtmenschen im Alltag; Melatonin wird nur als Messgröße genannt.)
+- 🔎 Schlüsselstudie „Melatonin for the prevention and treatment of jet lag“: aussortiert: Sekundärquelle – ersetzt durch zitierte Originalstudien
+
+## Antioxidantien-Pillen verlängern das Leben
+- 0 Studien sprechen dafür, 6 dagegen, 6 sind unklar oder passen nicht genau. · Volltext gelesen: 2 von 12 · Dauer 74 s
+- Lesehilfe: Bei 2 von 6 eingeordneten Studien wurde auch der Volltext gelesen, bei den übrigen nur die Zusammenfassung.
+  - DAGEGEN: Meta-Analyse 2013 (experimentell, direkt, Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)) – In hohen Dosen erhöhten Beta-Carotin und Vitamin E die Sterblichkeit, was gegen eine lebensverlängernde Wirkung spricht.
+    Deutung der Autoren: Die Autoren sehen Hinweise auf erhöhte Sterblichkeit durch Beta-Carotin und Vitamin E über der RDA, lehnen eine Empfehlung der Supplemente für gut ernährte Menschen ab und halten schädliche Effekte in niedrigen Dosen nicht für ausgeschlossen.
+    > Beta-carotene and vitamin E used singly or in combination with other antioxidants significantly increased mortality when administered in doses above the RDA.
+    https://doi.org/10.1371/journal.pone.0074558
+  - DAGEGEN: Meta-Analyse 2007 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Antioxidantien-Präparate erhöhten in den methodisch sauberen Studien die Sterblichkeit leicht.
+    Deutung der Autoren: Die Autoren schließen, dass Beta-Carotin, Vitamin A und Vitamin E die Sterblichkeit erhöhen können und die möglichen Rollen von Vitamin C und Selen weiter untersucht werden müssen.
+    > In 47 low-bias trials with 180 938 participants, the antioxidant supplements significantly increased mortality (RR, 1.05; 95% CI, 1.02-1.08).
+    https://doi.org/10.1001/jama.297.8.842
+  - DAGEGEN: Meta-Analyse 2004 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Antioxidantien-Pillen haben das Sterberisiko in hochwertigen Studien eher leicht erhöht statt gesenkt.
+    Deutung der Autoren: Die Autoren finden keinen Beleg, dass Antioxidantien Magen-Darm-Krebs verhindern; stattdessen scheinen sie die Gesamtsterblichkeit zu erhöhen. Selen wird als möglicherweise wirksam eingestuft, bedarf aber weiterer Studien.
+    > On the contrary, they seem to increase overall mortality.
+    https://doi.org/10.1016/s0140-6736(04)17138-9
+  - DAGEGEN: RCT 2006 (experimentell, direkt, nur Zusammenfassung (Abstract)) – Hochdosierte Antioxidantien erhöhten bei Krebspatienten die Sterblichkeit, statt das Leben zu verlängern.
+    Deutung der Autoren: Die Autoren schließen, dass hochdosiertes Vitamin E schädlich sein könnte und bestätigen frühere Berichte.
+    > All-cause mortality was significantly increased in the supplement arm: hazard ratio: 1.38, 95% confidence interval 1.03-1.85.
+    https://doi.org/10.1002/ijc.22042
+  - DAGEGEN: Meta-Analyse 2013 (experimentell, indirekt, Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)) – Vitamin- und Antioxidantien-Präparate verhinderten in dieser Auswertung keine Herz-Kreislauf-Ereignisse.
+    Deutung der Autoren: Die Autoren finden keinerlei Belege, dass Vitamin- und Antioxidantien-Präparate Herz-Kreislauf-Erkrankungen verhindern, und die scheinbaren Vorteile verschwanden in methodisch guten Studien.
+    > There is no evidence to support the use of vitamin and antioxidant supplements for prevention of cardiovascular diseases.
+    https://doi.org/10.1136/bmj.f10
+  - DAGEGEN: Meta-Analyse 2008 (experimentell, indirekt, nur Zusammenfassung (Abstract)) – Antioxidantien-Präparate schützten nicht vor Magen-Darm-Krebs und scheinen eher die Gesamtsterblichkeit leicht zu erhöhen.
+    Deutung der Autoren: Die Autoren fanden keinen Nachweis einer Krebsvorbeugung und vermuten eher eine erhöhte Gesamtsterblichkeit.
+    > On the contrary, they seem to increase overall mortality.
+    https://doi.org/10.1111/j.1365-2036.2008.03785.x
+  - UNKLAR: Meta-Analyse 2010 – Antioxidantien hatten keinen messbaren Einfluss auf Prostatakrebs, weder auf Auftreten noch auf Tod durch diesen Krebs. (Betrifft nur Prostatakrebs als Endpunkt, nicht die Gesamtsterblichkeit; wenige Studien mit teils sehr breiten Konfidenzintervallen.)
+  - UNKLAR: Meta-Analyse 2010 – Die meisten Studien zu Antioxidantien-Präparaten zeigten bei ihrem eigentlichen Ziel keinen Effekt; Lebensdauer wurde dabei nicht gemessen. (Lebensdauer war nicht das Hauptergebnis der Studien; es handelt sich um eine Neubewertung bereits vorhandener Daten, nicht um e
+  - UNKLAR: Meta-Analyse 2024 – Bei Sepsispatienten verlängerte keine Nahrungsergänzung das Leben, außer Magnesium und Vitamin C bei Kurzzeitsterblichkeit mit niedriger Evidenz. (Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen. Nur Sepsispatienten; gemischte Supplemente, Antioxida
+  - UNKLAR: Systematisches Review 2023 – Antioxidantien-Vitamine verringerten bei Augenerkrankung AMD das Fortschreiten zur späten Form, Lebensdauer wurde nicht untersucht. (Zielgröße ist Augenerkrankung, nicht Lebensdauer; Untergruppe Augenkranke; nur Zusammenhang aus Übersichtsarbeit.)
+  - UNKLAR: RCT 2001 – Antioxidantien allein änderten das Fortschreiten der Augenerkrankung kaum, nur zusammen mit Zink gab es einen signifikanten Effekt. (Endpunkt ist Sehvermögen bzw. Augenerkrankung, nicht Lebensdauer; Effekt nur bei Kombination mit Zink signifikant; Text im Auszug abgeschnitten.
+  - UNKLAR: RCT 2008 – Diese Vitamine verringerten bei Frauen weder das Krebsrisiko noch die Krebssterblichkeit. (Nur Frauen, Endpunkt Krebs statt Gesamtlebensdauer; Gesamtsterblichkeit wird im Auszug nicht berichtet.)
+- 🔎 Schlüsselstudie „Antioxidant supplements for prevention of mortality“: aussortiert: nicht unter den 12 aussagekräftigsten Treffern
 
