@@ -33,6 +33,11 @@ class Quality(unittest.TestCase):
         self.assertEqual(study_type(study(pub_types=["article"], title="Caffeine in mice")), "Tier-/Laborstudie")
         self.assertEqual(study_type(study(pub_types=["Review"], title="Caffeine and sleep")), "Narratives Review")
 
+    def test_cochrane_is_systematic_review(self):
+        old_cochrane = study(pub_types=["Journal Article", "Review"], title="Melatonin for the prevention and treatment of jet lag",
+                             journal="The Cochrane database of systematic reviews", doi="10.1002/14651858.cd001520")
+        self.assertEqual(study_type(old_cochrane), "Systematisches Review")
+
     def test_rejections(self):
         self.assertFalse(is_acceptable(study(doi=None))[0])
         self.assertFalse(is_acceptable(study(retracted=True))[0])

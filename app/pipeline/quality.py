@@ -37,10 +37,13 @@ def _blocklist() -> set[str]:
 def study_type(s: dict) -> str:
     pt = " ".join(s.get("pub_types") or []).lower()
     title = (s.get("title") or "").lower()
+    journal = (s.get("journal") or "").lower()
+    doi = (s.get("doi") or "").lower()
     text = f"{pt} {title}"
     if "meta-analysis" in text or "meta analysis" in text:
         return "Meta-Analyse"
-    if "systematic review" in text:
+    # Cochrane-Reviews sind immer systematische Übersichtsarbeiten – ältere Einträge sind in PubMed aber nur als „Review“ markiert
+    if "systematic review" in text or "cochrane database" in journal or doi.startswith("10.1002/14651858"):
         return "Systematisches Review"
     if "randomized controlled trial" in pt or re.search(r"\brandomi[sz]ed\b.*\btrial\b", title):
         return "RCT"
