@@ -43,6 +43,7 @@ def count_and_increment(device: str) -> int:
     """Zählt Checks pro Gerät und Tag (für das Gratis-Limit). Gibt den neuen Stand zurück."""
     day = time.strftime("%Y-%m-%d")
     with _conn() as c:
+        c.execute("DELETE FROM usage WHERE day < ?", (day,))  # Datensparsamkeit: nur den heutigen Zähler behalten
         c.execute("INSERT OR IGNORE INTO usage VALUES (?,?,0)", (device, day))
         c.execute("UPDATE usage SET n=n+1 WHERE device=? AND day=?", (device, day))
         return c.execute("SELECT n FROM usage WHERE device=? AND day=?", (device, day)).fetchone()[0]
