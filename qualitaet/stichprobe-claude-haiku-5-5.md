@@ -4,43 +4,43 @@
 1. Steht das Zitat wirklich in der Studie (Zusammenfassung oder Volltext)?
 2. Spricht die Studie wirklich für bzw. gegen die Aussage, so wie die App es zeigt?
 
-## 1. Impfungen verursachen Autismus
-- App sagt: **spricht dagegen**
-- Studie: Environmental risk factors for autism: an evidence-based review of systematic reviews and meta-analyses. (2017) – https://doi.org/10.1186/s13229-017-0121-4
-- Zitat: „Current evidence suggests that several environmental factors including vaccination, maternal smoking, thimerosal exposure, and most likely assisted reproductive technologies are unrelated to risk of ASD.“
-- Gelesen: Abstract + Volltext (Ergebnisse, Limitationen, Schlussfolgerung)
-- [ ] Zitat steht in der Studie
-- [ ] Einordnung stimmt
-
-## 2. Meditation reduziert Angst
+## 1. Homöopathie wirkt besser als Placebo
 - App sagt: **spricht dafür**
-- Studie: A systematic review and meta-analysis of workplace mindfulness training randomized controlled trials. (2019) – https://doi.org/10.1037/ocp0000146
-- Zitat: „Results indicate beneficial effects following training for mindfulness (g = 0.45, p < .001) and stress (g = 0.56, p < .001), anxiety (g = 0.62, p < .001) and psychological distress (g = 0.69, p < .001), and for well-being (g = 0.46, p = .002) and sleep (g = 0.26, p = .003).“
+- Studie: Homeopathy for postoperative ileus? A meta-analysis. (1997) – https://doi.org/10.1097/00004836-199712000-00016
+- Zitat: „Meta-analyses indicated a statistically significant (p < 0.05) weighted mean difference (WMD) in favor of homeopathy (compared with placebo) on the time to first flatus.“
 - Gelesen: nur Zusammenfassung (Abstract)
 - [ ] Zitat steht in der Studie
 - [ ] Einordnung stimmt
 
-## 3. Sonnencreme schützt vor Hautkrebs
+## 2. Kreatin schadet den Nieren gesunder Menschen
+- App sagt: **spricht dagegen**
+- Studie: Creatine supplementation improves performance, but is it safe? Double-blind placebo-controlled study. (2020) – https://doi.org/10.23736/s0022-4707.20.10437-7
+- Zitat: „No modification of red blood cells parameters, white blood cells profile, blood lipid profile, metabolic and urine markers, hepatic and renal function were observed in the supplemented group.“
+- Gelesen: nur Zusammenfassung (Abstract)
+- [ ] Zitat steht in der Studie
+- [ ] Einordnung stimmt
+
+## 3. Rauchen erhöht das Risiko für Lungenkrebs
 - App sagt: **spricht dafür**
-- Studie: Reduced melanoma after regular sunscreen use: randomized trial follow-up. (2011) – https://doi.org/10.1200/jco.2010.28.7078
-- Zitat: „Ten years after trial cessation, 11 new primary melanomas had been identified in the daily sunscreen group, and 22 had been identified in the discretionary group, which represented a reduction of the observed rate in those randomly assigned to daily sunscreen use (hazard ratio [HR], 0.50; 95% CI, 0.24 to 1.02; P = .051).“
-- Gelesen: nur Zusammenfassung (Abstract)
+- Studie: Smoking as a risk factor for lung cancer in women and men: a systematic review and meta-analysis (2018) – https://doi.org/10.1136/bmjopen-2018-021611
+- Zitat: „The pooled multiple-adjusted lung cancer RR was 6.99 (95% Confidence Interval (CI) 5.09 to 9.59) in women and 7.33 (95% CI 4.90 to 10.96) in men.“
+- Gelesen: Abstract + Volltext (Ergebnisse, Diskussion, Limitationen)
 - [ ] Zitat steht in der Studie
 - [ ] Einordnung stimmt
 
-## 4. Omega-3-Kapseln senken das Herzinfarktrisiko
-- App sagt: **spricht dagegen**
-- Studie: Omega 3 fatty acid supplementation after myocardial infarction: a systematic review and meta-analysis. (2019) – https://doi.org/10.1186/s12872-019-1086-3
-- Zitat: „For adult patients with AMI, omega 3 fatty-acids probably yield no benefit to patient important outcomes.“
-- Gelesen: Abstract + Volltext (Ergebnisse, Diskussion, Schlussfolgerung, Limitationen)
+## 4. Homöopathie wirkt besser als Placebo
+- App sagt: **spricht dafür**
+- Studie: Efficacy of homoeopathic treatment: Systematic review of meta-analyses of randomised placebo-controlled homoeopathy trials for any indication. (2023) – https://doi.org/10.1186/s13643-023-02313-2
+- Zitat: „Effect estimates for all trials in each MA showed a significant positive effect of homoeopathy compared to placebo (5 of 5 MAs, no data in 1 MA).“
+- Gelesen: Abstract + Volltext (Ergebnisse, Schlussfolgerung, Diskussion, Limitationen)
 - [ ] Zitat steht in der Studie
 - [ ] Einordnung stimmt
 
-## 5. Kaffee nach 14 Uhr verschlechtert den Schlaf
-- App sagt: **spricht dagegen**
-- Studie: Wide awake at bedtime? Effects of caffeine on sleep and circadian timing in male adolescents – A randomized crossover trial (2020) – https://doi.org/10.1016/j.bcp.2020.114283
-- Zitat: „However, we did not observe a strong caffeine-induced reduction in subjective sleep quality or SWS, but rather a high inter-individual variability in caffeine-induced SWS changes.“
-- Gelesen: nur Zusammenfassung (Abstract)
+## 5. Regelmäßige Bewegung senkt das Risiko für Depressionen
+- App sagt: **spricht dafür**
+- Studie: Association of reallocating time between physical activity and sedentary behavior on the risk of depression: a systematic review and meta-analysis (2025) – https://doi.org/10.3389/fpsyg.2025.1505061
+- Zitat: „Reallocating SB to LPA and MVPA was significantly associated with reductions in depression risk (b = -0.04, 95% CI = -0.06 to -0.03, p < 0.001; b = -0.11, 95% CI = -0.19 to -0.03, p = 0.004).“
+- Gelesen: Abstract + Volltext (Ergebnisse, Diskussion, Limitationen, Schlussfolgerung)
 - [ ] Zitat steht in der Studie
 - [ ] Einordnung stimmt
 
