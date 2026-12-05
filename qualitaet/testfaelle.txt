@@ -15,3 +15,8 @@ Homöopathie wirkt besser als Placebo | homeopathy versus placebo meta-analysis 
 Sonnencreme schützt vor Hautkrebs | sunscreen skin cancer prevention randomized | regular sunscreen use melanoma
 Meditation reduziert Angst | mindfulness meditation anxiety meta-analysis | meditation programs psychological stress
 Omega-3-Kapseln senken das Herzinfarktrisiko | omega-3 supplementation myocardial infarction | fish oil cardiovascular events randomized
+# --- Unabhängige Fälle (ab 5.12.): erwartete Seite aus der Schlussfolgerung eines Cochrane-Reviews, nicht von Claude ---
+Honig lindert Husten bei Kindern | honey acute cough children | honey cough randomized trial children
+Probiotika verhindern Durchfall durch Antibiotika bei Kindern | probiotics antibiotic-associated diarrhea children | probiotics prevention diarrhea antibiotics pediatric
+Melatonin hilft gegen Jetlag | melatonin jet lag | melatonin time zones travel randomized
+Antioxidantien-Pillen verlängern das Leben | antioxidant supplements mortality | vitamin E beta-carotene supplementation mortality randomized

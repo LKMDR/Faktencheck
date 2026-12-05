@@ -12,3 +12,8 @@ Kaffee nach 14 Uhr verschlechtert den Schlaf | Caffeine effects on sleep taken 0
 Homöopathie wirkt besser als Placebo | Are the clinical effects of homoeopathy placebo effects | dagegen | Lancet 2005: vereinbar mit Placeboeffekt
 Sonnencreme schützt vor Hautkrebs | Reduced melanoma after regular sunscreen use | dafür | randomisierte Studie (Nambour): weniger Melanome
 Handystrahlung verursacht Hirntumore | The effect of exposure to radiofrequency fields on cancer risk | dagegen | WHO-Übersicht 2024: kein Zusammenhang
+# --- Unabhängige Fälle: Seite laut „Authors' conclusions“ des jeweiligen Cochrane-Reviews ---
+Honig lindert Husten bei Kindern | Honey for acute cough in children | dafür | [unabhängig] Cochrane 2018: Honig lindert Husten wahrscheinlich stärker als Placebo
+Probiotika verhindern Durchfall durch Antibiotika bei Kindern | Probiotics for the prevention of pediatric antibiotic-associated diarrhea | dafür | [unabhängig] Cochrane 2019: moderater Schutzeffekt
+Melatonin hilft gegen Jetlag | Melatonin for the prevention and treatment of jet lag | dafür | [unabhängig] Cochrane 2002: Melatonin bemerkenswert wirksam
+Antioxidantien-Pillen verlängern das Leben | Antioxidant supplements for prevention of mortality | dagegen | [unabhängig] Cochrane 2012: keine Belege, teils erhöhte Sterblichkeit

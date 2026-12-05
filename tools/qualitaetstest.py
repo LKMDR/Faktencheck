@@ -64,8 +64,11 @@ def main():
         print("Kein API-Schlüssel – Test übersprungen.")
         return
     keys: dict[str, list] = {}
+    independent: set[str] = set()  # Schlüsselstudien, deren erwartete Seite NICHT von Claude stammt
     for claim, title, side, why in rows(KEYS):
         keys.setdefault(claim, []).append((title, SIDE[side], why))
+        if why.startswith("[unabhängig]"):
+            independent.add(title)
 
     model = os.getenv("LLM_MODEL", llm.MODEL)
     out, key_rows, all_items = [], [], []
@@ -104,6 +107,9 @@ def main():
 
     found = sum(1 for *_, got in key_rows if got not in (None, "Fehler"))
     right = sum(1 for _, _, exp, got in key_rows if got == exp)
+    indep = [r for r in key_rows if r[1] in independent]
+    i_found = sum(1 for *_, got in indep if got not in (None, "Fehler"))
+    i_right = sum(1 for _, _, exp, got in indep if got == exp)
     label = {"pro": "dafür", "contra": "dagegen", "unklar": "unklar", None: "nicht gefunden", "Fehler": "Fehler"}
     head = [f"# Qualitätstest – {time.strftime('%d.%m.%Y %H:%M')} UTC",
             "",
@@ -113,12 +119,15 @@ def main():
             "",
             "## Schlüsselstudien",
             "",
-            f"**Gefunden: {found} von {len(key_rows)} · Richtig einsortiert: {right} von {len(key_rows)}**",
+            f"**Alle: gefunden {found} von {len(key_rows)} · richtig einsortiert {right} von {len(key_rows)}**",
+            "",
+            f"**Davon unabhängig (Erwartung aus Cochrane, nicht von Claude): gefunden {i_found} von {len(indep)} · "
+            f"richtig einsortiert {i_right} von {len(indep)}**",
             "",
             "| Behauptung | Schlüsselstudie | erwartet | App | |",
             "|---|---|---|---|---|"]
-    head += [f"| {c} | {t[:60]} | {label[e]} | {label[g]} | {'✅' if g == e else ('➖' if g == 'unklar' else '❌')} |"
-             for c, t, e, g in key_rows]
+    head += [f"| {c}{' (unabhängig)' if t in independent else ''} | {t[:60]} | {label[e]} | {label[g]} | "
+             f"{'✅' if g == e else ('➖' if g == 'unklar' else '❌')} |" for c, t, e, g in key_rows]
     head += ["", "➖ = gefunden, aber als unklar eingestuft (nicht falsch, aber nicht hilfreich)", ""]
 
     with open(REPORT, "w", encoding="utf-8") as f:
