@@ -24,7 +24,8 @@ _FAILURES: dict[str, int] = {}
 _PAUSED_UNTIL: dict[str, float] = {}
 BREAKER_LIMIT = 4      # so viele Fehler hintereinander …
 BREAKER_PAUSE = 60.0   # … dann diesen Dienst so viele Sekunden pausieren, danach neu versuchen
-_THROTTLE = {"eutils.ncbi.nlm.nih.gov": 0.12 if os.getenv("NCBI_API_KEY") else 0.35}  # NCBI: max. 3 bzw. 10 Anfragen/Sekunde
+# NCBI erlaubt 3 Anfragen/Sekunde ohne Schlüssel, 10 mit Schlüssel – wir bleiben mit Abstand darunter
+_THROTTLE = {"eutils.ncbi.nlm.nih.gov": 0.15 if os.getenv("NCBI_API_KEY") else 0.45}
 _LAST_CALL: dict[str, float] = {}
 _LOCK = threading.Lock()
 
@@ -82,6 +83,9 @@ def _request(url, data, headers, retries, timeout) -> str:
                 _FAILURES[host] = BREAKER_LIMIT
                 _PAUSED_UNTIL[host] = time.time() + 24 * 3600
                 break
+            if err.code == 429:  # kurz zu viele Anfragen: etwas länger warten, dann erneut
+                time.sleep(2.0 * (attempt + 1))
+                continue
             time.sleep(1.0 * (attempt + 1))
         except Exception as err:  # Netzwerkfehler, Zeitüberschreitung …
             last_err = RuntimeError(redact(err))

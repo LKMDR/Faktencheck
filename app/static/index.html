@@ -23,6 +23,12 @@
   .hints li { margin:2px 0 }
   details { margin-top:10px; font-size:.9rem }
   summary { cursor:pointer; color:var(--muted) }
+  .progress { list-style:none; padding:0; margin:10px 0 0; font-size:.92rem }
+  .progress li { padding:3px 0; color:var(--muted) }
+  .progress li.done::before { content:"✓ "; color:var(--pro) }
+  .progress li.now { color:var(--ink); font-weight:600 }
+  .progress li.now::before { content:"⏳ " }
+  .elapsed { color:var(--muted); font-size:.82rem }
   .tag { display:inline-block; font-size:.75rem; border:1px solid var(--line); border-radius:6px; padding:0 6px; margin-right:4px }
   .cols { display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px }
   @media (min-width:600px){ .cols { grid-template-columns:1fr 1fr } }
@@ -48,6 +54,7 @@
     <textarea id="text" placeholder="z. B. „Kaffee nach 14 Uhr zerstört deinen Tiefschlaf“"></textarea>
     <button id="go">Prüfen</button>
     <p id="status" class="meta"></p>
+    <ul id="progress" class="progress"></ul>
   </div>
 
   <div id="results"></div>
@@ -78,19 +85,45 @@ $("go").addEventListener("click", async () => {
   if ($("text").value.trim()) body.append("text", $("text").value.trim());
   if (![...body.keys()].length) { $("status").textContent = "Bitte Datei wählen oder Text eingeben."; return; }
   $("go").disabled = true;
-  $("status").textContent = "Transkribiere, suche Studien, prüfe Urquellen … (ca. 30–60 Sek.)";
+  $("status").textContent = $("file").files[0] ? "Lade hoch …" : "Starte die Prüfung …";
   $("results").innerHTML = "";
+  $("progress").innerHTML = "";
   try {
     const res = await fetch("/api/check", { method: "POST", body, headers: { "x-device-id": deviceId,
       "x-premium-token": localStorage.getItem("premiumToken") || "" } });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || "Fehler");
-    render(data);
-    $("status").textContent = "";
+    await follow(data.job);
   } catch (e) {
     $("status").innerHTML = `<span class="err">${esc(e.message)}</span>`;
   } finally { $("go").disabled = false; }
 });
+
+// Fortschritt abfragen, bis das Ergebnis da ist
+async function follow(jobId) {
+  history.replaceState(null, "", "/?job=" + jobId);  // Seite neu laden = Fortschritt bleibt sichtbar
+  while (true) {
+    const res = await fetch("/api/status/" + jobId);
+    const job = await res.json();
+    if (!res.ok) throw new Error(job.detail || "Fehler");
+    showProgress(job);
+    if (job.status === "fertig") { render(job.ergebnis); $("status").textContent = ""; return; }
+    if (job.status === "fehler") throw new Error(job.fehler || "Die Prüfung ist fehlgeschlagen.");
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+}
+
+function showProgress(job) {
+  const steps = job.schritte || [];
+  const running = job.status === "laeuft";
+  $("progress").innerHTML = steps.map((s, i) => {
+    const last = i === steps.length - 1;
+    return `<li class="${last && running ? "now" : "done"}">${esc(s.text)}</li>`;
+  }).join("");
+  $("status").innerHTML = running
+    ? `Prüfung läuft … <span class="elapsed">${Math.round(job.dauer)} s – meist dauert es etwa eine Minute pro Aussage</span>`
+    : "";
+}
 
 function studyHtml(s) {
   return `<div class="study">
@@ -127,11 +160,13 @@ function render(data) {
     </div>`).join("") + (data.transkript ? `<details class="card"><summary>Transkript des Videos</summary><p class="meta">${esc(data.transkript)}</p></details>` : "");
 }
 
-// Ergebnis nach "Teilen -> Faktencheck" anzeigen
-try {
-  const shared = sessionStorage.getItem("lastResult");
-  if (shared && location.search.includes("shared")) { render(JSON.parse(shared)); sessionStorage.removeItem("lastResult"); }
-} catch {}
+// Nach „Teilen → Faktencheck“ oder Neuladen: laufende Prüfung weiter verfolgen
+const jobParam = new URLSearchParams(location.search).get("job");
+if (jobParam) {
+  $("go").disabled = true;
+  follow(jobParam).catch((e) => { $("status").innerHTML = `<span class="err">${esc(e.message)}</span>`; })
+    .finally(() => { $("go").disabled = false; });
+}
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 </script>

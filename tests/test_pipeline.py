@@ -246,6 +246,59 @@ class PmcId(unittest.TestCase):
         self.assertEqual(parse_pubmed_xml(xml)[0]["pmcid"], "PMC123")
 
 
+class Jobs(unittest.TestCase):
+    def wait(self, store, job_id):
+        import time as _t
+        for _ in range(100):
+            job = store.get(job_id)
+            if job["status"] != "laeuft":
+                return job
+            _t.sleep(0.02)
+        self.fail("Auftrag wurde nicht fertig")
+
+    def test_job_reports_steps_and_result(self):
+        from app.jobs import JobStore
+        store = JobStore()
+
+        def work(progress, x):
+            progress("Schritt 1")
+            progress("Schritt 2")
+            return {"x": x}
+
+        job = self.wait(store, store.start(work, 5))
+        self.assertEqual(job["status"], "fertig")
+        self.assertEqual([s["text"] for s in job["schritte"]], ["Schritt 1", "Schritt 2"])
+        self.assertEqual(job["ergebnis"], {"x": 5})
+
+    def test_job_error_is_reported(self):
+        from app.jobs import JobStore
+        store = JobStore()
+
+        def work(progress):
+            raise RuntimeError("Im Video wurde kaum Sprache erkannt.")
+
+        job = self.wait(store, store.start(work))
+        self.assertEqual(job["status"], "fehler")
+        self.assertIn("kaum Sprache", job["fehler"])
+
+    def test_transcript_progress_with_several_claims(self):
+        from unittest import mock
+        import app.pipeline as P
+        seen = []
+        fake_claims = [{"claim": "A", "queries": ["a"]}, {"claim": "B", "queries": ["b"]}]
+
+        def fake_check(claim, queries, progress):
+            progress("Suche Studien")
+            return {"behauptung": claim}
+
+        with mock.patch.object(P, "extract_claims", return_value=fake_claims), \
+             mock.patch.object(P, "check_claim", side_effect=fake_check):
+            out = P.check_transcript("Ein Transkript mit zwei Aussagen.", seen.append)
+        self.assertEqual(len(out["behauptungen"]), 2)
+        self.assertIn("Aussage 2 von 2: Suche Studien", seen)
+        self.assertEqual(seen[-1], "Fertig")
+
+
 class Cache(unittest.TestCase):
     def test_roundtrip_and_word_order(self):
         cache.put("Kaffee stört den Schlaf", {"ok": 1})

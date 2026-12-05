@@ -16,15 +16,22 @@ from .search import fetch_openalex_ids, merge_by_doi, search_all
 MAX_STUDIEN = 12  # so viele Studien werden gelesen und eingeordnet (Kosten und Wartezeit)
 
 
-def check_claim(claim: str, queries: list[str]) -> dict:
+def _noop(_text: str) -> None:
+    pass
+
+
+def check_claim(claim: str, queries: list[str], progress=_noop) -> dict:
     diagnose = os.getenv("DIAGNOSE") == "1"
     cached = None if diagnose else cache.get(claim)
     if cached:
+        progress("Diese Aussage wurde kürzlich schon geprüft – Ergebnis aus dem Zwischenspeicher")
         return cached
 
+    progress("Suche Studien in PubMed und OpenAlex")
     raw = search_all(queries)
     raw_titles = [s.get("title", "") for s in raw]
     studies, dropped = filter_and_rank(raw)
+    progress(f"{len(raw)} Treffer gefunden – prüfe Urquellen (DOI, zurückgezogen, Preprint, Zeitschrift)")
 
     # Urquellen-Prinzip: Narrative Reviews durch die Originalstudien aus ihrer Literaturliste ersetzen.
     replaced: set[str] = set()
@@ -45,8 +52,10 @@ def check_claim(claim: str, queries: list[str]) -> dict:
         studies, more_dropped = filter_and_rank(merge_by_doi(raw))
 
     cut = studies[MAX_STUDIEN:]
+    progress(f"Lese Volltexte der {min(len(studies), MAX_STUDIEN)} aussagekräftigsten Studien, wo frei verfügbar")
     with ThreadPoolExecutor(max_workers=4) as pool:  # Kontext: Volltext lesen, wo frei verfügbar
         selected = list(pool.map(load_context, studies[:MAX_STUDIEN]))
+    progress("Ordne die Studien ein – zwei unabhängige Prüfungen, Zitate werden kontrolliert")
     buckets = judge(claim, selected)
     result = {
         "behauptung": claim,
@@ -67,11 +76,18 @@ def check_claim(claim: str, queries: list[str]) -> dict:
     return result
 
 
-def check_transcript(transcript: str) -> dict:
+def check_transcript(transcript: str, progress=_noop) -> dict:
+    progress("Suche prüfbare Aussagen im Video")
     claims = extract_claims(transcript)
+    progress(f"{len(claims)} prüfbare Aussage(n) gefunden" if claims else "Keine prüfbare Aussage gefunden")
+    results = []
+    for i, c in enumerate(claims, 1):
+        prefix = f"Aussage {i} von {len(claims)}: " if len(claims) > 1 else ""
+        results.append(check_claim(c["claim"], c["queries"], lambda t, p=prefix: progress(p + t)))
+    progress("Fertig")
     return {
         "transkript": transcript,
-        "behauptungen": [check_claim(c["claim"], c["queries"]) for c in claims],
+        "behauptungen": results,
         "hinweis": "Diese App bewertet keine Aussagen. Sie zeigt Studien, die dafür und dagegen sprechen – "
                    "automatisch ausgewählt und eingeordnet, deshalb können Fehler passieren. "
                    "Öffne die Originalstudien und bilde dir deine eigene Meinung. Keine medizinische Beratung.",
