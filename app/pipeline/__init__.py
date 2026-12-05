@@ -30,7 +30,7 @@ def check_claim(claim: str, queries: list[str], progress=_noop) -> dict:
     progress("Suche Studien in PubMed und OpenAlex")
     raw = search_all(queries)
     raw_titles = [s.get("title", "") for s in raw]
-    studies, dropped = filter_and_rank(raw)
+    studies, dropped = filter_and_rank(raw, queries=queries)
     progress(f"{len(raw)} Treffer gefunden – prüfe Urquellen (DOI, zurückgezogen, Preprint, Zeitschrift)")
 
     # Urquellen-Prinzip: Narrative Reviews durch die Originalstudien aus ihrer Literaturliste ersetzen.
@@ -49,7 +49,7 @@ def check_claim(claim: str, queries: list[str], progress=_noop) -> dict:
     more_dropped: list = []
     if replaced:
         raw = [s for s in raw if s["doi"] not in replaced]
-        studies, more_dropped = filter_and_rank(merge_by_doi(raw))
+        studies, more_dropped = filter_and_rank(merge_by_doi(raw), queries=queries)
 
     cut = studies[MAX_STUDIEN:]
     progress(f"Lese Volltexte der {min(len(studies), MAX_STUDIEN)} aussagekräftigsten Studien, wo frei verfügbar")

@@ -93,13 +93,41 @@ def _openalex_params(extra: dict) -> dict:
     return p
 
 
-def search_openalex(query: str, limit: int = 8) -> list[dict]:
-    data = get_json(OPENALEX, _openalex_params({
-        "search": query,
-        "filter": "has_doi:true,is_retracted:false,has_abstract:true",
-        "per-page": limit,
-    }))
+def search_openalex(query: str, limit: int = 8, sort: str | None = None) -> list[dict]:
+    params = {"search": query, "filter": "has_doi:true,is_retracted:false,has_abstract:true", "per-page": limit}
+    if sort:
+        params["sort"] = sort
+    data = get_json(OPENALEX, _openalex_params(params))
     return [openalex_to_study(w) for w in data.get("results", [])]
+
+
+def search_classics(query: str, limit: int = 8) -> list[dict]:
+    """Die meistzitierten Arbeiten zum Thema – findet Klassiker, die bei normaler Suche zu weit unten landen."""
+    return search_openalex(query, limit, sort="cited_by_count:desc")
+
+
+def fill_missing_abstracts(studies: list[dict]) -> None:
+    """Fehlt einer Studie die Zusammenfassung, wird sie über die DOI bei PubMed nachgeladen."""
+    missing = [s for s in studies if s.get("doi") and len(s.get("abstract") or "") < 200][:15]
+
+    def fill(s):
+        try:
+            ids = get_json(f"{EUTILS}/esearch.fcgi", {"db": "pubmed", "term": f"{s['doi']}[doi]", "retmode": "json",
+                                                     **({"api_key": NCBI_KEY} if NCBI_KEY else {})})["esearchresult"].get("idlist", [])
+            if not ids:
+                return
+            found = parse_pubmed_xml(get_text(f"{EUTILS}/efetch.fcgi", {"db": "pubmed", "id": ids[0], "retmode": "xml",
+                                                                         **({"api_key": NCBI_KEY} if NCBI_KEY else {})}))
+            if found and len(found[0]["abstract"]) > len(s.get("abstract") or ""):
+                s["abstract"] = found[0]["abstract"]
+                s["pub_types"] = list(set((s.get("pub_types") or []) + found[0]["pub_types"]))
+                s["indexed"] = True
+                s["pmcid"] = s.get("pmcid") or found[0].get("pmcid")
+        except Exception as err:
+            print(f"[abstract] {s.get('doi')}: {err}")
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(fill, missing))
 
 
 def fetch_openalex_ids(ids: list[str]) -> list[dict]:
@@ -160,9 +188,10 @@ def expand_queries(queries: list[str]) -> list[str]:
     return out
 
 
-def search_all(queries: list[str], per_query: int = 6) -> list[dict]:
+def search_all(queries: list[str], per_query: int = 8) -> list[dict]:
     """Alle Suchanfragen in beiden Datenbanken gleichzeitig (statt nacheinander)."""
     jobs = [(fn, q) for q in expand_queries(queries) for fn in (search_pubmed, search_openalex)]
+    jobs += [(search_classics, q) for q in queries[:2]]  # Klassiker: meistzitierte Arbeiten
 
     def run(job):
         fn, q = job
@@ -177,7 +206,9 @@ def search_all(queries: list[str], per_query: int = 6) -> list[dict]:
     with ThreadPoolExecutor(max_workers=3) as pool:
         for found in pool.map(run, jobs):
             studies.extend(found)
-    return merge_by_doi(studies)
+    merged = merge_by_doi(studies)
+    fill_missing_abstracts(merged)
+    return merged
 
 
 def merge_by_doi(studies: list[dict]) -> list[dict]:

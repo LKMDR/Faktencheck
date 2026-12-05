@@ -8,6 +8,7 @@ Regeln:
      und darf nicht auf der eigenen Sperrliste stehen.
   5. Narrative Reviews sind Sekundärquellen -> wir folgen ihrer Literaturliste zur Urquelle.
 """
+import math
 import os
 import re
 
@@ -70,18 +71,56 @@ def is_acceptable(s: dict, allow_preprints: bool = False) -> tuple[bool, str]:
     return True, ""
 
 
+# Wörter, die in fast jeder Suchanfrage stehen und nichts über das Thema sagen
+_GENERIC = {"randomized", "randomised", "controlled", "trial", "trials", "systematic", "review", "meta", "analysis",
+            "effect", "effects", "association", "associated", "risk", "study", "studies", "versus", "with",
+            "from", "healthy", "human", "humans", "prevention", "cohort"}
+MIN_RELEVANZ = 0.25  # darunter passt eine Studie thematisch kaum zur Aussage
+
+
+def _terms(queries: list[str]) -> set[str]:
+    return {w for q in queries for w in re.findall(r"[a-z]{4,}", q.lower()) if w not in _GENERIC}
+
+
+def relevance(s: dict, queries: list[str]) -> float:
+    """Wie gut passt die Studie zum Thema? 0 = gar nicht, 1 = alle Suchbegriffe im Titel.
+
+    Begriffe im Titel zählen doppelt. Verglichen wird über den Wortanfang (5 Buchstaben),
+    damit „vaccine“/„vaccination“ oder „homeopathy“/„homoeopathy“ zusammenpassen.
+    """
+    terms = _terms(queries)
+    if not terms:
+        return 1.0
+    def stems(text):
+        return {w[:5] for w in re.findall(r"[a-z]{4,}", (text or "").lower().replace("oeo", "eo"))}
+    title, abstract = stems(s.get("title")), stems(s.get("abstract"))
+    points = sum(2 if t.replace("oeo", "eo")[:5] in title else 1 if t.replace("oeo", "eo")[:5] in abstract else 0
+                 for t in terms)
+    return points / (2 * len(terms))
+
+
 def score(s: dict) -> float:
-    """Sortierschlüssel: Evidenzstufe zuerst, dann Aktualität und Zitationen als Feinsortierung."""
+    """Sortierschlüssel: Evidenzstufe, Themen-Relevanz und Bedeutung (Zitationen) zusammen.
+
+    Früher zählte die Evidenzstufe allein – dann verdrängte jede Meta-Analyse, auch eine kaum
+    passende, die genau passenden Einzelstudien. Jetzt zählt Relevanz stark mit.
+    """
     level = LEVELS[study_type(s)]
     year = s.get("year") or 1990
     cites = s.get("cited_by") or 0
-    return level * 100 + min(year - 1990, 40) + min(cites, 2000) ** 0.5 / 5
+    rel = s.get("relevanz", 1.0)
+    return level * 100 + rel * 600 + math.log10(1 + cites) * 30 + min(year - 1990, 40)
 
 
-def filter_and_rank(studies: list[dict], max_n: int = 10**6) -> tuple[list[dict], list[dict]]:
+def filter_and_rank(studies: list[dict], max_n: int = 10**6,
+                    queries: list[str] | None = None) -> tuple[list[dict], list[dict]]:
     keep, dropped = [], []
     for s in studies:
         ok, reason = is_acceptable(s)
+        if ok and queries:
+            s["relevanz"] = relevance(s, queries)
+            if s["relevanz"] < MIN_RELEVANZ:
+                ok, reason = False, "passt thematisch kaum zur Aussage"
         if ok:
             s["study_type"] = study_type(s)
             s["evidence_level"] = LEVELS[s["study_type"]]

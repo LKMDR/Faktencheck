@@ -51,6 +51,27 @@ class Quality(unittest.TestCase):
         self.assertEqual(len(dropped), 1)
 
 
+class Relevance(unittest.TestCase):
+    def test_relevance_and_spelling_variants(self):
+        from app.pipeline.quality import relevance
+        q = ["homeopathy versus placebo meta-analysis"]
+        shang = study(title="Are the clinical effects of homoeopathy placebo effects?", abstract="homoeopathy trials")
+        other = study(title="Acupuncture for back pain", abstract="Acupuncture versus sham.")
+        self.assertGreater(relevance(shang, q), 0.9)
+        self.assertLess(relevance(other, q), 0.25)
+
+    def test_relevant_cohort_beats_offtopic_meta_analysis(self):
+        q = ["MMR vaccine autism risk"]
+        cohort = study(doi="a", title="Measles, Mumps, Rubella Vaccination and Autism: A Nationwide Cohort Study",
+                       abstract="MMR vaccination does not increase the risk for autism. " * 5,
+                       pub_types=["Journal Article"], cited_by=600)
+        meta = study(doi="b", title="Prenatal factors and neurodevelopment: a meta-analysis",
+                     abstract="Maternal infection and child outcomes including autism were pooled. " * 5,
+                     pub_types=["Meta-Analysis"], cited_by=50)
+        keep, dropped = filter_and_rank([meta, cohort], queries=q)
+        self.assertEqual(keep[0]["doi"], "a")
+
+
 class Judge(unittest.TestCase):
     def test_verbatim_quote_check(self):
         good = "Caffeine taken six hours before bedtime reduced total sleep time by more than one hour."
