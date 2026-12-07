@@ -1,0 +1,69 @@
+{
+  "app_url": "faktencheck.app",
+  "szenen": [
+    {
+      "typ": "hook",
+      "text": "Macht Kaffee wirklich *abhängig?*",
+      "sprecher": "Macht Kaffee wirklich abhängig?",
+      "dauer": 3.2,
+      "woerter": [
+        { "w": "Macht", "von": 0.2, "bis": 0.6 },
+        { "w": "Kaffee", "von": 0.6, "bis": 1.1 },
+        { "w": "wirklich", "von": 1.1, "bis": 1.6 },
+        { "w": "abhängig?", "von": 1.6, "bis": 2.6 }
+      ]
+    },
+    {
+      "typ": "suche",
+      "text": "Wir haben die *Studien* geprüft.",
+      "behauptung": "Kaffee macht abhängig",
+      "gefunden": 12,
+      "sprecher": "Wir haben die Originalstudien dazu gesucht und gelesen.",
+      "dauer": 4.5
+    },
+    {
+      "typ": "bilanz",
+      "text": "Das ist die *Studienlage*:",
+      "pro": 5,
+      "contra": 3,
+      "unklar": 4,
+      "sprecher": "Fünf Studien sprechen dafür, drei dagegen, vier sind unklar.",
+      "dauer": 4.5
+    },
+    {
+      "typ": "studie",
+      "seite": "pro",
+      "titel": "Beispielstudie (nur Test)",
+      "art": "Meta-Analyse",
+      "jahr": 2020,
+      "aussage": "Platzhalter: Hier steht in einem Satz, was die Studie gefunden hat.",
+      "teilnehmer": "14 Studien",
+      "doi": "10.0000/beispiel",
+      "sprecher": "Eine Meta-Analyse spricht dafür.",
+      "dauer": 4.5
+    },
+    {
+      "typ": "studie",
+      "seite": "contra",
+      "titel": "Zweite Beispielstudie (nur Test)",
+      "art": "Randomisierte Studie",
+      "jahr": 2018,
+      "aussage": "Platzhalter: Hier steht in einem Satz, was diese Studie gefunden hat.",
+      "teilnehmer": "120 Personen",
+      "sprecher": "Eine randomisierte Studie spricht dagegen.",
+      "dauer": 4.5
+    },
+    {
+      "typ": "hinweis",
+      "text": "Achte darauf, ob es ein *Experiment* oder eine *Beobachtung* war.",
+      "sprecher": "Achte darauf, ob es ein Experiment oder nur eine Beobachtung war.",
+      "dauer": 4.5
+    },
+    {
+      "typ": "abspann",
+      "text": "Bilde dir deine *eigene* Meinung.",
+      "sprecher": "Bilde dir deine eigene Meinung. Alle Studien findest du in der App.",
+      "dauer": 4.5
+    }
+  ]
+}

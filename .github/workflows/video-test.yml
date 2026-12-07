@@ -1,0 +1,66 @@
+name: Video-Test (neues Format)
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: "beispiel = Beispieldaten ohne KI-Kosten, mythos = echte Prüfung"
+        default: beispiel
+        type: choice
+        options: [beispiel, mythos]
+      zeile:
+        description: "Bei mythos: welche Zeile aus bot/claims_queue.txt (1 = Kaffee)"
+        default: "1"
+
+permissions:
+  contents: write            # nur für die Vorschaubilder im Zweig video-vorschau
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+
+      - name: Werkzeuge installieren (ffmpeg, Schrift, Stimme, Remotion)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-dejavu-core
+          pip install -q piper-tts || echo "::warning::Stimme nicht installiert – Video ohne Ton"
+          mkdir -p voices
+          curl -sL -o voices/de.onnx      https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx
+          curl -sL -o voices/de.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json
+          cd video && npm install --no-audit --no-fund && npx remotion browser ensure
+
+      - name: Video erzeugen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_1 || secrets.ANTHROPIC_API_KEY }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          APP_URL: ${{ vars.APP_URL }}
+          PIPER_MODEL: voices/de.onnx
+          CACHE_DB: bot/cache.db
+        run: python -m bot.video_test "${{ inputs.modus }}" "${{ inputs.zeile }}"
+
+      - name: Entwurf ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-test-entwurf
+          path: out/
+          retention-days: 14
+
+      # Vorschaubilder, damit Claude das Ergebnis prüfen kann (das Video selbst bleibt im Entwurf)
+      - name: Vorschaubilder speichern
+        run: |
+          mkdir -p /tmp/vorschau
+          ffmpeg -v error -i out/video_test.mp4 -vf "fps=1,scale=270:-1,tile=8x5" -frames:v 1 /tmp/vorschau/uebersicht.jpg
+          for t in 1 6 11 16 21; do ffmpeg -v error -ss $t -i out/video_test.mp4 -frames:v 1 -vf scale=540:-1 /tmp/vorschau/bild_$t.jpg || true; done
+          ffprobe -v error -show_entries format=duration:stream=codec_type -of compact out/video_test.mp4 > /tmp/vorschau/info.txt
+          cp out/szenen.json /tmp/vorschau/
+          cd /tmp/vorschau && git init -q && git checkout -q -b video-vorschau
+          git config user.name "content-bot" && git config user.email "content-bot@users.noreply.github.com"
+          git add -A && git commit -q -m "Vorschau ${{ inputs.modus }} ($(date -u +%F' '%H:%M))"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" video-vorschau

@@ -1,0 +1,19 @@
+{
+  "name": "faktencheck-video",
+  "private": true,
+  "description": "Kurzvideos für den Faktencheck-Kanal (Remotion)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Faktencheck ../out/video.mp4 --props=public/szenen.json"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
