@@ -7,11 +7,28 @@
       "sprecher": "Macht Kaffee wirklich abhängig?",
       "dauer": 3.2,
       "woerter": [
-        { "w": "Macht", "von": 0.2, "bis": 0.6 },
-        { "w": "Kaffee", "von": 0.6, "bis": 1.1 },
-        { "w": "wirklich", "von": 1.1, "bis": 1.6 },
-        { "w": "abhängig?", "von": 1.6, "bis": 2.6 }
-      ]
+        {
+          "w": "Macht",
+          "von": 0.2,
+          "bis": 0.6
+        },
+        {
+          "w": "Kaffee",
+          "von": 0.6,
+          "bis": 1.1
+        },
+        {
+          "w": "wirklich",
+          "von": 1.1,
+          "bis": 1.6
+        },
+        {
+          "w": "abhängig?",
+          "von": 1.6,
+          "bis": 2.6
+        }
+      ],
+      "untertitel": "12 Studien gelesen"
     },
     {
       "typ": "suche",
@@ -63,7 +80,9 @@
       "typ": "abspann",
       "text": "Bilde dir deine *eigene* Meinung.",
       "sprecher": "Bilde dir deine eigene Meinung. Alle Studien findest du in der App.",
-      "dauer": 4.5
+      "dauer": 4.5,
+      "pro": 5,
+      "contra": 3
     }
   ]
 }

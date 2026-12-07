@@ -60,8 +60,14 @@ class SzenenTest(unittest.TestCase):
         result = {"behauptung": "X", "pro": [studie("A")] * 4, "contra": [studie("C")] * 2, "unklar": [studie("D")]}
         video = vs.szenen_bauen(result, TEXTE)
         bilanz = next(s for s in video["szenen"] if s["typ"] == "bilanz")
-        self.assertEqual(bilanz["sprecher"], "Vier sprechen dafür, zwei dagegen, eine ist unklar.")
-        self.assertIn("sieben", video["szenen"][1]["sprecher"])
+        self.assertEqual(bilanz["sprecher"], "Vier sprechen dafür. Zwei dagegen. Eine ist unklar.")
+        self.assertIn("sieben Studien", video["szenen"][0]["sprecher"])
+        self.assertIn("vier dafür, zwei dagegen", video["szenen"][-1]["sprecher"])
+
+    def test_studienart_in_alltagssprache(self):
+        result = {"behauptung": "X", "pro": [dict(studie("A"), studientyp="Meta-Analyse")], "contra": [], "unklar": []}
+        karte = next(s for s in vs.szenen_bauen(result, TEXTE)["szenen"] if s["typ"] == "studie")
+        self.assertEqual(karte["art"], "Auswertung vieler Studien (Meta-Analyse)")
 
     def test_kuerzen(self):
         self.assertEqual(vs.kuerzen("a b c d", 2), "a b…")

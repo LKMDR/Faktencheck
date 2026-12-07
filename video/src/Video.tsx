@@ -49,6 +49,7 @@ export const Video: React.FC<VideoProps> = ({ szenen, app_url }) => {
             {/* Untertitel nur dort, wo der gesprochene Text nicht ohnehin groß im Bild steht */}
             {s.typ === "suche" || s.typ === "bilanz" || s.typ === "studie" ? <Untertitel woerter={s.woerter} /> : null}
             {s.audio ? <Audio src={staticFile(s.audio)} /> : null}
+            {s.sfx ? <Audio src={staticFile(s.sfx)} volume={0.35} /> : null}
           </Sequence>
         );
       })}

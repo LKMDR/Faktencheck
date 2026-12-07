@@ -59,9 +59,12 @@ export const Hook: React.FC<{ s: HookSzene }> = ({ s }) => {
     <>
       <Marke />
       <Mitte>
-        <Etikett text="Stimmt das?" />
         <div style={{ transform: `scale(${zoom})` }}>
-          <Satz text={s.text} groesse={92} start={6} />
+          <Satz text={s.text} groesse={96} start={0} tempo={2} />
+        </div>
+        {/* Versprechen gleich in den ersten Sekunden (Mark Rober) */}
+        <div style={{ marginTop: 50 }}>
+          <Etikett text={s.untertitel ?? "Stimmt das?"} verzoegerung={14} />
         </div>
       </Mitte>
     </>
@@ -246,7 +249,15 @@ export const Abspann: React.FC<{ s: AbspannSzene; appUrl: string }> = ({ s, appU
         <Logo groesse={220} />
       </div>
       <Satz text={s.text} groesse={80} start={10} />
-      <div style={{ opacity: link, marginTop: 50, textAlign: "center" }}>
+      {s.pro !== undefined && s.contra !== undefined ? (
+        // Studienlage zum Schluss noch einmal (Debunking Handbook: Fakten zuletzt)
+        <div style={{ opacity: link, marginTop: 44, fontSize: 46, fontWeight: 700 }}>
+          <span style={{ color: FARBE.lila }}>{s.pro} dafür</span>
+          <span style={{ color: FARBE.grau }}> · </span>
+          <span style={{ color: FARBE.dagegen }}>{s.contra} dagegen</span>
+        </div>
+      ) : null}
+      <div style={{ opacity: link, marginTop: 40, textAlign: "center" }}>
         <div style={{ fontSize: 44, fontWeight: 700, color: FARBE.lila }}>{appUrl}</div>
         <div style={{ fontSize: 34, fontWeight: 600, color: FARBE.grau, marginTop: 14 }}>Alle Studien · Link in Bio</div>
       </div>

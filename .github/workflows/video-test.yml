@@ -10,6 +10,11 @@ on:
       zeile:
         description: "Bei mythos: welche Zeile aus bot/claims_queue.txt (1 = Kaffee)"
         default: "1"
+      stimme:
+        description: "piper = bisherige Stimme, chatterbox = natürlichere Stimme (dauert länger)"
+        default: piper
+        type: choice
+        options: [piper, chatterbox]
 
 permissions:
   contents: write            # nur für die Vorschaubilder im Zweig video-vorschau
@@ -17,7 +22,7 @@ permissions:
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -32,6 +37,11 @@ jobs:
           mkdir -p voices
           curl -sL -o voices/de.onnx      https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx
           curl -sL -o voices/de.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json
+          if [ "${{ inputs.stimme }}" = "chatterbox" ]; then
+            # CPU-Version von PyTorch (GitHub-Rechner haben keine Grafikkarte)
+            pip install -q chatterbox-tts --extra-index-url https://download.pytorch.org/whl/cpu \
+              || echo "::warning::Chatterbox nicht installiert – Piper wird genutzt"
+          fi
           cd video && npm install --no-audit --no-fund && npx remotion browser ensure
 
       - name: Video erzeugen
@@ -42,13 +52,14 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           APP_URL: ${{ vars.APP_URL }}
           PIPER_MODEL: voices/de.onnx
+          STIMME: ${{ inputs.stimme }}
           CACHE_DB: bot/cache.db
         run: python -m bot.video_test "${{ inputs.modus }}" "${{ inputs.zeile }}"
 
       - name: Entwurf ablegen
         uses: actions/upload-artifact@v4
         with:
-          name: video-test-entwurf
+          name: video-test-${{ inputs.stimme }}
           path: out/
           retention-days: 14
 
@@ -59,8 +70,9 @@ jobs:
           ffmpeg -v error -i out/video_test.mp4 -vf "fps=1,scale=270:-1,tile=8x5" -frames:v 1 /tmp/vorschau/uebersicht.jpg
           for t in 1 6 11 16 21; do ffmpeg -v error -ss $t -i out/video_test.mp4 -frames:v 1 -vf scale=540:-1 /tmp/vorschau/bild_$t.jpg || true; done
           ffprobe -v error -show_entries format=duration:stream=codec_type -of compact out/video_test.mp4 > /tmp/vorschau/info.txt
+          ffmpeg -v info -i out/video_test.mp4 -af volumedetect -vn -f null - 2>&1 | grep -E "mean_volume|max_volume" >> /tmp/vorschau/info.txt || true
           cp out/szenen.json /tmp/vorschau/
           cd /tmp/vorschau && git init -q && git checkout -q -b video-vorschau
           git config user.name "content-bot" && git config user.email "content-bot@users.noreply.github.com"
-          git add -A && git commit -q -m "Vorschau ${{ inputs.modus }} ($(date -u +%F' '%H:%M))"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" video-vorschau
+          git add -A && git commit -q -m "Vorschau ${{ inputs.modus }} ${{ inputs.stimme }} ($(date -u +%F' '%H:%M))"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" video-vorschau:video-vorschau-${{ inputs.stimme }}
