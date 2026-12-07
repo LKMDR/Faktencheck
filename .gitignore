@@ -5,3 +5,9 @@ out/
 voices/
 faktencheck.db
 .venv/
+
+# Unlazy-Arbeitsdateien und lokale Claude-Einstellungen
+.unlazy/
+.unlazy-hook-state.json
+GATES.md
+.claude/settings.local.json
