@@ -116,6 +116,10 @@ def _sprechen(text: str, pfad: str) -> float | None:
         return None
 
 
+# Mindestdauer je Szene in Sekunden, damit man Karten und Zahlen auch lesen kann
+MINDESTDAUER = {"hook": 3.0, "suche": 4.0, "bilanz": 4.0, "studie": 4.8, "hinweis": 4.0, "abspann": 4.0}
+
+
 def vertonen(video: dict, public: str = PUBLIC) -> dict:
     """Spricht jede Szene ein, setzt Dauer und Wortzeiten. Ohne Stimme: Dauer aus der Wortzahl."""
     os.makedirs(public, exist_ok=True)
@@ -127,6 +131,7 @@ def vertonen(video: dict, public: str = PUBLIC) -> dict:
         else:
             s["audio"], s["dauer"] = None, round(max(3.5, len(s["sprecher"].split()) / 2.6 + 0.8), 2)
         s["woerter"] = wortzeiten(s["sprecher"], s["dauer"] - 0.5 if sek else s["dauer"] - 0.6)
+        s["dauer"] = max(s["dauer"], MINDESTDAUER.get(s["typ"], 3.0))
     return video
 
 

@@ -54,6 +54,7 @@ class SzenenTest(unittest.TestCase):
         self.assertIsNone(s["audio"])
         self.assertGreaterEqual(s["dauer"], 3.5)
         self.assertEqual(len(s["woerter"]), 4)
+        self.assertGreaterEqual(s["dauer"], vs.MINDESTDAUER["hook"])
 
     def test_kuerzen(self):
         self.assertEqual(vs.kuerzen("a b c d", 2), "a b…")
