@@ -23,7 +23,13 @@ Nutze nur Fakten aus dem übergebenen Prüfergebnis. Erfinde keine Zahlen, Studi
 Markiere in "hook" genau ein Schlüsselwort mit Sternchen, z. B. "Macht Kaffee wirklich *abhängig?*".
 Studientitel ("titel_pro", "titel_contra"): deutscher Kurztitel, max. 7 Wörter, beschreibt, was untersucht wurde.
 "hinweis": eine Lesehilfe aus dem Prüfergebnis, max. 14 Wörter, ohne Urteil; ein Wort mit Sternchen betonen.
-Sprechtexte ("sprecher_…"): je ein kurzer, natürlicher Satz, max. 18 Wörter.
+Sprechtexte ("sprecher_…"): je ein kurzer, natürlicher Satz, max. 18 Wörter. Jeder Sprechtext gehört NUR zu seiner Szene
+und nennt keine Anzahl von Studien (die Zahlen spricht das Video selbst):
+- sprecher_hook: stellt die Behauptung als Frage vor
+- sprecher_pro: was die gezeigte Studie dafür gefunden hat (Studienart nennen)
+- sprecher_contra: was die gezeigte Studie dagegen gefunden hat (Studienart nennen)
+- sprecher_hinweis: spricht die Lesehilfe aus "hinweis" aus
+- sprecher_abspann: lädt ein, alle Studien in der App selbst nachzulesen
 "beschreibung": Videobeschreibung mit den DOI-Links der gezeigten Studien und 5 Hashtags."""
 
 TEXTE_SCHEMA = {
@@ -31,8 +37,6 @@ TEXTE_SCHEMA = {
     "properties": {
         "hook": {"type": "string"},
         "sprecher_hook": {"type": "string"},
-        "sprecher_suche": {"type": "string"},
-        "sprecher_bilanz": {"type": "string"},
         "titel_pro": {"type": "string"},
         "sprecher_pro": {"type": "string"},
         "titel_contra": {"type": "string"},
@@ -42,9 +46,22 @@ TEXTE_SCHEMA = {
         "sprecher_abspann": {"type": "string"},
         "beschreibung": {"type": "string"},
     },
-    "required": ["hook", "sprecher_hook", "sprecher_suche", "sprecher_bilanz", "titel_pro", "sprecher_pro",
+    "required": ["hook", "sprecher_hook", "titel_pro", "sprecher_pro",
                  "titel_contra", "sprecher_contra", "hinweis", "sprecher_hinweis", "sprecher_abspann", "beschreibung"],
 }
+
+
+ZAHLWORT = ["keine", "eine", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"]
+
+
+def zahl(n: int) -> str:
+    return ZAHLWORT[n] if 0 <= n < len(ZAHLWORT) else str(n)
+
+
+def bilanz_satz(pro: int, contra: int, unklar: int) -> str:
+    """Fester Sprechtext für die Balken-Szene, damit gesprochene und gezeigte Zahlen immer übereinstimmen."""
+    return (f"{zahl(pro).capitalize()} {'spricht' if pro == 1 else 'sprechen'} dafür, {zahl(contra)} dagegen, "
+            f"{zahl(unklar)} {'ist' if unklar == 1 else 'sind'} unklar.")
 
 
 def kuerzen(text: str, max_woerter: int) -> str:
@@ -80,9 +97,10 @@ def szenen_bauen(result: dict, texte: dict) -> dict:
     szenen = [
         {"typ": "hook", "text": kuerzen(texte["hook"], 9), "sprecher": texte["sprecher_hook"]},
         {"typ": "suche", "text": "Wir haben die *Studien* geprüft.", "behauptung": result["behauptung"],
-         "gefunden": pro + contra + unklar, "sprecher": texte["sprecher_suche"]},
+         "gefunden": pro + contra + unklar,
+         "sprecher": f"Wir haben {zahl(pro + contra + unklar)} passende Studien gefunden, gelesen und eingeordnet."},
         {"typ": "bilanz", "text": "Das ist die *Studienlage*:", "pro": pro, "contra": contra, "unklar": unklar,
-         "sprecher": texte["sprecher_bilanz"]},
+         "sprecher": bilanz_satz(pro, contra, unklar)},
     ]
     if result["pro"]:
         szenen.append(_studie("pro", result["pro"][0], texte["titel_pro"], texte["sprecher_pro"]))

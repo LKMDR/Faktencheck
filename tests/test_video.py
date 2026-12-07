@@ -56,6 +56,13 @@ class SzenenTest(unittest.TestCase):
         self.assertEqual(len(s["woerter"]), 4)
         self.assertGreaterEqual(s["dauer"], vs.MINDESTDAUER["hook"])
 
+    def test_gesprochene_zahlen_passen_zum_bild(self):
+        result = {"behauptung": "X", "pro": [studie("A")] * 4, "contra": [studie("C")] * 2, "unklar": [studie("D")]}
+        video = vs.szenen_bauen(result, TEXTE)
+        bilanz = next(s for s in video["szenen"] if s["typ"] == "bilanz")
+        self.assertEqual(bilanz["sprecher"], "Vier sprechen dafür, zwei dagegen, eine ist unklar.")
+        self.assertIn("sieben", video["szenen"][1]["sprecher"])
+
     def test_kuerzen(self):
         self.assertEqual(vs.kuerzen("a b c d", 2), "a b…")
         self.assertEqual(vs.kuerzen("", 3), "")
