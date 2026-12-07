@@ -39,6 +39,7 @@ jobs:
           curl -sL -o voices/de.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json
           if [ "${{ inputs.stimme }}" = "chatterbox" ]; then
             # CPU-Version von PyTorch (GitHub-Rechner haben keine Grafikkarte)
+            pip install -q "setuptools<81"   # Chatterbox-Wasserzeichen braucht pkg_resources
             pip install -q chatterbox-tts --extra-index-url https://download.pytorch.org/whl/cpu \
               || echo "::warning::Chatterbox nicht installiert – Piper wird genutzt"
           fi
