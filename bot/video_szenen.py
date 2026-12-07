@@ -181,8 +181,14 @@ _CHATTERBOX = None
 def _chatterbox(text: str, pfad: str) -> float | None:
     """Chatterbox Multilingual (MIT-Lizenz): deutlich natürlicher als Piper, läuft auch ohne Grafikkarte."""
     global _CHATTERBOX
+    import perth
     import torchaudio
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    if getattr(perth, "PerthImplicitWatermarker", None) is None:
+        # Bekannter Fehler: das Wasserzeichen-Modul lädt nicht. Dann ohne unsichtbares Wasserzeichen weiter;
+        # die Videos werden ohnehin als KI-Stimme gekennzeichnet.
+        print("[stimme] Perth-Wasserzeichen nicht verfügbar – Chatterbox ohne Wasserzeichen")
+        perth.PerthImplicitWatermarker = perth.DummyWatermarker
     if _CHATTERBOX is None:
         _CHATTERBOX = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     extra = {"audio_prompt_path": STIMME_PROBE} if STIMME_PROBE and os.path.exists(STIMME_PROBE) else {}
@@ -199,7 +205,9 @@ def _sprechen(text: str, pfad: str) -> float | None:
             if sek:
                 return sek
         except Exception as err:  # Stimme ist optional; nächste versuchen
+            import traceback
             print(f"[stimme] {motor.__name__} fehlgeschlagen: {err}")
+            traceback.print_exc()
     return None
 
 
