@@ -41,7 +41,7 @@ Felder:
 - "hinweis": ein Merksatz über einen typischen Denkfehler, passend zu einer der "lesehilfen", max. 12 Wörter,
   als allgemeine Regel (z. B. "Ein Zusammenhang ist noch kein *Beweis* für Ursache und Wirkung."). Ein Wort mit Sternchen.
 - "sprecher_hinweis": den Merksatz in eigenen Worten sprechen, max. 16 Wörter; nie Sternchen oder "das Wort" erwähnen.
-- "beschreibung": Videobeschreibung mit den DOI-Links der gezeigten Studien und 5 Hashtags."""
+- "beschreibung": Videobeschreibung, max. 60 Wörter, mit den DOI-Links der gezeigten Studien und 5 Hashtags."""
 
 TEXTE_SCHEMA = {
     "type": "object",
@@ -100,7 +100,7 @@ def texte_schreiben(result: dict) -> dict:
     for side in ("pro", "contra"):
         slim[side] = [{k: s.get(k) for k in ("titel", "jahr", "studientyp", "kurz", "link", "teilnehmer")}
                       for s in result[side][:1]]
-    return ask_json(TEXTE_SYSTEM, json.dumps(slim, ensure_ascii=False), TEXTE_SCHEMA, max_tokens=3000)
+    return ask_json(TEXTE_SYSTEM, json.dumps(slim, ensure_ascii=False), TEXTE_SCHEMA, max_tokens=6000)
 
 
 def _teilnehmer(text: str | None) -> str | None:
