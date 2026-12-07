@@ -1,0 +1,5 @@
+stream|codec_type=video
+stream|codec_type=audio
+format|duration=42.283000
+[Parsed_volumedetect_0 @ 0x7bb12c002000] mean_volume: -21.7 dB
+[Parsed_volumedetect_0 @ 0x7bb12c002000] max_volume: -3.0 dB
