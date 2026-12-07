@@ -60,11 +60,16 @@ def texte_schreiben(result: dict) -> dict:
     return ask_json(TEXTE_SYSTEM, json.dumps(slim, ensure_ascii=False), TEXTE_SCHEMA, max_tokens=3000)
 
 
+def _teilnehmer(text: str | None) -> str | None:
+    text = kuerzen(text or "", 4)
+    return f"{text} Personen" if text.isdigit() else (text or None)
+
+
 def _studie(seite: str, s: dict, titel: str, sprecher: str) -> dict:
     return {
         "typ": "studie", "seite": seite, "titel": kuerzen(titel, 8),
         "art": s.get("studientyp") or "Studie", "jahr": s.get("jahr"),
-        "aussage": kuerzen(s.get("kurz") or "", 22), "teilnehmer": kuerzen(s.get("teilnehmer") or "", 4) or None,
+        "aussage": kuerzen(s.get("kurz") or "", 22), "teilnehmer": _teilnehmer(s.get("teilnehmer")),
         "doi": s.get("doi"), "sprecher": sprecher,
     }
 

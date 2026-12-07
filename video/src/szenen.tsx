@@ -12,12 +12,13 @@ import type {
   SucheSzene,
 } from "./typen";
 
-const Mitte: React.FC<{ children: React.ReactNode; oben?: number }> = ({ children, oben }) => (
+const Mitte: React.FC<{ children: React.ReactNode; oben?: number; unten?: number }> = ({ children, oben, unten }) => (
   <AbsoluteFill
     style={{
       alignItems: "center",
       justifyContent: oben === undefined ? "center" : "flex-start",
       paddingTop: oben,
+      paddingBottom: unten, // Platz für die Untertitel
       fontFamily: SCHRIFT,
     }}
   >
@@ -152,7 +153,7 @@ export const Bilanz: React.FC<{ s: BilanzSzene }> = ({ s }) => {
     { label: "unklar", wert: s.unklar, farbe: FARBE.unklar },
   ];
   return (
-    <Mitte>
+    <Mitte unten={200}>
       <Satz text={s.text} groesse={70} />
       <div style={{ width: 860, marginTop: 90 }}>
         {zeilen.map((z, i) => {
@@ -199,7 +200,7 @@ export const Studie: React.FC<{ s: StudieSzene }> = ({ s }) => {
       </div>
     ) : null;
   return (
-    <Mitte>
+    <Mitte unten={300}>
       <Etikett text={s.seite === "pro" ? "Spricht dafür" : "Spricht dagegen"} farbe={farbe} />
       <div
         style={{
