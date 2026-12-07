@@ -1,0 +1,520 @@
+{
+  "app_url": "faktencheck.app",
+  "szenen": [
+    {
+      "typ": "hook",
+      "text": "Verschlechtert Kaffee nach 14 Uhr den *Tiefschlaf?*",
+      "sprecher": "Kaffee nach 14 Uhr soll den Tiefschlaf verschlechtern. Was sagt die Studienlage dazu?",
+      "audio": "s0.wav",
+      "dauer": 5.42,
+      "woerter": [
+        {
+          "w": "Kaffee",
+          "von": 0.15,
+          "bis": 0.54
+        },
+        {
+          "w": "nach",
+          "von": 0.54,
+          "bis": 0.82
+        },
+        {
+          "w": "14",
+          "von": 0.82,
+          "bis": 1.02
+        },
+        {
+          "w": "Uhr",
+          "von": 1.02,
+          "bis": 1.26
+        },
+        {
+          "w": "soll",
+          "von": 1.26,
+          "bis": 1.55
+        },
+        {
+          "w": "den",
+          "von": 1.55,
+          "bis": 1.79
+        },
+        {
+          "w": "Tiefschlaf",
+          "von": 1.79,
+          "bis": 2.37
+        },
+        {
+          "w": "verschlechtern.",
+          "von": 2.37,
+          "bis": 3.19
+        },
+        {
+          "w": "Was",
+          "von": 3.19,
+          "bis": 3.43
+        },
+        {
+          "w": "sagt",
+          "von": 3.43,
+          "bis": 3.72
+        },
+        {
+          "w": "die",
+          "von": 3.72,
+          "bis": 3.96
+        },
+        {
+          "w": "Studienlage",
+          "von": 3.96,
+          "bis": 4.58
+        },
+        {
+          "w": "dazu?",
+          "von": 4.58,
+          "bis": 4.92
+        }
+      ]
+    },
+    {
+      "typ": "suche",
+      "text": "Wir haben die *Studien* geprüft.",
+      "behauptung": "Kaffee nach 14 Uhr verschlechtert den Tiefschlaf",
+      "gefunden": 12,
+      "sprecher": "Wir haben zwölf passende Studien gefunden, gelesen und eingeordnet.",
+      "audio": "s1.wav",
+      "dauer": 4.48,
+      "woerter": [
+        {
+          "w": "Wir",
+          "von": 0.15,
+          "bis": 0.4
+        },
+        {
+          "w": "haben",
+          "von": 0.4,
+          "bis": 0.75
+        },
+        {
+          "w": "zwölf",
+          "von": 0.75,
+          "bis": 1.1
+        },
+        {
+          "w": "passende",
+          "von": 1.1,
+          "bis": 1.59
+        },
+        {
+          "w": "Studien",
+          "von": 1.59,
+          "bis": 2.04
+        },
+        {
+          "w": "gefunden,",
+          "von": 2.04,
+          "bis": 2.59
+        },
+        {
+          "w": "gelesen",
+          "von": 2.59,
+          "bis": 3.03
+        },
+        {
+          "w": "und",
+          "von": 3.03,
+          "bis": 3.28
+        },
+        {
+          "w": "eingeordnet.",
+          "von": 3.28,
+          "bis": 3.98
+        }
+      ]
+    },
+    {
+      "typ": "bilanz",
+      "text": "Das ist die *Studienlage*:",
+      "pro": 4,
+      "contra": 2,
+      "unklar": 6,
+      "sprecher": "Vier sprechen dafür, zwei dagegen, sechs sind unklar.",
+      "audio": "s2.wav",
+      "dauer": 4.0,
+      "woerter": [
+        {
+          "w": "Vier",
+          "von": 0.15,
+          "bis": 0.46
+        },
+        {
+          "w": "sprechen",
+          "von": 0.46,
+          "bis": 0.99
+        },
+        {
+          "w": "dafür,",
+          "von": 0.99,
+          "bis": 1.41
+        },
+        {
+          "w": "zwei",
+          "von": 1.41,
+          "bis": 1.72
+        },
+        {
+          "w": "dagegen,",
+          "von": 1.72,
+          "bis": 2.25
+        },
+        {
+          "w": "sechs",
+          "von": 2.25,
+          "bis": 2.61
+        },
+        {
+          "w": "sind",
+          "von": 2.61,
+          "bis": 2.93
+        },
+        {
+          "w": "unklar.",
+          "von": 2.93,
+          "bis": 3.4
+        }
+      ]
+    },
+    {
+      "typ": "studie",
+      "seite": "pro",
+      "titel": "Koffein und Schlaf: systematische Übersichtsarbeit",
+      "art": "Systematisches Review",
+      "jahr": 2017,
+      "aussage": "Koffein senkt im Überblick den Tiefschlaf und erhöht Leichtschlaf und Wachphasen.",
+      "teilnehmer": null,
+      "doi": "10.1016/j.smrv.2016.01.006",
+      "sprecher": "Eine systematische Übersichtsarbeit fand, dass Koffein den Tiefschlaf im Überblick senkt.",
+      "audio": "s3.wav",
+      "dauer": 5.24,
+      "woerter": [
+        {
+          "w": "Eine",
+          "von": 0.15,
+          "bis": 0.42
+        },
+        {
+          "w": "systematische",
+          "von": 0.42,
+          "bis": 1.1
+        },
+        {
+          "w": "Übersichtsarbeit",
+          "von": 1.1,
+          "bis": 1.92
+        },
+        {
+          "w": "fand,",
+          "von": 1.92,
+          "bis": 2.24
+        },
+        {
+          "w": "dass",
+          "von": 2.24,
+          "bis": 2.51
+        },
+        {
+          "w": "Koffein",
+          "von": 2.51,
+          "bis": 2.92
+        },
+        {
+          "w": "den",
+          "von": 2.92,
+          "bis": 3.15
+        },
+        {
+          "w": "Tiefschlaf",
+          "von": 3.15,
+          "bis": 3.69
+        },
+        {
+          "w": "im",
+          "von": 3.69,
+          "bis": 3.88
+        },
+        {
+          "w": "Überblick",
+          "von": 3.88,
+          "bis": 4.38
+        },
+        {
+          "w": "senkt.",
+          "von": 4.38,
+          "bis": 4.74
+        }
+      ]
+    },
+    {
+      "typ": "studie",
+      "seite": "contra",
+      "titel": "Koffein und Schlaf bei Jugendlichen: Crossover-Studie",
+      "art": "RCT",
+      "jahr": 2020,
+      "aussage": "Bei Jugendlichen senkte eine moderate Koffeindosis den Tiefschlaf im Schnitt nicht deutlich, aber einzelne Jugendliche reagierten stark.",
+      "teilnehmer": "18 Personen",
+      "doi": "10.1016/j.bcp.2020.114283",
+      "sprecher": "Eine randomisierte Crossover-Studie mit Jugendlichen fand im Schnitt keinen deutlichen Tiefschlaf-Effekt, einzelne reagierten aber stark.",
+      "audio": "s4.wav",
+      "dauer": 7.56,
+      "woerter": [
+        {
+          "w": "Eine",
+          "von": 0.15,
+          "bis": 0.42
+        },
+        {
+          "w": "randomisierte",
+          "von": 0.42,
+          "bis": 1.1
+        },
+        {
+          "w": "Crossover-Studie",
+          "von": 1.1,
+          "bis": 1.91
+        },
+        {
+          "w": "mit",
+          "von": 1.91,
+          "bis": 2.14
+        },
+        {
+          "w": "Jugendlichen",
+          "von": 2.14,
+          "bis": 2.77
+        },
+        {
+          "w": "fand",
+          "von": 2.77,
+          "bis": 3.04
+        },
+        {
+          "w": "im",
+          "von": 3.04,
+          "bis": 3.22
+        },
+        {
+          "w": "Schnitt",
+          "von": 3.22,
+          "bis": 3.63
+        },
+        {
+          "w": "keinen",
+          "von": 3.63,
+          "bis": 3.99
+        },
+        {
+          "w": "deutlichen",
+          "von": 3.99,
+          "bis": 4.53
+        },
+        {
+          "w": "Tiefschlaf-Effekt,",
+          "von": 4.53,
+          "bis": 5.43
+        },
+        {
+          "w": "einzelne",
+          "von": 5.43,
+          "bis": 5.89
+        },
+        {
+          "w": "reagierten",
+          "von": 5.89,
+          "bis": 6.43
+        },
+        {
+          "w": "aber",
+          "von": 6.43,
+          "bis": 6.7
+        },
+        {
+          "w": "stark.",
+          "von": 6.7,
+          "bis": 7.06
+        }
+      ]
+    },
+    {
+      "typ": "hinweis",
+      "text": "Nur 2 von 6 Studien wurden im *Volltext* gelesen, die übrigen nur als Zusammenfassung.",
+      "sprecher": "Bei den eingeordneten Studien wurde nur ein Teil im Volltext gelesen, der Rest nur als Zusammenfassung.",
+      "audio": "s5.wav",
+      "dauer": 5.96,
+      "woerter": [
+        {
+          "w": "Bei",
+          "von": 0.15,
+          "bis": 0.37
+        },
+        {
+          "w": "den",
+          "von": 0.37,
+          "bis": 0.59
+        },
+        {
+          "w": "eingeordneten",
+          "von": 0.59,
+          "bis": 1.26
+        },
+        {
+          "w": "Studien",
+          "von": 1.26,
+          "bis": 1.65
+        },
+        {
+          "w": "wurde",
+          "von": 1.65,
+          "bis": 1.96
+        },
+        {
+          "w": "nur",
+          "von": 1.96,
+          "bis": 2.19
+        },
+        {
+          "w": "ein",
+          "von": 2.19,
+          "bis": 2.41
+        },
+        {
+          "w": "Teil",
+          "von": 2.41,
+          "bis": 2.67
+        },
+        {
+          "w": "im",
+          "von": 2.67,
+          "bis": 2.85
+        },
+        {
+          "w": "Volltext",
+          "von": 2.85,
+          "bis": 3.29
+        },
+        {
+          "w": "gelesen,",
+          "von": 3.29,
+          "bis": 3.73
+        },
+        {
+          "w": "der",
+          "von": 3.73,
+          "bis": 3.96
+        },
+        {
+          "w": "Rest",
+          "von": 3.96,
+          "bis": 4.22
+        },
+        {
+          "w": "nur",
+          "von": 4.22,
+          "bis": 4.44
+        },
+        {
+          "w": "als",
+          "von": 4.44,
+          "bis": 4.66
+        },
+        {
+          "w": "Zusammenfassung.",
+          "von": 4.66,
+          "bis": 5.46
+        }
+      ]
+    },
+    {
+      "typ": "abspann",
+      "text": "Bilde dir deine *eigene* Meinung.",
+      "sprecher": "Alle Studien könnt ihr in der App selbst nachlesen und euch euer eigenes Urteil bilden.",
+      "audio": "s6.wav",
+      "dauer": 5.78,
+      "woerter": [
+        {
+          "w": "Alle",
+          "von": 0.15,
+          "bis": 0.45
+        },
+        {
+          "w": "Studien",
+          "von": 0.45,
+          "bis": 0.9
+        },
+        {
+          "w": "könnt",
+          "von": 0.9,
+          "bis": 1.25
+        },
+        {
+          "w": "ihr",
+          "von": 1.25,
+          "bis": 1.49
+        },
+        {
+          "w": "in",
+          "von": 1.49,
+          "bis": 1.69
+        },
+        {
+          "w": "der",
+          "von": 1.69,
+          "bis": 1.94
+        },
+        {
+          "w": "App",
+          "von": 1.94,
+          "bis": 2.19
+        },
+        {
+          "w": "selbst",
+          "von": 2.19,
+          "bis": 2.59
+        },
+        {
+          "w": "nachlesen",
+          "von": 2.59,
+          "bis": 3.14
+        },
+        {
+          "w": "und",
+          "von": 3.14,
+          "bis": 3.39
+        },
+        {
+          "w": "euch",
+          "von": 3.39,
+          "bis": 3.69
+        },
+        {
+          "w": "euer",
+          "von": 3.69,
+          "bis": 3.99
+        },
+        {
+          "w": "eigenes",
+          "von": 3.99,
+          "bis": 4.43
+        },
+        {
+          "w": "Urteil",
+          "von": 4.43,
+          "bis": 4.83
+        },
+        {
+          "w": "bilden.",
+          "von": 4.83,
+          "bis": 5.28
+        }
+      ]
+    }
+  ]
+}

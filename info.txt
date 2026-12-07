@@ -1,0 +1,3 @@
+stream|codec_type=video
+stream|codec_type=audio
+format|duration=38.443000
