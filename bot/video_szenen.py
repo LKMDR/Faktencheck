@@ -22,13 +22,14 @@ Der Kanal urteilt NICHT ("stimmt"/"stimmt nicht"), er zeigt beide Seiten. Die Zu
 Nutze nur Fakten aus dem übergebenen Prüfergebnis. Erfinde keine Zahlen, Studien oder Ergebnisse.
 Markiere in "hook" genau ein Schlüsselwort mit Sternchen, z. B. "Macht Kaffee wirklich *abhängig?*".
 Studientitel ("titel_pro", "titel_contra"): deutscher Kurztitel, max. 7 Wörter, beschreibt, was untersucht wurde.
-"hinweis": eine Lesehilfe aus dem Prüfergebnis, max. 14 Wörter, ohne Urteil; ein Wort mit Sternchen betonen.
+"hinweis": eine der "lesehilfen" aus dem Prüfergebnis, gekürzt auf max. 14 Wörter, ohne Urteil und ohne eigene Erklärung,
+warum Ergebnisse abweichen; ein Wort mit Sternchen betonen (die Sternchen sind nur Formatierung).
 Sprechtexte ("sprecher_…"): je ein kurzer, natürlicher Satz, max. 18 Wörter. Jeder Sprechtext gehört NUR zu seiner Szene
 und nennt keine Anzahl von Studien (die Zahlen spricht das Video selbst):
 - sprecher_hook: stellt die Behauptung als Frage vor
 - sprecher_pro: was die gezeigte Studie dafür gefunden hat (Studienart nennen)
 - sprecher_contra: was die gezeigte Studie dagegen gefunden hat (Studienart nennen)
-- sprecher_hinweis: spricht die Lesehilfe aus "hinweis" aus
+- sprecher_hinweis: sagt dieselbe Lesehilfe in eigenen Worten; erwähnt nie Sternchen oder einzelne "Wörter"
 - sprecher_abspann: lädt ein, alle Studien in der App selbst nachzulesen
 "beschreibung": Videobeschreibung mit den DOI-Links der gezeigten Studien und 5 Hashtags."""
 
