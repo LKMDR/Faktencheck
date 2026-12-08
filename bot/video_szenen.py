@@ -13,6 +13,7 @@ import shutil
 import subprocess
 
 from app.pipeline.llm import ask_json
+from bot.sicher import zahlen_pruefen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIDEO_DIR = os.path.join(ROOT, "video")
@@ -41,7 +42,9 @@ Felder:
 - "hinweis": ein Merksatz über einen typischen Denkfehler, passend zu einer der "lesehilfen", max. 12 Wörter,
   als allgemeine Regel (z. B. "Ein Zusammenhang ist noch kein *Beweis* für Ursache und Wirkung."). Ein Wort mit Sternchen.
 - "sprecher_hinweis": den Merksatz in eigenen Worten sprechen, max. 16 Wörter; nie Sternchen oder "das Wort" erwähnen.
-- "beschreibung": Videobeschreibung, max. 60 Wörter, mit den DOI-Links der gezeigten Studien und 5 Hashtags."""
+- "beschreibung": Videobeschreibung, max. 50 Wörter, OHNE Links (die Studien-Links fügt das Programm aus den Daten an),
+  mit 5 Hashtags.
+Nenne in den Mini-Geschichten nur Zahlen, Länder und Details, die im Prüfergebnis stehen."""
 
 TEXTE_SCHEMA = {
     "type": "object",
@@ -103,9 +106,15 @@ def texte_schreiben(result: dict) -> dict:
     return ask_json(TEXTE_SYSTEM, json.dumps(slim, ensure_ascii=False), TEXTE_SCHEMA, max_tokens=6000)
 
 
-def _teilnehmer(text: str | None) -> str | None:
+def _teilnehmer(text: str | None, studientyp: str | None = None) -> str | None:
+    """Teilnehmerzahl für die Studienkarte. Bei Übersichtsarbeiten ist eine nackte Zahl oft die Zahl
+    der Studien, nicht der Personen – dann lieber weglassen als falsch beschriften."""
     text = kuerzen(text or "", 4)
-    return f"{text} Personen" if text.isdigit() else (text or None)
+    if text.isdigit():
+        if studientyp in ("Meta-Analyse", "Systematisches Review"):
+            return None
+        return f"{text} Personen"
+    return text or None
 
 
 def _art(studientyp: str | None) -> str:
@@ -114,11 +123,21 @@ def _art(studientyp: str | None) -> str:
     return f"{einfach} ({art})" if einfach else art
 
 
-def _studie(seite: str, s: dict, titel: str, sprecher: str) -> dict:
+def _studie(seite: str, s: dict, titel: str, sprecher: str, warnungen: list | None = None) -> dict:
+    # Zahlen in KI-Texten müssen in den Daten der Studie stehen, sonst feste Texte aus den Daten
+    quellen = [s.get("kurz"), s.get("teilnehmer"), s.get("jahr"), s.get("titel")]
+    falsch = zahlen_pruefen(f"{titel} {sprecher}", quellen)
+    if falsch:
+        if warnungen is not None:
+            warnungen.append(f"Studie {seite}: Zahl(en) {falsch} nicht in den Daten, KI-Text ersetzt")
+        einfach = ART_EINFACH.get(s.get("studientyp") or "", "Eine Studie")
+        titel = f"{einfach} aus {s.get('jahr') or 'unbekanntem Jahr'}"
+        sprecher = kuerzen(f"{einfach} aus dem Jahr {s.get('jahr')}. {s.get('kurz') or ''}", 24)
     return {
         "typ": "studie", "seite": seite, "titel": kuerzen(titel, 7),
         "art": _art(s.get("studientyp")), "jahr": s.get("jahr"),
-        "aussage": kuerzen(s.get("kurz") or "", 22), "teilnehmer": _teilnehmer(s.get("teilnehmer")),
+        "aussage": kuerzen(s.get("kurz") or "", 22),
+        "teilnehmer": _teilnehmer(s.get("teilnehmer"), s.get("studientyp")),
         "doi": s.get("doi"), "sprecher": sprecher,
     }
 
@@ -127,10 +146,20 @@ def szenen_bauen(result: dict, texte: dict) -> dict:
     """Setzt die Szenen zusammen. Zahlen und Studien stammen nur aus `result`."""
     pro, contra, unklar = (len(result[k]) for k in ("pro", "contra", "unklar"))
     gesamt = pro + contra + unklar
+    warnungen: list[str] = []
+    # Hook und Merksatz dürfen gar keine Zahlen enthalten (die stehen nur in den festen Sätzen)
+    for feld in ("hook", "sprecher_hook", "hinweis", "sprecher_hinweis"):
+        if zahlen_pruefen(texte.get(feld, ""), []):
+            warnungen.append(f"{feld}: enthält eine Zahl, durch festen Text ersetzt")
+            texte = {**texte, feld: {"hook": "Was sagen die *Studien?*",
+                                     "sprecher_hook": "Was sagen die Studien dazu?",
+                                     "hinweis": "Ein Zusammenhang ist noch kein *Beweis* für Ursache und Wirkung.",
+                                     "sprecher_hinweis": "Ein Zusammenhang allein beweist noch nicht, "
+                                                         "was die Ursache ist."}[feld]}
     szenen = [
-        # 0–3 s: Frage + Versprechen
-        {"typ": "hook", "text": kuerzen(texte["hook"], 9), "untertitel": f"{gesamt} Studien gelesen",
-         "sprecher": f"{texte['sprecher_hook'].strip()} Ich habe {zahl(gesamt)} Studien dazu gelesen."},
+        # 0–3 s: Frage + Versprechen. „angesehen“ statt „gelesen“: meist wurde nur die Zusammenfassung gelesen.
+        {"typ": "hook", "text": kuerzen(texte["hook"], 9), "untertitel": f"{gesamt} Studien angesehen",
+         "sprecher": f"{texte['sprecher_hook'].strip()} Ich habe mir {zahl(gesamt)} Studien dazu angesehen."},
         # 3–6 s: offene Frage, die der Merksatz am Ende einlöst
         {"typ": "suche", "text": "Was sagen die *Studien?*", "behauptung": result["behauptung"], "gefunden": gesamt,
          "sprecher": "Und am Ende zeige ich dir, worauf du bei solchen Studien achten solltest."},
@@ -138,13 +167,16 @@ def szenen_bauen(result: dict, texte: dict) -> dict:
          "sprecher": bilanz_satz(pro, contra, unklar)},
     ]
     if result["pro"]:
-        szenen.append(_studie("pro", result["pro"][0], texte["titel_pro"], texte["sprecher_pro"]))
+        szenen.append(_studie("pro", result["pro"][0], texte["titel_pro"], texte["sprecher_pro"], warnungen))
     if result["contra"]:
-        szenen.append(_studie("contra", result["contra"][0], texte["titel_contra"], texte["sprecher_contra"]))
+        szenen.append(_studie("contra", result["contra"][0], texte["titel_contra"], texte["sprecher_contra"],
+                              warnungen))
     szenen.append({"typ": "hinweis", "text": kuerzen(texte["hinweis"], 14), "sprecher": texte["sprecher_hinweis"]})
     szenen.append({"typ": "abspann", "text": "Bilde dir deine *eigene* Meinung.", "pro": pro, "contra": contra,
                    "sprecher": abspann_satz(pro, contra)})
-    return {"app_url": APP_URL, "szenen": szenen}
+    for w in warnungen:
+        print(f"::warning::{w}")
+    return {"app_url": APP_URL, "szenen": szenen, "warnungen": warnungen}
 
 
 def wortzeiten(text: str, dauer: float, vorlauf: float = 0.15) -> list[dict]:

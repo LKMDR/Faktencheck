@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from bot import video_szenen as vs  # noqa: E402
+from bot.sicher import beschreibung_bauen, freigabe, freigabe_datei  # noqa: E402
 
 OUT = os.path.join(vs.ROOT, "out")
 
@@ -36,9 +37,13 @@ def main() -> None:
         result = check_claim(claim, queries)
         if not (result["pro"] or result["contra"]):
             sys.exit(f"Zu wenig Studien für ein Video: {claim}")
+        if not result.get("vollstaendig", True):
+            sys.exit(f"Teilergebnis, kein Video: {'; '.join(result.get('luecken', []))}")
         texte = vs.texte_schreiben(result)
         video = vs.szenen_bauen(result, texte)
-        beschreibung = texte["beschreibung"]
+        gezeigt = [result["pro"][0] if result["pro"] else None, result["contra"][0] if result["contra"] else None]
+        beschreibung = beschreibung_bauen(texte["beschreibung"], gezeigt, claim)
+        freigabe_datei(OUT, "video_test", freigabe(claim))
     video = vs.vertonen(video)
     ziel = vs.rendern(video, os.path.join(OUT, "video_test.mp4"))
     with open(os.path.join(OUT, "szenen.json"), "w", encoding="utf-8") as f:

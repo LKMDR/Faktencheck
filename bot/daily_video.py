@@ -20,7 +20,8 @@ import textwrap
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.pipeline import check_claim  # noqa: E402
-from app.pipeline.schutz import HINWEIS_VORSICHT, bewerten  # noqa: E402
+from app.pipeline.schutz import bewerten  # noqa: E402
+from bot.sicher import beschreibung_bauen, freigabe, freigabe_datei, zahlen_pruefen  # noqa: E402
 from app.pipeline.llm import ask_json  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,7 +43,8 @@ Aufbau in genau 5 Folien:
  4. Worauf man achten sollte (z. B. Experiment vs. Beobachtung, kleine Gruppe) – ohne Urteil
  5. "Lies selbst nach: alle Studien in der App – Link in Bio, {APP_URL}"
 Jede Folie: "bild" = kurzer Bildschirmtext (max. 12 Wörter), "sprecher" = gesprochener Satz (max. 25 Wörter).
-Dazu "beschreibung": Videobeschreibung mit den DOI-Links der genannten Studien und 5 Hashtags.
+Dazu "beschreibung": Videobeschreibung OHNE Links (die Studien-Links fügt das Programm an), mit 5 Hashtags.
+Nenne nur Zahlen und Jahre, die im Prüfergebnis stehen.
 """
 
 SCRIPT_SCHEMA = {
@@ -159,14 +161,27 @@ def main() -> None:
         print(f"Zu wenig Studien für ein Video: {claim}")
     else:
         script = make_script(claim, result)
-        if schutz["stufe"] == "vorsicht":  # fester Hinweis in der Videobeschreibung
-            script["beschreibung"] = f"{script['beschreibung']}\n\n{HINWEIS_VORSICHT}"
+        # Links nur aus den Daten, nie von der KI; Vorsicht-Hinweis und KI-Kennzeichnung fest
+        gezeigt = [result["pro"][0] if result["pro"] else None, result["contra"][0] if result["contra"] else None]
+        script["beschreibung"] = beschreibung_bauen(script["beschreibung"], gezeigt, claim)
+        # Zahlen in den Folien müssen im Prüfergebnis stehen (sonst Warnung zum Nachprüfen)
+        daten = json.dumps({k: result.get(k) for k in ("behauptung", "uebersicht", "pro", "contra", "unklar")},
+                           ensure_ascii=False)
+        warnungen = []
+        for i, folie in enumerate(script["folien"], 1):
+            falsch = zahlen_pruefen(f"{folie['bild']} {folie['sprecher']}", [daten])
+            if falsch:
+                warnungen.append(f"Folie {i}: Zahl(en) {falsch} stehen nicht im Prüfergebnis – bitte prüfen")
+                print(f"::warning::Folie {i}: Zahl(en) {falsch} nicht im Prüfergebnis")
         name = f"video_{len(open(DONE).read().splitlines()) + 1 if os.path.exists(DONE) else 1:03d}"
         path = render_video(script, name)
+        info = freigabe(claim)
+        freigabe_datei(OUT, name, info)
         with open(os.path.join(OUT, f"{name}.txt"), "w", encoding="utf-8") as f:
             f.write(script["beschreibung"])
         with open(os.path.join(OUT, f"{name}.json"), "w", encoding="utf-8") as f:
-            json.dump({"claim": claim, "result": result, "script": script}, f, ensure_ascii=False, indent=2)
+            json.dump({"claim": claim, "result": result, "script": script, "warnungen": warnungen,
+                       "freigabe": info, "schutzstufe": schutz["stufe"]}, f, ensure_ascii=False, indent=2)
         print(f"Fertig: {path}")
     with open(DONE, "a", encoding="utf-8") as f:
         f.write(claim + "\n")
