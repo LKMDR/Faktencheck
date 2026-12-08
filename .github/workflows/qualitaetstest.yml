@@ -8,6 +8,9 @@ on:
       zweite_meinung:
         description: "Zweite unabhängige Einordnung (1 = an, 0 = aus)"
         default: "1"
+      umfang:
+        description: "alles = ganzer Test (ca. 30 Min.), nur_arten = nur Art der Behauptung (ca. 2 Min.)"
+        default: "alles"
 
 permissions:
   contents: write      # Bericht wird ins Repository geschrieben (qualitaet/bericht.md)
@@ -24,7 +27,13 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
+      - name: Art der Behauptung prüfen (20 kurze Fälle)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_1 || secrets.ANTHROPIC_API_KEY }}
+          LLM_MODEL: ${{ inputs.modell }}
+        run: python -m tools.artentest
       - name: Testfälle durch den Checker schicken
+        if: inputs.umfang != 'nur_arten'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_1 || secrets.ANTHROPIC_API_KEY }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}

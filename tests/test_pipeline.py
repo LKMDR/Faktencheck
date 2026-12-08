@@ -311,7 +311,8 @@ class Jobs(unittest.TestCase):
         from unittest import mock
         import app.pipeline as P
         seen = []
-        fake_claims = [{"claim": "A", "queries": ["a"]}, {"claim": "B", "queries": ["b"]}]
+        fake_claims = [{"claim": "A", "queries": ["a"], "art": "wissenschaftlich"},
+                       {"claim": "B", "queries": ["b"], "art": "wissenschaftlich"}]
 
         def fake_check(claim, queries, progress):
             progress("Suche Studien")

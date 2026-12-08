@@ -7,7 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from . import cache
-from .claims import extract_claims
+from .claims import extract_claims, hinweise_fuer, karte
 from .fulltext import load_context
 from .judge import judge, overview, reading_hints
 from .quality import filter_and_rank, narrative_reviews, relevant_to
@@ -89,18 +89,31 @@ def check_claim(claim: str, queries: list[str], progress=_noop) -> dict:
 
 
 def check_transcript(transcript: str, progress=_noop) -> dict:
-    progress("Suche prüfbare Aussagen im Video")
+    progress("Suche Aussagen im Video")
     claims = extract_claims(transcript)
-    progress(f"{len(claims)} prüfbare Aussage(n) gefunden" if claims else "Keine prüfbare Aussage gefunden")
+    wiss = [c for c in claims if c["art"] == "wissenschaftlich"]
+    if not claims:
+        progress("Keine Aussage gefunden")
+    elif wiss:
+        progress(f"{len(wiss)} mit Studien prüfbare Aussage(n) gefunden")
+    else:
+        progress("Die Aussagen im Video lassen sich nicht mit Studien prüfen")
     results = []
-    for i, c in enumerate(claims, 1):
-        prefix = f"Aussage {i} von {len(claims)}: " if len(claims) > 1 else ""
-        results.append(check_claim(c["claim"], c["queries"], lambda t, p=prefix: progress(p + t)))
+    for i, c in enumerate(wiss, 1):
+        prefix = f"Aussage {i} von {len(wiss)}: " if len(wiss) > 1 else ""
+        res = dict(check_claim(c["claim"], c["queries"], lambda t, p=prefix: progress(p + t)))
+        extra = hinweise_fuer(c)  # feste Hinweise je nach Herkunft (Zitat, Produkt, neue Studie …)
+        res["lesehilfen"] = extra + list(res.get("lesehilfen", []))
+        res.update({"original": c.get("original"), "art": "wissenschaftlich", "pruefbar": True})
+        results.append(res)
+    results += [karte(c) for c in claims if c["art"] != "wissenschaftlich"]
     progress("Fertig")
     return {
         "transkript": transcript,
         "behauptungen": results,
+        "anzahl_geprueft": len(wiss),
         "hinweis": "Diese App bewertet keine Aussagen. Sie zeigt Studien, die dafür und dagegen sprechen – "
                    "automatisch ausgewählt und eingeordnet, deshalb können Fehler passieren. "
+                   "Ob ein Video echt ist und wer darin spricht, prüfen wir nicht. "
                    "Öffne die Originalstudien und bilde dir deine eigene Meinung. Keine medizinische Beratung.",
     }

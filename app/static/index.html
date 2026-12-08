@@ -138,15 +138,28 @@ function studyHtml(s) {
   </div>`;
 }
 
+const ARTEN = { ereignis: "Nachricht", zitat: "Zitat", statistik: "Statistik", recht: "Rechtsfrage",
+  geschichte: "Geschichte", produkt: "Produkt", persoenlich: "Erlebnis", meinung: "Meinung" };
+
+// Aussage, die sich nicht mit Studien prüfen lässt: fester Text statt Studien
+function kartenHtml(b) {
+  return `<div class="card">
+    <div class="meta"><span class="tag">${esc(ARTEN[b.art] || "Nicht prüfbar")}</span>Nicht mit Studien prüfbar</div>
+    <div><strong>${esc(b.behauptung)}</strong></div>
+    <p class="meta">${esc(b.karte)}</p>
+  </div>`;
+}
+
 function render(data) {
   if (!data.behauptungen.length) {
-    $("results").innerHTML = `<div class="card">In diesem Video wurde keine Aussage gefunden, die sich mit Studien prüfen lässt.</div>`;
+    $("results").innerHTML = `<div class="card">In diesem Video wurde keine Behauptung gefunden.</div>`;
     return;
   }
-  $("results").innerHTML = data.behauptungen.map((b) => `
+  $("results").innerHTML = data.behauptungen.map((b) => b.pruefbar === false ? kartenHtml(b) : `
     <div class="card">
       <div class="meta">So haben wir die Aussage verstanden – stimmt das?</div>
       <div><strong>${esc(b.behauptung)}</strong></div>
+      ${b.original && b.original !== b.behauptung ? `<div class="meta">Im Video: „${esc(b.original)}“</div>` : ""}
       ${b.geprueft_am ? `<div class="meta">Stand der Prüfung: ${esc(b.geprueft_am.split("-").reverse().join("."))}</div>` : ""}
       <p class="overview">${esc(b.uebersicht)}</p>
       ${b.lesehilfen && b.lesehilfen.length ? `<ul class="hints">${b.lesehilfen.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}

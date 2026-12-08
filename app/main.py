@@ -111,7 +111,7 @@ def _start_check(request: Request, file: UploadFile | None, text: str | None) ->
         raise
     try:
         # Scheitert die Prüfung, zählt sie nicht aufs Gratis-Kontingent.
-        return JOBS.start(work, arg, on_error=lambda: cache.release(keys))
+        return JOBS.start(work, arg, keys, on_error=lambda: cache.release(keys))
     except Ausgelastet as err:
         cache.release(keys)
         if work is _work_file:
@@ -119,19 +119,27 @@ def _start_check(request: Request, file: UploadFile | None, text: str | None) ->
         raise HTTPException(503, str(err))
 
 
-def _work_text(progress, text: str) -> dict:
-    return check_transcript(text, progress)
+def _ergebnis(result: dict, keys: list[str]) -> dict:
+    # Nichts mit Studien geprüft (nur Nachrichten, Zitate …): kostet kein Gratis-Kontingent.
+    if not result.get("anzahl_geprueft"):
+        cache.release(keys)
+    return result
 
 
-def _work_file(progress, path: str) -> dict:
+def _work_text(progress, text: str, keys: list[str]) -> dict:
+    return _ergebnis(check_transcript(text, progress), keys)
+
+
+def _work_file(progress, path: str, keys: list[str]) -> dict:
     try:
         progress("Wandle die Sprache im Video in Text um")
         transcript = transcribe(path)
     finally:
         os.remove(path)
     if len(transcript) < 20:
-        raise RuntimeError("Im Video wurde kaum Sprache erkannt.")
-    return check_transcript(transcript, progress)
+        raise RuntimeError("Im Video wurde kaum Sprache erkannt. Steht die Behauptung nur als Text im Video? "
+                           "Dann tippe sie bitte ein.")
+    return _ergebnis(check_transcript(transcript, progress), keys)
 
 
 def _save_upload(file: UploadFile) -> str:
