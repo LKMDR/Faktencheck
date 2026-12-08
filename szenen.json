@@ -1,0 +1,606 @@
+{
+  "app_url": "faktencheck.app",
+  "szenen": [
+    {
+      "typ": "hook",
+      "text": "Macht Kaffee am Nachmittag wirklich *schlechter* schlafen?",
+      "untertitel": "12 Studien angesehen",
+      "sprecher": "Verschlechtert Kaffee am Nachmittag wirklich deinen Tiefschlaf? Ich habe mir zwölf Studien dazu angesehen.",
+      "audio": "s0.wav",
+      "dauer": 5.92,
+      "woerter": [
+        {
+          "w": "Verschlechtert",
+          "von": 0.15,
+          "bis": 0.82
+        },
+        {
+          "w": "Kaffee",
+          "von": 0.82,
+          "bis": 1.16
+        },
+        {
+          "w": "am",
+          "von": 1.16,
+          "bis": 1.33
+        },
+        {
+          "w": "Nachmittag",
+          "von": 1.33,
+          "bis": 1.83
+        },
+        {
+          "w": "wirklich",
+          "von": 1.83,
+          "bis": 2.25
+        },
+        {
+          "w": "deinen",
+          "von": 2.25,
+          "bis": 2.59
+        },
+        {
+          "w": "Tiefschlaf?",
+          "von": 2.59,
+          "bis": 3.3
+        },
+        {
+          "w": "Ich",
+          "von": 3.3,
+          "bis": 3.51
+        },
+        {
+          "w": "habe",
+          "von": 3.51,
+          "bis": 3.76
+        },
+        {
+          "w": "mir",
+          "von": 3.76,
+          "bis": 3.97
+        },
+        {
+          "w": "zwölf",
+          "von": 3.97,
+          "bis": 4.27
+        },
+        {
+          "w": "Studien",
+          "von": 4.27,
+          "bis": 4.65
+        },
+        {
+          "w": "dazu",
+          "von": 4.65,
+          "bis": 4.9
+        },
+        {
+          "w": "angesehen.",
+          "von": 4.9,
+          "bis": 5.57
+        }
+      ]
+    },
+    {
+      "typ": "suche",
+      "text": "Was sagen die *Studien?*",
+      "behauptung": "Kaffee nach 14 Uhr verschlechtert den Tiefschlaf",
+      "gefunden": 12,
+      "sprecher": "Und am Ende zeige ich dir, worauf du bei solchen Studien achten solltest.",
+      "audio": "s1.wav",
+      "dauer": 4.36,
+      "woerter": [
+        {
+          "w": "Und",
+          "von": 0.15,
+          "bis": 0.36
+        },
+        {
+          "w": "am",
+          "von": 0.36,
+          "bis": 0.53
+        },
+        {
+          "w": "Ende",
+          "von": 0.53,
+          "bis": 0.79
+        },
+        {
+          "w": "zeige",
+          "von": 0.79,
+          "bis": 1.08
+        },
+        {
+          "w": "ich",
+          "von": 1.08,
+          "bis": 1.3
+        },
+        {
+          "w": "dir,",
+          "von": 1.3,
+          "bis": 1.55
+        },
+        {
+          "w": "worauf",
+          "von": 1.55,
+          "bis": 1.89
+        },
+        {
+          "w": "du",
+          "von": 1.89,
+          "bis": 2.06
+        },
+        {
+          "w": "bei",
+          "von": 2.06,
+          "bis": 2.27
+        },
+        {
+          "w": "solchen",
+          "von": 2.27,
+          "bis": 2.65
+        },
+        {
+          "w": "Studien",
+          "von": 2.65,
+          "bis": 3.03
+        },
+        {
+          "w": "achten",
+          "von": 3.03,
+          "bis": 3.37
+        },
+        {
+          "w": "solltest.",
+          "von": 3.37,
+          "bis": 4.01
+        }
+      ],
+      "sfx": "whoosh.wav"
+    },
+    {
+      "typ": "bilanz",
+      "text": "Das ist die *Studienlage*:",
+      "pro": 2,
+      "contra": 2,
+      "unklar": 8,
+      "sprecher": "Zwei sprechen dafür. Zwei dagegen. Acht sind unklar.",
+      "audio": "s2.wav",
+      "dauer": 4.09,
+      "woerter": [
+        {
+          "w": "Zwei",
+          "von": 0.15,
+          "bis": 0.45
+        },
+        {
+          "w": "sprechen",
+          "von": 0.45,
+          "bis": 0.94
+        },
+        {
+          "w": "dafür.",
+          "von": 0.94,
+          "bis": 1.53
+        },
+        {
+          "w": "Zwei",
+          "von": 1.53,
+          "bis": 1.82
+        },
+        {
+          "w": "dagegen.",
+          "von": 1.82,
+          "bis": 2.51
+        },
+        {
+          "w": "Acht",
+          "von": 2.51,
+          "bis": 2.81
+        },
+        {
+          "w": "sind",
+          "von": 2.81,
+          "bis": 3.1
+        },
+        {
+          "w": "unklar.",
+          "von": 3.1,
+          "bis": 3.74
+        }
+      ],
+      "sfx": "whoosh.wav"
+    },
+    {
+      "typ": "studie",
+      "seite": "pro",
+      "titel": "Koffein und Schlaf: Auswertung von Studien",
+      "art": "Übersicht aus vielen Studien (Systematisches Review)",
+      "jahr": 2017,
+      "aussage": "Koffein verringert laut einer Übersichtsarbeit meist den Tiefschlaf und verschlechtert die Schlafqualität.",
+      "teilnehmer": null,
+      "doi": "10.1016/j.smrv.2016.01.006",
+      "sprecher": "Forschende haben viele Studien zu Koffein und Schlaf ausgewertet. Das Ergebnis: Koffein verringert meist den Tiefschlaf und macht den Schlaf schlechter.",
+      "audio": "s3.wav",
+      "dauer": 8.29,
+      "woerter": [
+        {
+          "w": "Forschende",
+          "von": 0.15,
+          "bis": 0.65
+        },
+        {
+          "w": "haben",
+          "von": 0.65,
+          "bis": 0.95
+        },
+        {
+          "w": "viele",
+          "von": 0.95,
+          "bis": 1.24
+        },
+        {
+          "w": "Studien",
+          "von": 1.24,
+          "bis": 1.62
+        },
+        {
+          "w": "zu",
+          "von": 1.62,
+          "bis": 1.78
+        },
+        {
+          "w": "Koffein",
+          "von": 1.78,
+          "bis": 2.16
+        },
+        {
+          "w": "und",
+          "von": 2.16,
+          "bis": 2.37
+        },
+        {
+          "w": "Schlaf",
+          "von": 2.37,
+          "bis": 2.7
+        },
+        {
+          "w": "ausgewertet.",
+          "von": 2.7,
+          "bis": 3.46
+        },
+        {
+          "w": "Das",
+          "von": 3.46,
+          "bis": 3.67
+        },
+        {
+          "w": "Ergebnis:",
+          "von": 3.67,
+          "bis": 4.3
+        },
+        {
+          "w": "Koffein",
+          "von": 4.3,
+          "bis": 4.67
+        },
+        {
+          "w": "verringert",
+          "von": 4.67,
+          "bis": 5.18
+        },
+        {
+          "w": "meist",
+          "von": 5.18,
+          "bis": 5.47
+        },
+        {
+          "w": "den",
+          "von": 5.47,
+          "bis": 5.68
+        },
+        {
+          "w": "Tiefschlaf",
+          "von": 5.68,
+          "bis": 6.18
+        },
+        {
+          "w": "und",
+          "von": 6.18,
+          "bis": 6.39
+        },
+        {
+          "w": "macht",
+          "von": 6.39,
+          "bis": 6.68
+        },
+        {
+          "w": "den",
+          "von": 6.68,
+          "bis": 6.89
+        },
+        {
+          "w": "Schlaf",
+          "von": 6.89,
+          "bis": 7.23
+        },
+        {
+          "w": "schlechter.",
+          "von": 7.23,
+          "bis": 7.94
+        }
+      ],
+      "sfx": "pop.wav"
+    },
+    {
+      "typ": "studie",
+      "seite": "contra",
+      "titel": "Abendlicher Kaffee und Schlafqualität bei Studierenden",
+      "art": "Sonstige Studie",
+      "jahr": 2018,
+      "aussage": "Studierende, die abends Koffein tranken, zeigten keinen Zusammenhang zwischen Koffein und schlechterer Schlafqualität.",
+      "teilnehmer": "880 Personen",
+      "doi": "10.1111/jsr.12670",
+      "sprecher": "Untersucht wurden 880 Studierende und ihr Koffeinkonsum am Abend. Dabei zeigte sich kein Zusammenhang mit schlechterer Schlafqualität.",
+      "audio": "s4.wav",
+      "dauer": 8.31,
+      "woerter": [
+        {
+          "w": "Untersucht",
+          "von": 0.15,
+          "bis": 0.74
+        },
+        {
+          "w": "wurden",
+          "von": 0.74,
+          "bis": 1.13
+        },
+        {
+          "w": "880",
+          "von": 1.13,
+          "bis": 1.37
+        },
+        {
+          "w": "Studierende",
+          "von": 1.37,
+          "bis": 2.0
+        },
+        {
+          "w": "und",
+          "von": 2.0,
+          "bis": 2.25
+        },
+        {
+          "w": "ihr",
+          "von": 2.25,
+          "bis": 2.49
+        },
+        {
+          "w": "Koffeinkonsum",
+          "von": 2.49,
+          "bis": 3.23
+        },
+        {
+          "w": "am",
+          "von": 3.23,
+          "bis": 3.42
+        },
+        {
+          "w": "Abend.",
+          "von": 3.42,
+          "bis": 4.01
+        },
+        {
+          "w": "Dabei",
+          "von": 4.01,
+          "bis": 4.35
+        },
+        {
+          "w": "zeigte",
+          "von": 4.35,
+          "bis": 4.74
+        },
+        {
+          "w": "sich",
+          "von": 4.74,
+          "bis": 5.03
+        },
+        {
+          "w": "kein",
+          "von": 5.03,
+          "bis": 5.32
+        },
+        {
+          "w": "Zusammenhang",
+          "von": 5.32,
+          "bis": 6.01
+        },
+        {
+          "w": "mit",
+          "von": 6.01,
+          "bis": 6.25
+        },
+        {
+          "w": "schlechterer",
+          "von": 6.25,
+          "bis": 6.93
+        },
+        {
+          "w": "Schlafqualität.",
+          "von": 6.93,
+          "bis": 7.96
+        }
+      ],
+      "sfx": "pop.wav"
+    },
+    {
+      "typ": "hinweis",
+      "text": "Eine Studie an einer anderen *Gruppe* sagt nicht automatisch alles über dich.",
+      "sprecher": "Eine Studie mit anderen Menschen sagt nicht automatisch etwas über dich aus.",
+      "audio": "s5.wav",
+      "dauer": 4.2,
+      "woerter": [
+        {
+          "w": "Eine",
+          "von": 0.15,
+          "bis": 0.39
+        },
+        {
+          "w": "Studie",
+          "von": 0.39,
+          "bis": 0.71
+        },
+        {
+          "w": "mit",
+          "von": 0.71,
+          "bis": 0.91
+        },
+        {
+          "w": "anderen",
+          "von": 0.91,
+          "bis": 1.26
+        },
+        {
+          "w": "Menschen",
+          "von": 1.26,
+          "bis": 1.66
+        },
+        {
+          "w": "sagt",
+          "von": 1.66,
+          "bis": 1.9
+        },
+        {
+          "w": "nicht",
+          "von": 1.9,
+          "bis": 2.18
+        },
+        {
+          "w": "automatisch",
+          "von": 2.18,
+          "bis": 2.7
+        },
+        {
+          "w": "etwas",
+          "von": 2.7,
+          "bis": 2.97
+        },
+        {
+          "w": "über",
+          "von": 2.97,
+          "bis": 3.21
+        },
+        {
+          "w": "dich",
+          "von": 3.21,
+          "bis": 3.45
+        },
+        {
+          "w": "aus.",
+          "von": 3.45,
+          "bis": 3.85
+        }
+      ],
+      "sfx": "whoosh.wav"
+    },
+    {
+      "typ": "abspann",
+      "text": "Bilde dir deine *eigene* Meinung.",
+      "pro": 2,
+      "contra": 2,
+      "sprecher": "Also: zwei dafür, zwei dagegen. Alle Quellen findest du in der App. Bilde dir deine eigene Meinung.",
+      "audio": "s6.wav",
+      "dauer": 6.22,
+      "woerter": [
+        {
+          "w": "Also:",
+          "von": 0.15,
+          "bis": 0.62
+        },
+        {
+          "w": "zwei",
+          "von": 0.62,
+          "bis": 0.88
+        },
+        {
+          "w": "dafür,",
+          "von": 0.88,
+          "bis": 1.23
+        },
+        {
+          "w": "zwei",
+          "von": 1.23,
+          "bis": 1.48
+        },
+        {
+          "w": "dagegen.",
+          "von": 1.48,
+          "bis": 2.09
+        },
+        {
+          "w": "Alle",
+          "von": 2.09,
+          "bis": 2.34
+        },
+        {
+          "w": "Quellen",
+          "von": 2.34,
+          "bis": 2.73
+        },
+        {
+          "w": "findest",
+          "von": 2.73,
+          "bis": 3.12
+        },
+        {
+          "w": "du",
+          "von": 3.12,
+          "bis": 3.29
+        },
+        {
+          "w": "in",
+          "von": 3.29,
+          "bis": 3.46
+        },
+        {
+          "w": "der",
+          "von": 3.46,
+          "bis": 3.68
+        },
+        {
+          "w": "App.",
+          "von": 3.68,
+          "bis": 4.11
+        },
+        {
+          "w": "Bilde",
+          "von": 4.11,
+          "bis": 4.41
+        },
+        {
+          "w": "dir",
+          "von": 4.41,
+          "bis": 4.62
+        },
+        {
+          "w": "deine",
+          "von": 4.62,
+          "bis": 4.92
+        },
+        {
+          "w": "eigene",
+          "von": 4.92,
+          "bis": 5.27
+        },
+        {
+          "w": "Meinung.",
+          "von": 5.27,
+          "bis": 5.87
+        }
+      ],
+      "sfx": "whoosh.wav"
+    }
+  ],
+  "warnungen": [],
+  "stimme": "piper"
+}
