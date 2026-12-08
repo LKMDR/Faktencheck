@@ -34,7 +34,9 @@ Wichtige Regeln:
    wissenschaftliche Aussage, löse sie heraus: art = wissenschaftlich, und herkunft sagt, woher sie stammt
    (zitat, prominent, produkt, erlebnis; sonst direkt). Beispiel: „Ein Minister sagt, Studien zeigen,
    Masken bringen nichts“ -> wissenschaftlich, herkunft zitat, behauptung „Masken schützen nicht vor
-   Atemwegsinfekten“. Produkt -> den Wirkstoff prüfen („Retinol reduziert Falten“).
+   Atemwegsinfekten“. Produkt -> den Wirkstoff prüfen („Retinol reduziert Falten“). Nennt das Video
+   keinen Wirkstoff (nur „dieses Serum“, „dieses Pulver“, ein Markenname), ist art = produkt: ein Produkt
+   ohne bekannten Inhalt lässt sich nicht mit Studien prüfen.
 2. Namen von Personen, Accounts, Firmen und Marken gehören NIE in das Feld behauptung. Schreibe sie
    stattdessen in das Feld namen (alle Namen, die im Transkript vorkommen).
 3. original: der Satz aus dem Video, möglichst wörtlich.
