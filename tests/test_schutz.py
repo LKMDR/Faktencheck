@@ -152,7 +152,7 @@ class PruefungGesamt(unittest.TestCase):
         leer = {"pro": [], "contra": [], "unklar": [], "kausal": False, "luecken": []}
         with mock.patch.object(pipeline, "search_all", suche), \
                 mock.patch.object(pipeline, "filter_and_rank", lambda raw, queries: ([], [])), \
-                mock.patch.object(pipeline, "judge", lambda c, s: leer):
+                mock.patch.object(pipeline, "judge", lambda c, s, **k: leer):
             res = pipeline.check_claim("Teilergebnis-Testaussage zur Suche", ["x"])
         self.assertFalse(res["vollstaendig"])
         self.assertTrue(res["lesehilfen"][0].startswith("Teilergebnis"))
@@ -274,3 +274,27 @@ class App(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Datenschutz(unittest.TestCase):
+    def warte(self, store, job_id):
+        for _ in range(200):
+            if store.get(job_id)["status"] != "laeuft":
+                return
+            time.sleep(0.01)
+
+    def test_transkript_nur_fuer_eigenes_geraet(self):
+        store = jobs.JobStore()
+        job_id = store.start(lambda p: {"transkript": "privat", "behauptungen": []}, besitzer="geraet-1")
+        self.warte(store, job_id)
+        self.assertEqual(store.get(job_id, "geraet-1")["ergebnis"]["transkript"], "privat")
+        self.assertNotIn("transkript", store.get(job_id, "anderes-geraet")["ergebnis"])
+        self.assertNotIn("transkript", store.get(job_id)["ergebnis"])
+        self.assertNotIn("_besitzer", store.get(job_id, "geraet-1"))
+
+    def test_transkript_wird_nach_zehn_minuten_vergessen(self):
+        store = jobs.JobStore()
+        job_id = store.start(lambda p: {"transkript": "privat", "behauptungen": []}, besitzer="g")
+        self.warte(store, job_id)
+        with mock.patch.object(jobs.time, "time", return_value=time.time() + jobs.TRANSKRIPT_MAX_AGE + 1):
+            self.assertNotIn("transkript", store.get(job_id, "g")["ergebnis"])

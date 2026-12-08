@@ -20,7 +20,7 @@ DB = os.getenv("CACHE_DB", "faktencheck.db")
 MAX_AGE_DAYS = int(os.getenv("CACHE_MAX_AGE_DAYS", "90"))  # Studienlage ändert sich langsam
 
 # Bei jeder Änderung, die Ergebnisse beeinflusst (Suche, Filter, Einordnung), hochzählen.
-PIPELINE_VERSION = "2"
+PIPELINE_VERSION = "3"  # 3: strengere Regeln für sensible Themen, Konsens-Hinweis
 
 _LOCK = threading.Lock()
 

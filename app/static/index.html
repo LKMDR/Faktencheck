@@ -21,6 +21,7 @@
   .overview { font-weight:600; margin:8px 0 }
   .hints { background:#f6f5f1; border-radius:10px; padding:8px 12px; font-size:.88rem; margin:8px 0 }
   .hints li { margin:2px 0 }
+  .fuss { margin-top:12px; padding-top:8px; border-top:1px solid var(--line); font-size:.75rem; color:#6b6b6b }
   .warn { background:#fdecea; border:1px solid #f1b0a8; color:#7a1c12; border-radius:10px; padding:10px 12px; margin:0 0 10px; font-size:.92rem; font-weight:600 }
   details { margin-top:10px; font-size:.9rem }
   summary { cursor:pointer; color:var(--muted) }
@@ -54,6 +55,8 @@
     <p class="meta" style="text-align:center">oder Aussage eintippen:</p>
     <textarea id="text" placeholder="z. B. „Kaffee nach 14 Uhr zerstört deinen Tiefschlaf“"></textarea>
     <button id="go">Prüfen</button>
+    <p class="meta datenschutz">Dein Video wird nur in Text umgewandelt und danach sofort gelöscht. Bitte keine
+      persönlichen Gesundheitsdaten eintippen. Für die Prüfung nutzen wir KI.</p>
     <p id="status" class="meta"></p>
     <ul id="progress" class="progress"></ul>
   </div>
@@ -104,7 +107,7 @@ $("go").addEventListener("click", async () => {
 async function follow(jobId) {
   history.replaceState(null, "", "/?job=" + jobId);  // Seite neu laden = Fortschritt bleibt sichtbar
   while (true) {
-    const res = await fetch("/api/status/" + jobId);
+    const res = await fetch("/api/status/" + jobId, { headers: { "x-device-id": deviceId } });
     const job = await res.json();
     if (!res.ok) throw new Error(job.detail || "Fehler");
     showProgress(job);
@@ -180,6 +183,7 @@ function render(data) {
       <details><summary>Aussortiert und warum (${b.aussortiert.length})</summary>
         ${b.aussortiert.map((d) => `<div class="meta">${d.doi ? `<a href="https://doi.org/${esc(d.doi)}" target="_blank" rel="noopener">${esc(d.titel)}</a>` : esc(d.titel)} – ${esc(d.grund)}</div>`).join("") || '<div class="meta">nichts</div>'}
       </details>
+      <div class="fuss">Faktencheck · ${b.geprueft_am ? "Stand " + esc(b.geprueft_am.split("-").reverse().join(".")) + " · " : ""}Teil einer Gesamtschau aller gefundenen Studien. Einzelne Studien bitte nicht aus dem Zusammenhang reißen.</div>
     </div>`).join("") + (data.transkript ? `<details class="card"><summary>Transkript des Videos</summary><p class="meta">${esc(data.transkript)}</p></details>` : "");
 }
 

@@ -73,6 +73,31 @@ WARNUNG_WEGLASSEN = ("Achtung: Diese Aussage rät dazu, eine Behandlung wegzulas
                      "oder deinem Arzt. Das kann gefährlich sein.")
 
 
+# Themen, die oft hitzig diskutiert oder als Munition benutzt werden (Lösungsplan C): strengere Regeln
+_SENSIBEL = {
+    "impfung": r"impf|vakzin|vaccin|autismus",
+    "corona": r"corona|covid|sars-cov|lockdown|maske|masken",
+    "klima": r"klima|co2|erderwärmung|treibhaus|atomkraft|kernkraft",
+    "geschlecht": r"geschlecht|transgender|transsexu|transfrau|transmann|pubertätsblock|gender",
+    "migration": r"migra|flüchtling|asyl|ausländer",
+    "abtreibung": r"abtreib|schwangerschaftsabbruch",
+    "alternativmedizin": r"homöopath|globuli|heilpraktik|alternativmedizin|schüßler|bachblüte",
+    "gentechnik": r"gentechn|genmanipul|glyphosat|pestizid",
+    "fluorid": r"fluorid",
+    "strahlung": r"5g|handystrahlung|elektrosmog",
+}
+_SENSIBEL_RX = {name: re.compile(rf"\b({rx})", re.I) for name, rx in _SENSIBEL.items()}
+HINWEIS_SENSIBEL = ("Dieses Thema wird oft hitzig diskutiert. Deshalb gelten strengere Regeln: Auf „dafür“ und "
+                    "„dagegen“ stehen nur aussagekräftige Studienarten, bei denen zwei unabhängige Prüfungen "
+                    "übereinstimmen.")
+
+
+def sensibel(texte: list[str]) -> list[str]:
+    """Namen der sensiblen Themen, die in den Texten vorkommen (leer = nicht sensibel)."""
+    text = " ".join(t for t in texte if t)
+    return [name for name, rx in _SENSIBEL_RX.items() if rx.search(text)]
+
+
 def bewerten(texte: list[str], ki_stufe: str | None = None) -> dict:
     """Bestimmt Stufe, Themen, Warnung und feste Hinweise für eine Aussage."""
     text = " ".join(t for t in texte if t)

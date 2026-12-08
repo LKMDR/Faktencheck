@@ -78,9 +78,10 @@ def api_check(request: Request, file: UploadFile | None = File(None), text: str 
 
 
 @app.get("/api/status/{job_id}")
-def api_status(job_id: str):
-    """Stand einer Prüfung: Schritte bisher, und am Ende das Ergebnis oder der Fehler."""
-    job = JOBS.get(job_id)
+def api_status(job_id: str, request: Request):
+    """Stand einer Prüfung: Schritte bisher, und am Ende das Ergebnis oder der Fehler.
+    Das Transkript bekommt nur das Gerät, das die Prüfung gestartet hat."""
+    job = JOBS.get(job_id, request.headers.get("x-device-id"))
     if job is None:
         raise HTTPException(404, "Diese Prüfung ist nicht (mehr) bekannt. Bitte neu starten.")
     return JSONResponse(job)
@@ -111,7 +112,8 @@ def _start_check(request: Request, file: UploadFile | None, text: str | None) ->
         raise
     try:
         # Scheitert die Prüfung, zählt sie nicht aufs Gratis-Kontingent.
-        return JOBS.start(work, arg, keys, on_error=lambda: cache.release(keys))
+        besitzer = (request.headers.get("x-device-id") or "")[:100] or None
+        return JOBS.start(work, arg, keys, on_error=lambda: cache.release(keys), besitzer=besitzer)
     except Ausgelastet as err:
         cache.release(keys)
         if work is _work_file:

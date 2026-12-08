@@ -118,10 +118,11 @@ def _rate_chunk(args) -> dict:
         return {"_fehlgeschlagen": True}
 
 
-def judge(claim: str, studies: list[dict]) -> dict:
+def judge(claim: str, studies: list[dict], streng: bool = False) -> dict:
+    """streng=True bei sensiblen Themen: zweite Prüfung immer an, strengere Regeln (siehe sort_judgements)."""
     if not studies:
         return {"pro": [], "contra": [], "unklar": [], "kausal": False}
-    systems = [SYSTEM] + ([SECOND_OPINION] if USE_SECOND_OPINION else [])
+    systems = [SYSTEM] + ([SECOND_OPINION] if USE_SECOND_OPINION or streng else [])
     jobs = [(sys_, claim, studies[i:i + BATCH], i) for sys_ in systems for i in range(0, len(studies), BATCH)]
     with ThreadPoolExecutor(max_workers=4) as pool:  # alle Pakete und beide Prüfungen gleichzeitig
         answers = list(pool.map(_rate_chunk, jobs))
@@ -137,10 +138,10 @@ def judge(claim: str, studies: list[dict]) -> dict:
             continue
         per_system[sys_].extend(j for j in data.get("bewertungen", []) if isinstance(j, dict))
         causal = causal or bool(data.get("kausal"))
-    second = per_system.get(SECOND_OPINION) if USE_SECOND_OPINION else None
+    second = per_system.get(SECOND_OPINION) if SECOND_OPINION in per_system else None
     if not per_system[SYSTEM]:
         raise RuntimeError("Einordnung durch die KI ist vollständig fehlgeschlagen")
-    result = sort_judgements(studies, per_system[SYSTEM], causal, second)
+    result = sort_judgements(studies, per_system[SYSTEM], causal, second, streng=streng)
     result["luecken"] = luecken
     return result
 
@@ -179,8 +180,13 @@ def _stance(j: dict | None) -> str:
     return {"stuetzt": "pro", "widerspricht": "contra"}.get(j.get("haltung"), "unklar")
 
 
+# Bei sensiblen Themen stehen auf „dafür“/„dagegen“ nur diese Studienarten (Lösungsplan C)
+STRENG_ARTEN = {"Meta-Analyse", "Systematisches Review", "RCT", "Kohortenstudie", "Fall-Kontroll-/Querschnittsstudie"}
+STRENG_MIN_ZITAT = 60  # Zeichen: ein ganzer Satz statt eines Satzfetzens
+
+
 def sort_judgements(studies: list[dict], judgements: list, causal: bool = False,
-                    second: list | None = None) -> dict:
+                    second: list | None = None, streng: bool = False) -> dict:
     result = {"pro": [], "contra": [], "unklar": [], "kausal": causal}
     second_by_nr = {}
     for j in second or []:
@@ -206,6 +212,12 @@ def sort_judgements(studies: list[dict], judgements: list, causal: bool = False,
         source = f"{s['abstract']} {s.get('kontext', '')}"
         if haltung != "unklar" and not quote_is_verbatim(j.get("beleg", ""), source):
             haltung, grund = "unklar", "Zitat nicht wörtlich im Text gefunden"
+        if streng and haltung != "unklar":
+            if s.get("study_type") not in STRENG_ARTEN:
+                haltung, grund = "unklar", ("Bei diesem Thema zeigen wir auf dafür und dagegen nur "
+                                            "aussagekräftige Studienarten")
+            elif len(_norm(j.get("beleg", ""))) < STRENG_MIN_ZITAT:
+                haltung, grund = "unklar", "Bei diesem Thema muss das Zitat ein ganzer, eindeutiger Satz sein"
         if haltung != "unklar" and second is not None and nr not in second_by_nr:
             haltung, grund = "unklar", "Zweite Prüfung nicht verfügbar, deshalb vorsichtshalber unklar"
         elif haltung != "unklar" and second is not None and _stance(second_by_nr.get(nr)) != haltung:
@@ -246,6 +258,29 @@ def sort_judgements(studies: list[dict], judgements: list, causal: bool = False,
     for side in ("pro", "contra", "unklar"):
         result[side].sort(key=lambda i: weight(i, causal), reverse=True)
     return result
+
+
+UEBERSICHTS_ARTEN = {"Meta-Analyse", "Systematisches Review"}
+
+
+def konsens(buckets: dict) -> str | None:
+    """'pro' oder 'contra', wenn mindestens zwei direkte Übersichtsarbeiten auf einer Seite stehen
+    und keine auf der anderen. Sonst None. Beschreibt nur die gefundenen Studien, urteilt nicht."""
+    stark = {seite: [i for i in buckets.get(seite, [])
+                     if i.get("studientyp") in UEBERSICHTS_ARTEN and i.get("bezug") == "direkt"]
+             for seite in ("pro", "contra")}
+    for seite, andere in (("pro", "contra"), ("contra", "pro")):
+        if len(stark[seite]) >= 2 and not stark[andere]:
+            return seite
+    return None
+
+
+def konsens_satz(seite: str, buckets: dict) -> str:
+    n = sum(1 for i in buckets[seite] if i.get("studientyp") in UEBERSICHTS_ARTEN and i.get("bezug") == "direkt")
+    andere = "dagegen" if seite == "pro" else "dafür"
+    richtung = "dafür" if seite == "pro" else "dagegen"
+    return (f"Die aussagekräftigsten gefundenen Studien sind sich einig: {n} Auswertungen vieler Einzelstudien "
+            f"sprechen {richtung}, keine {andere}. Einzelne Studien auf der anderen Seite sind schwächere Belege.")
 
 
 def overview(buckets: dict) -> str:

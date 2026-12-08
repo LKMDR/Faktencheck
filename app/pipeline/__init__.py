@@ -8,9 +8,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 from . import cache
 from .claims import extract_claims, hinweise_fuer, karte
-from .schutz import anwenden, bewerten
+from .schutz import HINWEIS_SENSIBEL, anwenden, bewerten, sensibel
 from .fulltext import load_context
-from .judge import judge, overview, reading_hints
+from .judge import judge, konsens, konsens_satz, overview, reading_hints
 from .quality import filter_and_rank, narrative_reviews, relevant_to
 from .search import fetch_openalex_ids, merge_by_doi, search_all
 
@@ -61,9 +61,15 @@ def check_claim(claim: str, queries: list[str], progress=_noop) -> dict:
     with ThreadPoolExecutor(max_workers=4) as pool:  # Kontext: Volltext lesen, wo frei verfügbar
         selected = list(pool.map(load_context, studies[:MAX_STUDIEN]))
     progress("Ordne die Studien ein – zwei unabhängige Prüfungen, Zitate werden kontrolliert")
-    buckets = judge(claim, selected)
+    themen_sensibel = sensibel([claim])  # aus der Behauptung allein, damit Zwischenspeicher und Bot gleich urteilen
+    buckets = judge(claim, selected, streng=bool(themen_sensibel))
     luecken = [f"{name} war nicht erreichbar" for name in ausgefallen] + buckets.get("luecken", [])
     hinweise = reading_hints(buckets)
+    einig = konsens(buckets)
+    if einig:
+        hinweise.insert(0, konsens_satz(einig, buckets))
+    if themen_sensibel:
+        hinweise.append(HINWEIS_SENSIBEL)
     if luecken:
         hinweise.insert(0, "Teilergebnis: " + "; ".join(luecken) + ". Später erneut prüfen kann mehr Studien zeigen.")
     result = {
@@ -72,6 +78,8 @@ def check_claim(claim: str, queries: list[str], progress=_noop) -> dict:
         "version": cache.PIPELINE_VERSION,
         "vollstaendig": not luecken,
         "luecken": luecken,
+        "konsens": einig,
+        "sensibel": themen_sensibel,
         "uebersicht": overview(buckets),
         "lesehilfen": hinweise,
         "pro": buckets["pro"],
