@@ -115,7 +115,7 @@ def _rate_chunk(args) -> dict:
         return ask_json(system, f"Behauptung: {claim}\n\nStudien:\n{_listing(chunk, start)}", SCHEMA, max_tokens=4000)
     except Exception as err:  # ein Paket darf scheitern – seine Studien landen dann bei „unklar“
         print(f"[einordnung] Paket ab Studie {start + 1} fehlgeschlagen: {err}")
-        return {}
+        return {"_fehlgeschlagen": True}
 
 
 def judge(claim: str, studies: list[dict]) -> dict:
@@ -127,13 +127,22 @@ def judge(claim: str, studies: list[dict]) -> dict:
         answers = list(pool.map(_rate_chunk, jobs))
     per_system: dict[str, list] = {sys_: [] for sys_ in systems}
     causal = False
+    luecken: list[str] = []
     for (sys_, *_), data in zip(jobs, answers):
+        if data.get("_fehlgeschlagen"):
+            text = ("Die Einordnung einiger Studien ist fehlgeschlagen" if sys_ == SYSTEM
+                    else "Die zweite Prüfung war für einige Studien nicht verfügbar")
+            if text not in luecken:
+                luecken.append(text)
+            continue
         per_system[sys_].extend(j for j in data.get("bewertungen", []) if isinstance(j, dict))
         causal = causal or bool(data.get("kausal"))
     second = per_system.get(SECOND_OPINION) if USE_SECOND_OPINION else None
     if not per_system[SYSTEM]:
         raise RuntimeError("Einordnung durch die KI ist vollständig fehlgeschlagen")
-    return sort_judgements(studies, per_system[SYSTEM], causal, second)
+    result = sort_judgements(studies, per_system[SYSTEM], causal, second)
+    result["luecken"] = luecken
+    return result
 
 
 def design_of(study: dict) -> str | None:
@@ -197,7 +206,9 @@ def sort_judgements(studies: list[dict], judgements: list, causal: bool = False,
         source = f"{s['abstract']} {s.get('kontext', '')}"
         if haltung != "unklar" and not quote_is_verbatim(j.get("beleg", ""), source):
             haltung, grund = "unklar", "Zitat nicht wörtlich im Text gefunden"
-        if haltung != "unklar" and second is not None and _stance(second_by_nr.get(nr)) != haltung:
+        if haltung != "unklar" and second is not None and nr not in second_by_nr:
+            haltung, grund = "unklar", "Zweite Prüfung nicht verfügbar, deshalb vorsichtshalber unklar"
+        elif haltung != "unklar" and second is not None and _stance(second_by_nr.get(nr)) != haltung:
             haltung, grund = "unklar", "Zwei unabhängige Prüfungen kamen zu unterschiedlichen Einordnungen"
         design = design_of(s) or "sonstiges"
         einschraenkung = j.get("einschraenkung") or ""
@@ -221,6 +232,17 @@ def sort_judgements(studies: list[dict], judgements: list, causal: bool = False,
             "bezug": j.get("bezug") or "direkt",
             "gelesen": s.get("gelesen", "nur Zusammenfassung (Abstract)"),
         })
+    for idx, s in enumerate(studies):  # nicht eingeordnete Studien verschwinden nicht still
+        if idx + 1 not in seen:
+            design = design_of(s) or "sonstiges"
+            result["unklar"].append({
+                "titel": s["title"], "jahr": s.get("year"), "zeitschrift": s.get("journal"),
+                "studientyp": s["study_type"], "evidenzstufe": s["evidence_level"], "doi": s["doi"],
+                "link": f"https://doi.org/{s['doi']}", "kurz": None, "autoren_deutung": None, "beleg": None,
+                "einschraenkung": "Diese Studie konnte nicht eingeordnet werden.", "teilnehmer": None,
+                "design": design, "design_erklaerung": DESIGN_ERKLAERUNG[design], "bezug": "direkt",
+                "gelesen": s.get("gelesen", "nur Zusammenfassung (Abstract)"),
+            })
     for side in ("pro", "contra", "unklar"):
         result[side].sort(key=lambda i: weight(i, causal), reverse=True)
     return result

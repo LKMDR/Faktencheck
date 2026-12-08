@@ -1,0 +1,18 @@
+# Nie ins Image: Schlüssel, lokale Daten, Entwicklungsdateien
+.env
+.env.*
+!.env.example
+.git
+.github
+.claude
+.venv
+__pycache__/
+*.pyc
+*.db
+out/
+voices/
+tests/
+qualitaet/
+video/node_modules/
+.unlazy/
+GATES.md

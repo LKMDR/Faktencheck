@@ -147,6 +147,7 @@ function render(data) {
     <div class="card">
       <div class="meta">So haben wir die Aussage verstanden – stimmt das?</div>
       <div><strong>${esc(b.behauptung)}</strong></div>
+      ${b.geprueft_am ? `<div class="meta">Stand der Prüfung: ${esc(b.geprueft_am.split("-").reverse().join("."))}</div>` : ""}
       <p class="overview">${esc(b.uebersicht)}</p>
       ${b.lesehilfen && b.lesehilfen.length ? `<ul class="hints">${b.lesehilfen.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
       <div class="cols">

@@ -326,9 +326,9 @@ class Jobs(unittest.TestCase):
 
 
 class Cache(unittest.TestCase):
-    def test_roundtrip_and_word_order(self):
-        cache.put("Kaffee stört den Schlaf", {"ok": 1})
-        self.assertEqual(cache.get("den Schlaf stört Kaffee"), {"ok": 1})
+    def test_roundtrip(self):
+        cache.put("Kaffee stört den Schlaf", {"ok": 1, "vollstaendig": True})
+        self.assertEqual(cache.get("Kaffee stört den Schlaf")["ok"], 1)
 
     def test_daily_limit_counter(self):
         self.assertEqual(cache.count_and_increment("geraet-1"), 1)

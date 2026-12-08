@@ -4,7 +4,6 @@ Start lokal:  uvicorn app.main:app --reload
 """
 import html
 import os
-import shutil
 import tempfile
 import uuid
 
@@ -12,11 +11,18 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from .jobs import JOBS
+from .jobs import JOBS, Ausgelastet
 from .pipeline import cache, check_transcript
-from .pipeline.transcribe import transcribe
+from .pipeline.transcribe import UngueltigeDatei, pruefen as transcribe_check, transcribe
 
 FREE_PER_DAY = int(os.getenv("FREE_CHECKS_PER_DAY", "3"))
+# Zweite Grenze pro IP-Adresse: wer bei jeder Anfrage eine neue Geräte-Kennung schickt, kommt nicht weit.
+# Großzügiger als pro Gerät, weil sich Familien oder Büros eine Adresse teilen.
+FREE_PER_IP = int(os.getenv("FREE_CHECKS_PER_IP", "15"))
+# Obergrenze für den ganzen Dienst pro Tag (Kostenschutz, gilt auch für Premium).
+MAX_PER_DAY = int(os.getenv("MAX_CHECKS_PER_DAY", "100"))
+# Hinter einem Proxy (z. B. Hugging Face) steht die echte Adresse im Header X-Forwarded-For.
+TRUST_PROXY = os.getenv("TRUST_PROXY", "1") == "1"
 PREMIUM_TOKENS = {t for t in os.getenv("PREMIUM_TOKENS", "").split(",") if t}  # Übergang, bis Stripe/RevenueCat angebunden ist
 MAX_UPLOAD_MB = 80
 STATIC = os.path.join(os.path.dirname(__file__), "static")
@@ -40,13 +46,29 @@ def service_worker():
     return FileResponse(os.path.join(STATIC, "sw.js"), media_type="application/javascript")
 
 
-def _enforce_limit(request: Request) -> None:
+def _client_ip(request: Request) -> str:
+    """Adresse des Nutzers. Hinter einem Proxy der letzte Eintrag in X-Forwarded-For:
+    den hängt der Proxy selbst an, frühere Einträge kann der Nutzer frei erfinden."""
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if TRUST_PROXY and forwarded:
+        return forwarded.split(",")[-1].strip()
+    return request.client.host if request.client else "unbekannt"
+
+
+def _enforce_limit(request: Request) -> list[str]:
+    """Prüft alle Tageslimits und reserviert einen Platz. Gibt die Schlüssel zum Zurückgeben zurück."""
+    ip = _client_ip(request)
+    limits = [("gesamt", "__gesamt__", MAX_PER_DAY)]
     token = request.headers.get("x-premium-token", "")
-    if token and token in PREMIUM_TOKENS:
-        return
-    device = request.headers.get("x-device-id") or request.client.host
-    if cache.count_and_increment(device) > FREE_PER_DAY:
+    if not (token and token in PREMIUM_TOKENS):
+        device = (request.headers.get("x-device-id") or "")[:100] or ip
+        limits += [("geraet", f"geraet:{device}", FREE_PER_DAY), ("ip", f"ip:{ip}", FREE_PER_IP)]
+    exceeded, keys = cache.reserve(limits)
+    if exceeded == "gesamt":
+        raise HTTPException(503, "Heute sind alle Prüfungen vergeben. Morgen geht es weiter, danke für deine Geduld.")
+    if exceeded:
         raise HTTPException(429, f"Gratis-Limit von {FREE_PER_DAY} Checks pro Tag erreicht. Premium: unbegrenzt.")
+    return keys
 
 
 @app.post("/api/check")
@@ -65,15 +87,36 @@ def api_status(job_id: str):
 
 
 def _start_check(request: Request, file: UploadFile | None, text: str | None) -> str:
-    _enforce_limit(request)
+    # Erst die Eingabe prüfen, dann das Kontingent: ungültige Eingaben kosten nichts.
     if text and text.strip():
-        if len(text.strip()) < 20:
+        text = text.strip()[:5000]
+        if len(text) < 20:
             raise HTTPException(422, "Bitte die Aussage etwas ausführlicher eingeben.")
-        return JOBS.start(_work_text, text.strip())
-    if file is not None:
+        work, arg = _work_text, text
+    elif file is not None:
         path = _save_upload(file)  # Datei sofort speichern – die Anfrage ist gleich vorbei
-        return JOBS.start(_work_file, path)
-    raise HTTPException(400, "Bitte ein Video/Audio hochladen oder Text eingeben.")
+        try:
+            transcribe_check(path)
+        except UngueltigeDatei as err:
+            os.remove(path)
+            raise HTTPException(422, str(err))
+        work, arg = _work_file, path
+    else:
+        raise HTTPException(400, "Bitte ein Video/Audio hochladen oder Text eingeben.")
+    try:
+        keys = _enforce_limit(request)
+    except HTTPException:
+        if work is _work_file:
+            os.remove(arg)
+        raise
+    try:
+        # Scheitert die Prüfung, zählt sie nicht aufs Gratis-Kontingent.
+        return JOBS.start(work, arg, on_error=lambda: cache.release(keys))
+    except Ausgelastet as err:
+        cache.release(keys)
+        if work is _work_file:
+            os.remove(arg)
+        raise HTTPException(503, str(err))
 
 
 def _work_text(progress, text: str) -> dict:
@@ -92,13 +135,21 @@ def _work_file(progress, path: str) -> dict:
 
 
 def _save_upload(file: UploadFile) -> str:
-    suffix = os.path.splitext(file.filename or "")[1] or ".mp4"
+    """Speichert den Upload und bricht ab, sobald er zu groß wird (nicht erst am Ende)."""
+    suffix = os.path.splitext(file.filename or "")[1].lower()
+    if not suffix.isascii() or not suffix[1:].isalnum() or len(suffix) > 6:
+        suffix = ".mp4"
     path = os.path.join(tempfile.gettempdir(), f"{uuid.uuid4().hex}{suffix}")
+    limit = MAX_UPLOAD_MB * 1024 * 1024
+    written = 0
     with open(path, "wb") as out:
-        shutil.copyfileobj(file.file, out, length=1024 * 1024)
-    if os.path.getsize(path) > MAX_UPLOAD_MB * 1024 * 1024:
-        os.remove(path)
-        raise HTTPException(413, f"Datei zu groß (max. {MAX_UPLOAD_MB} MB).")
+        while chunk := file.file.read(1024 * 1024):
+            written += len(chunk)
+            if written > limit:
+                out.close()
+                os.remove(path)
+                raise HTTPException(413, f"Datei zu groß (max. {MAX_UPLOAD_MB} MB).")
+            out.write(chunk)
     return path
 
 

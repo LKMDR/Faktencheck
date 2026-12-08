@@ -188,17 +188,24 @@ def expand_queries(queries: list[str]) -> list[str]:
     return out
 
 
-def search_all(queries: list[str], per_query: int = 8) -> list[dict]:
-    """Alle Suchanfragen in beiden Datenbanken gleichzeitig (statt nacheinander)."""
-    jobs = [(fn, q) for q in expand_queries(queries) for fn in (search_pubmed, search_openalex)]
-    jobs += [(search_classics, q) for q in queries[:2]]  # Klassiker: meistzitierte Arbeiten
+def search_all(queries: list[str], per_query: int = 8, fehler: list | None = None) -> list[dict]:
+    """Alle Suchanfragen in beiden Datenbanken gleichzeitig (statt nacheinander).
+
+    fehler: Liste, in die die Namen ausgefallener Quellen eingetragen werden. Dann weiß der
+    Aufrufer, dass das Ergebnis unvollständig ist (und speichert es nicht dauerhaft).
+    """
+    quellen = (("PubMed", search_pubmed), ("OpenAlex", search_openalex))
+    jobs = [(name, fn, q) for q in expand_queries(queries) for name, fn in quellen]
+    jobs += [("OpenAlex", search_classics, q) for q in queries[:2]]  # Klassiker: meistzitierte Arbeiten
 
     def run(job):
-        fn, q = job
+        name, fn, q = job
         try:
             return fn(q, per_query)
         except Exception as err:  # eine Quelle darf ausfallen, die andere läuft weiter
-            print(f"[search] {fn.__name__} fehlgeschlagen: {err}")
+            print(f"[search] {name} fehlgeschlagen: {err}")
+            if fehler is not None and name not in fehler:
+                fehler.append(name)
             return []
 
     studies: list[dict] = []

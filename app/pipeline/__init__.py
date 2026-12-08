@@ -3,6 +3,7 @@
 Die App urteilt nicht über die Behauptung – sie legt die Studien beider Seiten offen.
 """
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 from . import cache
@@ -28,7 +29,8 @@ def check_claim(claim: str, queries: list[str], progress=_noop) -> dict:
         return cached
 
     progress("Suche Studien in PubMed und OpenAlex")
-    raw = search_all(queries)
+    ausgefallen: list[str] = []  # Quellen, die nicht erreichbar waren -> Ergebnis unvollständig
+    raw = search_all(queries, fehler=ausgefallen)
     raw_titles = [s.get("title", "") for s in raw]
     studies, dropped = filter_and_rank(raw, queries=queries)
     progress(f"{len(raw)} Treffer gefunden – prüfe Urquellen (DOI, zurückgezogen, Preprint, Zeitschrift)")
@@ -40,6 +42,8 @@ def check_claim(claim: str, queries: list[str], progress=_noop) -> dict:
             refs = [r for r in fetch_openalex_ids(review["referenced_works"]) if relevant_to(r, queries)]
         except Exception as err:
             print(f"[urquelle] Literaturliste nicht abrufbar: {err}")
+            if "Literaturlisten von Übersichtsarbeiten" not in ausgefallen:
+                ausgefallen.append("Literaturlisten von Übersichtsarbeiten")
             continue
         if refs:
             replaced.add(review["doi"])
@@ -57,10 +61,18 @@ def check_claim(claim: str, queries: list[str], progress=_noop) -> dict:
         selected = list(pool.map(load_context, studies[:MAX_STUDIEN]))
     progress("Ordne die Studien ein – zwei unabhängige Prüfungen, Zitate werden kontrolliert")
     buckets = judge(claim, selected)
+    luecken = [f"{name} war nicht erreichbar" for name in ausgefallen] + buckets.get("luecken", [])
+    hinweise = reading_hints(buckets)
+    if luecken:
+        hinweise.insert(0, "Teilergebnis: " + "; ".join(luecken) + ". Später erneut prüfen kann mehr Studien zeigen.")
     result = {
         "behauptung": claim,
+        "geprueft_am": time.strftime("%Y-%m-%d"),
+        "version": cache.PIPELINE_VERSION,
+        "vollstaendig": not luecken,
+        "luecken": luecken,
         "uebersicht": overview(buckets),
-        "lesehilfen": reading_hints(buckets),
+        "lesehilfen": hinweise,
         "pro": buckets["pro"],
         "contra": buckets["contra"],
         "unklar": buckets["unklar"],
@@ -72,7 +84,7 @@ def check_claim(claim: str, queries: list[str], progress=_noop) -> dict:
     if diagnose:  # nur für den Qualitätstest: an welcher Stelle gehen Studien verloren?
         result["_diagnose"] = {"roh": raw_titles}
         return result
-    cache.put(claim, result)
+    cache.put(claim, result)  # speichert nur vollständige Ergebnisse
     return result
 
 

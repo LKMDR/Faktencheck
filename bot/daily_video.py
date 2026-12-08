@@ -143,6 +143,10 @@ def main() -> None:
     claim, queries = nxt
     os.makedirs(OUT, exist_ok=True)
     result = check_claim(claim, queries)
+    if not result.get("vollstaendig", True):
+        # Teilergebnis (Datenbank oder KI ausgefallen): kein Video, Mythos morgen erneut versuchen
+        print(f"::warning::Teilergebnis, kein Video heute: {'; '.join(result.get('luecken', []))}")
+        return
     if not (result["pro"] or result["contra"]):
         print(f"Zu wenig Studien für ein Video: {claim}")
     else:
