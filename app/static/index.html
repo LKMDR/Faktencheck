@@ -21,6 +21,7 @@
   .overview { font-weight:600; margin:8px 0 }
   .hints { background:#f6f5f1; border-radius:10px; padding:8px 12px; font-size:.88rem; margin:8px 0 }
   .hints li { margin:2px 0 }
+  .warn { background:#fdecea; border:1px solid #f1b0a8; color:#7a1c12; border-radius:10px; padding:10px 12px; margin:0 0 10px; font-size:.92rem; font-weight:600 }
   details { margin-top:10px; font-size:.9rem }
   summary { cursor:pointer; color:var(--muted) }
   .progress { list-style:none; padding:0; margin:10px 0 0; font-size:.92rem }
@@ -144,10 +145,17 @@ const ARTEN = { ereignis: "Nachricht", zitat: "Zitat", statistik: "Statistik", r
 // Aussage, die sich nicht mit Studien prüfen lässt: fester Text statt Studien
 function kartenHtml(b) {
   return `<div class="card">
+    ${warnHtml(b)}
     <div class="meta"><span class="tag">${esc(ARTEN[b.art] || "Nicht prüfbar")}</span>Nicht mit Studien prüfbar</div>
     <div><strong>${esc(b.behauptung)}</strong></div>
     <p class="meta">${esc(b.karte)}</p>
+    ${b.lesehilfen && b.lesehilfen.length ? `<ul class="hints">${b.lesehilfen.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
   </div>`;
+}
+
+// Feste Warnung (Hilfsangebote, „Medikament nicht absetzen“) ganz oben, gut sichtbar
+function warnHtml(b) {
+  return b.warnung ? `<div class="warn" role="alert">${esc(b.warnung)}</div>` : "";
 }
 
 function render(data) {
@@ -157,6 +165,7 @@ function render(data) {
   }
   $("results").innerHTML = data.behauptungen.map((b) => b.pruefbar === false ? kartenHtml(b) : `
     <div class="card">
+      ${warnHtml(b)}
       <div class="meta">So haben wir die Aussage verstanden – stimmt das?</div>
       <div><strong>${esc(b.behauptung)}</strong></div>
       ${b.original && b.original !== b.behauptung ? `<div class="meta">Im Video: „${esc(b.original)}“</div>` : ""}

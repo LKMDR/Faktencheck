@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from . import cache
 from .claims import extract_claims, hinweise_fuer, karte
+from .schutz import anwenden, bewerten
 from .fulltext import load_context
 from .judge import judge, overview, reading_hints
 from .quality import filter_and_rank, narrative_reviews, relevant_to
@@ -88,6 +89,10 @@ def check_claim(claim: str, queries: list[str], progress=_noop) -> dict:
     return result
 
 
+def _schutz(c: dict) -> dict:
+    return bewerten([c.get("claim", ""), c.get("original", "")], c.get("gesundheit"))
+
+
 def check_transcript(transcript: str, progress=_noop) -> dict:
     progress("Suche Aussagen im Video")
     claims = extract_claims(transcript)
@@ -105,8 +110,15 @@ def check_transcript(transcript: str, progress=_noop) -> dict:
         extra = hinweise_fuer(c)  # feste Hinweise je nach Herkunft (Zitat, Produkt, neue Studie …)
         res["lesehilfen"] = extra + list(res.get("lesehilfen", []))
         res.update({"original": c.get("original"), "art": "wissenschaftlich", "pruefbar": True})
-        results.append(res)
-    results += [karte(c) for c in claims if c["art"] != "wissenschaftlich"]
+        # Schutzstufe: feste Warnungen und Hilfsangebote bei Medikamenten, Krebs, Kindern, Krisen …
+        results.append(anwenden(res, _schutz(c)))
+    for c in claims:
+        if c["art"] != "wissenschaftlich":
+            k = karte(c)
+            schutz = _schutz(c)
+            k.update({"schutzstufe": schutz["stufe"], "warnung": schutz["warnung"],
+                      "lesehilfen": schutz["hinweise"] if schutz["stufe"] != "normal" else []})
+            results.append(k)
     progress("Fertig")
     return {
         "transkript": transcript,

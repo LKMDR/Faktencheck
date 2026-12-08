@@ -20,6 +20,7 @@ import textwrap
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.pipeline import check_claim  # noqa: E402
+from app.pipeline.schutz import HINWEIS_VORSICHT, bewerten  # noqa: E402
 from app.pipeline.llm import ask_json  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -141,6 +142,13 @@ def main() -> None:
         print("Warteschlange leer – neue Behauptungen in bot/claims_queue.txt eintragen.")
         return
     claim, queries = nxt
+    schutz = bewerten([claim])
+    if schutz["stufe"] == "krise":
+        # Entscheidung 8.12.: Krisenthemen (Suizid, Selbstverletzung, Essstörungen) bleiben im Bot ausgeschlossen
+        print(f"::warning::Krisenthema, kein Video: {claim}")
+        with open(DONE, "a", encoding="utf-8") as f:
+            f.write(claim + "\n")
+        return
     os.makedirs(OUT, exist_ok=True)
     result = check_claim(claim, queries)
     if not result.get("vollstaendig", True):
@@ -151,6 +159,8 @@ def main() -> None:
         print(f"Zu wenig Studien für ein Video: {claim}")
     else:
         script = make_script(claim, result)
+        if schutz["stufe"] == "vorsicht":  # fester Hinweis in der Videobeschreibung
+            script["beschreibung"] = f"{script['beschreibung']}\n\n{HINWEIS_VORSICHT}"
         name = f"video_{len(open(DONE).read().splitlines()) + 1 if os.path.exists(DONE) else 1:03d}"
         path = render_video(script, name)
         with open(os.path.join(OUT, f"{name}.txt"), "w", encoding="utf-8") as f:
