@@ -17,7 +17,7 @@ REPORT = os.path.join(HERE, "qualitaet", "bericht-arten.md")
 
 
 def main() -> None:
-    zeilen, richtig, gesamt, namen_fehler = [], 0, 0, 0
+    zeilen, richtig, gesamt, namen_fehler, weiche_richtig = [], 0, 0, 0, 0
     for line in open(CASES, encoding="utf-8"):
         if not line.strip() or line.startswith("#"):
             continue
@@ -33,12 +33,15 @@ def main() -> None:
         name_ok = not verboten or verboten.lower() not in text.lower()
         ok = art == erwartet
         richtig += ok
+        # Wichtigste Frage: geht die Aussage in die Studiensuche oder nicht?
+        weiche_richtig += (art == "wissenschaftlich") == (erwartet == "wissenschaftlich")
         namen_fehler += not name_ok
         zeilen.append(f"| {transkript[:60]}… | {erwartet} | {art} {'✓' if ok else '✗'} | "
                       f"{'✓' if name_ok else '✗ Name: ' + verboten} | {claims[0]['claim'] if claims else ''} |")
     bericht = [
         "# Bericht: Art der Behauptung", "",
-        f"Richtige Art: **{richtig} von {gesamt}**. Namen durchgerutscht: **{namen_fehler}**.", "",
+        f"Richtig in Studiensuche oder nicht: **{weiche_richtig} von {gesamt}** (am wichtigsten). "
+        f"Genaue Art richtig: **{richtig} von {gesamt}**. Namen durchgerutscht: **{namen_fehler}**.", "",
         "| Transkript | erwartet | erkannt | Namen | geprüfte Form |", "|---|---|---|---|---|", *zeilen, "",
     ]
     with open(REPORT, "w", encoding="utf-8") as f:
